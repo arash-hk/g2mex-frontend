@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.claude
+.impeccable
+design
+*.md
+!README.md
+.env*
