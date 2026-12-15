@@ -24,6 +24,16 @@
         "/Users/arash/Documents/projects/G2MEX"
       ],
       "port": 4180
+    },
+    {
+      "name": "prod",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "start",
+        "--port",
+        "3020"
+      ],
+      "port": 3020
     }
   ]
 }

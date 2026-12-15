@@ -5,8 +5,9 @@ import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
 // Mona Sans variable (wdth 75–125, wght 200–900), self-hosted. OFL: brand/fonts/OFL.txt.
+// Latin subset as WOFF (117 KB, was a 344 KB TTF); the full font stays in brand/fonts.
 const mona = localFont({
-  src: "./fonts/MonaSans-Variable.ttf",
+  src: "./fonts/MonaSans-Latin.woff",
   variable: "--font-mona",
   weight: "200 900",
   display: "swap",

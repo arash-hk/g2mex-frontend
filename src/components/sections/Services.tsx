@@ -35,7 +35,7 @@ function Arrow() {
 
 /* Motion constants, as in the reference stage: 12 sheets of a 4px grid of 2px dots; between steps each
    sheet flies apart (±45% / ±30°, opacity .6), the shape swaps at the midpoint, and they land. */
-const SHEETS = 12, CELL = 4, DOT = 2, SIDE = 32, FAR = 45, TURN = 30, FAINT = 0.6, LAG = 0.4, STEP_ANGLE = 16, STEP_ANGLE_MOBILE = 11;
+const SHEETS_FINE = 12, CELL = 4, DOT = 2, SIDE = 32, FAR = 45, TURN = 30, FAINT = 0.6, LAG = 0.4, STEP_ANGLE = 16, STEP_ANGLE_MOBILE = 11;
 
 /**
  * 04 · Services (DESIGN.md › Components › Services list).
@@ -57,6 +57,8 @@ export function Services() {
     // ---- the dot sheets ----
     const box = media.current!;
     const sheets: HTMLDivElement[] = [];
+    // touch devices: half the masked sheets (each is a full-size composited layer), same look at phone size
+    const SHEETS = matchMedia("(pointer: coarse)").matches ? 6 : SHEETS_FINE;
     const maskOk = CSS.supports("mask-composite", "intersect") || CSS.supports("-webkit-mask-composite", "source-in");
     let tiles: string[] = [];
     if (maskOk) {

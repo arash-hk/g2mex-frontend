@@ -227,7 +227,7 @@ export function Nav() {
             ref={menuBtn}
             type="button"
             aria-expanded={open}
-            aria-controls="mobile-menu"
+            aria-controls={open ? "mobile-menu" : undefined}
             onClick={() => setOpen(true)}
             className={`grid size-11 place-items-center rounded-full border transition-colors duration-micro md:hidden ${
               dark ? "border-night-line text-bone focus-visible:outline-blue-400" : "border-ink-300 text-ink-900"

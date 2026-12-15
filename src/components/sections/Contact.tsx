@@ -10,7 +10,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /* ---------- the dotted globe (no place names until real locations are confirmed) ---------- */
 function startGlobe(canvas: HTMLCanvasElement, still: boolean) {
   const ctx = canvas.getContext("2d")!;
-  const N = 1100;
+  // fewer points on touch devices (the globe is smaller there and the phone has less to spare)
+  const N = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
   // Fibonacci sphere
   const pts = Array.from({ length: N }, (_, i) => {
     const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * Math.PI * (3 - Math.sqrt(5));
