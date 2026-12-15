@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef } from "react";
 import { process, stages } from "@/content/site";
 import { gsap, ScrollTrigger, useGSAP, registerGsap, prefersReducedMotion, THREAD_READING_LINE } from "@/lib/motion";
@@ -74,6 +75,8 @@ export function Process() {
           if (reached) current = i;
         });
         rows.forEach((row, i) => row.classList.toggle("is-current", !reduced && i === current));
+        // desktop: the current stage's sketch shows in the frame under the heading
+        el.querySelectorAll<HTMLElement>("[data-artifact]").forEach((a) => a.classList.toggle("is-current", !reduced && Number(a.dataset.artifact) === current));
       };
 
       const build = () => {
@@ -165,6 +168,16 @@ export function Process() {
               </h2>
               <p className="mt-5 max-w-[34ch] text-body text-pretty text-night-dim">{process.support}</p>
               <div className="mt-8 hidden lg:block">{cta}</div>
+              {/* the current stage's artifact (desk series); only stages that have one */}
+              <div aria-hidden="true" className="relative mt-10 hidden aspect-[3/2] max-w-[440px] [:root.js_&]:lg:block">
+                {stages.map((s, i) =>
+                  s.artifact ? (
+                    <div key={s.n} data-artifact={i} className="stage-artifact absolute inset-0 overflow-hidden rounded-card">
+                      <Image src={s.artifact.src} alt="" fill sizes="440px" className="object-cover" />
+                    </div>
+                  ) : null,
+                )}
+              </div>
             </div>
           </div>
 
@@ -186,6 +199,12 @@ export function Process() {
                       {s.name}
                     </h3>
                     <p className="mt-2 max-w-[46ch] text-small text-pretty text-night-dim">{s.line}</p>
+                    {s.artifact && (
+                      // phones and tablets (and every size without the scroll frame): the sketch sits under its stage
+                      <div className="relative mt-4 aspect-[3/2] max-w-[320px] overflow-hidden rounded-card [:root.js_&]:lg:hidden">
+                        <Image src={s.artifact.src} alt={s.artifact.alt} fill sizes="320px" className="object-cover" />
+                      </div>
+                    )}
                   </div>
                 </li>
               ))}

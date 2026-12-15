@@ -35,6 +35,11 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       if (!link || !id) return;
       if (path && path !== window.location.pathname) return; // another page: let it navigate
       if (goTo(decodeURIComponent(id))) e.preventDefault();
+      else if (!path && window.location.pathname !== "/") {
+        // a page without that section (e.g. 404): take it to the home page's
+        e.preventDefault();
+        window.location.href = `/#${id}`;
+      }
     };
     document.addEventListener("click", onClick);
 

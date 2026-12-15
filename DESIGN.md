@@ -541,3 +541,7 @@ Don't:
 - How we work together below 768: a dotted rail on the left with one `blue-400` dot per step, sized and weighted by how much the step asks of you (Idea check small, Build largest, Support smaller again). Decorative; the cost tags carry the meaning.
 - Every GSAP duration and ease comes from the motion tokens (`dur`, `ease`).
 
+### Desk series and 404 (15 Dec 2026)
+- **Process artifacts:** a stage may carry its desk-series sketch (`stages[].artifact`, prompts in design/asset-prompts.md). From 1024 with motion: one 3:2 frame (max 440px) under the heading's button, showing the current stage's sketch (fade and rise 8px, 600ms Settle; empty for stages without one). Below 1024, and without motion: the sketch sits under its stage's line (3:2, max 320px). Only the Prototype stage has one so far (the FDE sketch).
+- **404:** white page, h1 `display-xl` + lead + "Back to home" (primary) and "See our work" (secondary); beside it a mist panel with the broken thread (a solid blue line from a node that turns into fading dots) until the desk-series 404 image replaces it.
+

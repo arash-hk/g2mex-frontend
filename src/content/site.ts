@@ -35,13 +35,23 @@ export const process = {
   cta: { label: "Tell us your idea", href: "#contact" },
 } as const;
 
-export type Stage = { n: number; name: string; line: string };
+export type Artifact = { src: string; w: number; h: number; alt: string };
+export type Stage = { n: number; name: string; line: string; artifact?: Artifact };
 
-/** The six stages: polyhedron faces in the hero, nodes in Process (COPY.md › 02). */
+/**
+ * The six stages: polyhedron faces in the hero, nodes in Process (COPY.md › 02).
+ * `artifact`: the stage's sketch from the desk series (design/asset-prompts.md › 1). TODO: add
+ * /process/discover.jpg, strategy.jpg, build.jpg, launch.jpg, automate.jpg when the team sends them.
+ */
 export const stages: readonly Stage[] = [
   { n: 1, name: "Discover", line: "We size your audience and revenue before anyone writes code." },
   { n: 2, name: "Strategy", line: "We turn what we learned into a marketing and go-to-market plan." },
-  { n: 3, name: "Prototype", line: "Your engineer builds a working prototype with AI tools." }, // approved 14 Dec 2026
+  {
+    n: 3,
+    name: "Prototype",
+    line: "Your engineer builds a working prototype with AI tools.", // approved 14 Dec 2026
+    artifact: { src: "/fde/sketch.jpg", w: 1264, h: 848, alt: "A pencil sketch of a booking screen on dot-grid paper." },
+  },
   { n: 4, name: "Build", line: "We build the full product once real people have tried the prototype." },
   { n: 5, name: "Launch", line: "We launch it with the analytics and advice to understand your users." },
   { n: 6, name: "Automate", line: "We hand your team's repetitive work to workflows and AI agents." },
@@ -290,4 +300,17 @@ export const workPages = {
     pause: "Pause the stages",
   },
 } as const;
+
+/**
+ * 404 (COPY.md › 404). Proposed 15 Dec 2026, awaiting approval.
+ * `image`: the desk-series 404 sketch (design/asset-prompts.md › 2); until it arrives the page draws the broken thread.
+ */
+export const notFound = {
+  title: "Page not found",
+  headline: "This page isn't here.",
+  line: "The link may be old, or the page has moved. Everything we've built is a click away.",
+  home: { label: "Back to home", href: "/" },
+  work: { label: "See our work", href: "/work" },
+  image: null as null | { src: string; w: number; h: number; alt: string },
+};
 

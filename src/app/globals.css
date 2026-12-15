@@ -232,6 +232,15 @@
 .stage-row.is-reached .stage-name {
   color: var(--color-bone);
 }
+.stage-artifact {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--duration-medium) var(--ease-settle), transform var(--duration-medium) var(--ease-settle);
+}
+.stage-artifact.is-current {
+  opacity: 1;
+  transform: none;
+}
 .stage-row.is-current .stage-ring {
   color: var(--color-white);
   background-color: var(--color-blue-400);
