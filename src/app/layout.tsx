@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { JetBrains_Mono } from "next/font/google";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { PRELAUNCH, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Mona Sans variable (wdth 75–125, wght 200–900), self-hosted. OFL: brand/fonts/OFL.txt.
@@ -23,10 +24,10 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   // Absolute URLs for share images. TODO launch (ROADMAP 9): confirm the domain, or set SITE_URL.
-  metadataBase: new URL(process.env.SITE_URL ?? "https://g2mex.com"),
-  // Pre-launch: keep search engines out while copy has TODOs and figures are samples.
-  // TODO launch (ROADMAP 9.1): remove.
-  robots: { index: false, follow: false },
+  metadataBase: new URL(SITE_URL),
+  // Pre-launch: keep search engines out while copy has TODOs and figures are samples (src/lib/site.ts).
+  robots: PRELAUNCH ? { index: false, follow: false } : undefined,
+  twitter: { card: "summary_large_image" },
   title: "G2MEX · Go To Market Experts",
   description:
     "We test your idea, prototype it with an engineer at your side, build it fast and automate the routine once it runs.",
