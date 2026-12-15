@@ -32,7 +32,8 @@ const CAP = 0; // the face that carries stage 01
 const T = { gatherStart: 0.1, gatherDur: 0.85, edgesIn: 0.8, threadFrom: 1.0, threadDur: 0.45, cycleFrom: 1.2 };
 /** One stage (s): turn to the front, light up, hold while the line is read, go out.
  *  The switch itself (turn, light, go out) runs at 30% of its first timing (14 Dec 2026, client request): it snaps. */
-const S = { total: 6, turn: 0.24, liftFrom: 0.15, liftTo: 0.33, holdTo: 5.85 };
+/*  Cycle: a new stage every 2.5s (15 Dec 2026, client request; was 6s). */
+const S = { total: 2.5, turn: 0.24, liftFrom: 0.15, liftTo: 0.33, holdTo: 2.35 };
 /** Fade-in of a face the visitor chose (s). */
 const PICK_IN = 0.16;
 /** Soft edge of the dot field's clear zone behind the copy (px). */
