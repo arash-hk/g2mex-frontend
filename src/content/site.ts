@@ -302,7 +302,7 @@ export const workPages = {
 } as const;
 
 /**
- * 404 (COPY.md › 404). Proposed 15 Dec 2026, awaiting approval.
+ * 404 (COPY.md › 404). Approved 15 Dec 2026.
  * `image`: the desk-series 404 sketch (design/asset-prompts.md › 2); until it arrives the page draws the broken thread.
  */
 export const notFound = {

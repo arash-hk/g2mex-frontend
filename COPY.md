@@ -273,7 +273,7 @@ _Step 5.8, 15 Dec 2026: option A. Eyebrow "Start" removed (Impeccable craft floo
 - Legal: Privacy · Terms (`TODO: pages`)
 - © 2026 G2MEX
 
-## 404 (15 Dec 2026) · PROPOSED, awaiting approval
+## 404 (15 Dec 2026) · APPROVED 15 Dec 2026
 - Headline: "This page isn't here."
 - Line: "The link may be old, or the page has moved. Everything we've built is a click away."
 - Buttons: Back to home → / · See our work → /work
