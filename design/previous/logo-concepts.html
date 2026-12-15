@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX logo concepts (step 2.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Google+Sans+Flex:wght@400..600&family=Vazirmatn:wght@400;600&display=swap">
+<style>
+/* Direction B tokens (step 1.4). Logo sketches only: wordmark letters are live text in Google Sans Flex 500;
+   the custom parts (the 2, the arcs, the split G) are SVG. Outlines come later. */
+:root{--paper:#F5F3EF;--white:#FFFFFF;--line:#E2DFD8;--ink:#121317;--graphite:#5C5F66;--night:#0F0F12;--bone:#EDEDEA;--mist:#8E8F95;--launch:#FF5A1F;
+  --sans:'Google Sans Flex','Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--fa:'Vazirmatn',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--fa);overflow-x:clip}
+:focus-visible{outline:2px solid var(--launch);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.4vw,30px);margin:0 0 6px;font-weight:600}
+header p{color:var(--graphite);margin:0;max-width:70ch}
+.concept{margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.concept h2{font-size:19px;margin:0 0 4px;font-weight:600}
+.concept .k{color:var(--graphite);margin:0 0 20px;max-width:72ch}
+.rec{display:inline-block;margin-inline-start:8px;font-size:12px;border:1px solid var(--ink);border-radius:999px;padding:0 10px;vertical-align:middle}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;direction:ltr}
+.tile{border-radius:20px;border:1px solid var(--line);background:var(--white);display:grid;place-items:center;min-height:220px;padding:24px;position:relative}
+.tile.dark{background:var(--night);border-color:#222328;color:var(--bone)}
+.tile.paper{background:var(--paper)}
+.tile small{position:absolute;left:14px;bottom:10px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite)}
+.tile.dark small{color:var(--mist)}
+.mark{width:min(100%,180px);height:auto;color:inherit}
+.word{display:inline-block;font:500 clamp(34px,4.4vw,52px)/1 var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.word .two{height:.85em;width:auto;vertical-align:.07em;margin:0 .01em;overflow:visible}
+.lockup{display:inline-flex;align-items:center;gap:.4em;font:500 clamp(26px,3vw,36px)/1 var(--sans);white-space:nowrap}
+.lockup svg{height:1.15em;width:auto}
+.fav{display:flex;gap:16px;align-items:flex-end}
+.fav span{display:grid;place-items:center;border-radius:22%;background:var(--ink);color:var(--paper)}
+.fav span svg{width:62%;height:62%}
+.fav .f48{width:48px;height:48px}.fav .f32{width:32px;height:32px}.fav .f16{width:16px;height:16px;border-radius:4px}
+ul{margin:16px 0 0;padding-inline-start:18px;display:grid;gap:4px;color:var(--ink);max-width:80ch}
+.risk{color:var(--graphite)}
+.s{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.dot{fill:var(--launch)}
+@media (max-width:860px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 1. Horizon 2: the "2" (= "to") whose bowl is a rising arc and whose base is a horizon line; the launch dot sits on the arc -->
+    <symbol id="two" viewBox="-6 -14 82 114">
+      <path class="s" stroke-width="15.5" style="stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:1.5" d="M8.5 30A26.5 26.5 0 0 1 61.5 30C61.5 46 52 56 40 66L8.5 92.5H70"/>
+      <circle class="dot" cx="52" cy="9.7" r="5"/>
+    </symbol>
+    <!-- 2. Arcs: three nested half-rings on a horizon (THINK, BUILD, GROW), idea at the centre, launch dot on the outer ring -->
+    <symbol id="arcs" viewBox="0 0 100 62">
+      <g class="s" stroke-width="5">
+        <path d="M36 56a14 14 0 0 1 28 0"/>
+        <path d="M22 56a28 28 0 0 1 56 0"/>
+        <path d="M8 56a42 42 0 0 1 84 0"/>
+        <path d="M2 56h96"/>
+      </g>
+      <circle class="dot" cx="77" cy="23.8" r="5.5"/>
+    </symbol>
+    <!-- 3. Split G: the left half dashed (prototype), the right half solid (product), same language as the stage icons -->
+    <symbol id="g" viewBox="0 0 100 100">
+      <g class="s" stroke-width="12" style="stroke-linecap:butt">
+        <path d="M79.1 25.6A38 38 0 0 0 50 12"/>
+        <path d="M50 12A38 38 0 0 0 50 88" stroke-dasharray="9.5 8.2"/>
+        <path d="M50 88A38 38 0 0 0 88 50H56"/>
+      </g>
+      <circle class="dot" cx="50" cy="50" r="6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <h1>G2MEX · لوگو <span style="color:var(--graphite);font-weight:400;font-size:.6em">قدم ۲.۰: سه ایده</span></h1>
+    <p><b>انتخاب (۱۲ دسامبر ۲۰۲۶):</b> ایده ۱، Horizon 2. نقطه نارنجی می‌مونه و سرهای 2 صاف شدن. فایل‌ها در <code>brand/</code>.</p>
+    <p>هر سه با جهت B ساخته شدن: حروف Google Sans Flex 500، جوهر Ink، و نارنجی Launch فقط یه نقطه. اسکیسن، نه فایل نهایی. تبدیل به outline بعد از انتخاب انجام می‌شه.</p>
+  </header>
+
+  <section class="concept" aria-labelledby="c1">
+    <h2 id="c1">۱ · Horizon 2 <span class="rec" style="background:var(--ink);color:var(--paper)">انتخاب شد</span></h2>
+    <p class="k">خود «2» (یعنی To) نقش اصلیه: کاسه‌ش یه کمان رو به بالاست (همون حلقه‌های هیرو) و پایه‌ش خط افق. نقطه نارنجی روی کمان، ایده‌ایه که داره به بازار می‌رسه.</p>
+    <div class="row">
+      <div class="tile"><span class="word" aria-label="G2MEX">G<svg class="two" viewBox="-6 -14 82 114" aria-hidden="true"><use href="#two"/></svg>MEX</span><small>wordmark · white</small></div>
+      <div class="tile dark"><span class="word" aria-label="G2MEX">G<svg class="two" viewBox="-6 -14 82 114" aria-hidden="true"><use href="#two"/></svg>MEX</span><small>wordmark · night</small></div>
+      <div class="tile paper"><div class="fav"><span class="f48"><svg viewBox="-6 -14 82 114"><use href="#two"/></svg></span><span class="f32"><svg viewBox="-6 -14 82 114"><use href="#two"/></svg></span><span class="f16"><svg viewBox="-6 -14 82 114"><use href="#two"/></svg></span></div><small>favicon 48 · 32 · 16</small></div>
+    </div>
+    <ul>
+      <li>معنی اسم رو خودش می‌گه (2 = To) و به هیرو وصله، بدون این‌که یه نشان جدا لازم باشه</li>
+      <li>«2» تنها، آیکون و فاوآیکن خوبیه و توی ۱۶px هم خونده می‌شه</li>
+      <li class="risk">ریسک: کل هویت روی یه حرف دست‌ساز می‌چرخه، پس باید دقیق با وزن فونت جفت بشه (قدم outline)</li>
+    </ul>
+  </section>
+
+  <section class="concept" aria-labelledby="c2">
+    <h2 id="c2">۲ · Arcs</h2>
+    <p class="k">نشان جدا: سه نیم‌دایره هم‌مرکز روی افق (THINK، BUILD، GROW)، و نقطه Launch روی حلقه بیرونی. همون تصویر هیرو، کوچیک‌شده.</p>
+    <div class="row">
+      <div class="tile"><svg class="mark" viewBox="0 0 100 62" aria-label="Arcs mark"><use href="#arcs"/></svg><small>mark</small></div>
+      <div class="tile dark"><span class="lockup"><svg viewBox="0 0 100 62" aria-hidden="true"><use href="#arcs"/></svg>G2MEX</span><small>lockup · night</small></div>
+      <div class="tile paper"><div class="fav"><span class="f48"><svg viewBox="0 0 100 62"><use href="#arcs"/></svg></span><span class="f32"><svg viewBox="0 0 100 62"><use href="#arcs"/></svg></span><span class="f16"><svg viewBox="0 0 100 62"><use href="#arcs"/></svg></span></div><small>favicon 48 · 32 · 16</small></div>
+    </div>
+    <ul>
+      <li>هیرو و لوگو یه تصویرن، پس برند خیلی یکپارچه حس می‌شه</li>
+      <li class="risk">ریسک: نشان‌های «حلقه و نیم‌دایره» زیادن (و خیلی شبیه مدار Main Capitals)؛ توی ۱۶px حلقه‌ها به هم می‌چسبن</li>
+    </ul>
+  </section>
+
+  <section class="concept" aria-labelledby="c3">
+    <h2 id="c3">۳ · Split G</h2>
+    <p class="k">یه «G» که نیمه چپش خط‌چینه (پروتوتایپ) و نیمه راستش خط کامل (محصول). همون زبان آیکون‌های مراحل. نقطه Launch وسطشه.</p>
+    <div class="row">
+      <div class="tile"><svg class="mark" viewBox="0 0 100 100" aria-label="Split G mark" style="width:min(100%,140px)"><use href="#g"/></svg><small>mark</small></div>
+      <div class="tile dark"><span class="lockup"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g"/></svg>G2MEX</span><small>lockup · night</small></div>
+      <div class="tile paper"><div class="fav"><span class="f48"><svg viewBox="0 0 100 100"><use href="#g"/></svg></span><span class="f32"><svg viewBox="0 0 100 100"><use href="#g"/></svg></span><span class="f16"><svg viewBox="0 0 100 100"><use href="#g"/></svg></span></div><small>favicon 48 · 32 · 16</small></div>
+    </div>
+    <ul>
+      <li>داستان «پروتوتایپ ← محصول» (بزرگ‌ترین نقطه قوت شما، FDE) رو مستقیم نشون می‌ده</li>
+      <li class="risk">ریسک: خط‌چین توی اندازه کوچیک خراب می‌شه (۱۶px)؛ «2» و معنی Go To Market توی نشان نیست</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

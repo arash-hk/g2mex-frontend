@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX references (step 1.1–1.2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+/* Working sheet only: cool neutral white, no brand tokens yet (palette is chosen in phase 2). */
+:root{--bg:#F4F5F7;--card:#FFFFFF;--line:#E1E3E8;--text:#111318;--dim:#555A66;--tag:#EEF0F3;--blue:#0022FF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 'Vazirmatn',system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--dim);font-weight:400;font-size:.55em}
+header p{color:var(--dim);margin:0;max-width:74ch}
+h2.group{font-size:20px;margin:56px 0 4px}
+p.group{color:var(--dim);margin:0 0 20px;max-width:74ch}
+.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:28px}
+.patterns div{padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.patterns b{display:block;margin-bottom:4px}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.sw{width:180px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.sw i{display:block;height:84px}
+.sw span{display:block;padding:8px 12px;font-size:13px}
+.sw code{direction:ltr;display:inline-block;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px}
+.ref{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-bottom:1px solid var(--line);background:#000;gap:1px}
+.shots img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#ddd}
+.body{padding:16px 18px 20px;display:grid;gap:10px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.top h3{margin:0;font-size:17px;font-weight:600;direction:ltr;text-align:right}
+.top a{font-size:13px;color:var(--dim);direction:ltr;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sec{color:var(--dim);margin:0;font-size:13px;direction:ltr;text-align:right}
+dl{margin:0;display:grid;gap:4px}
+dt{font-size:12px;color:var(--dim)}
+dd{margin:0}
+.where dd{color:var(--blue)}
+.num{font-variant-numeric:tabular-nums;color:var(--dim);margin-inline-end:6px}
+.small .shots img{aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G2MEX · رفرنس‌ها <span>قدم ۱.۱ و ۱.۲ · نسخه ۲، با رفرنس‌های تو</span></h1>
+    <p>ده رفرنس اصلی رو تو انتخاب کردی. هر کدوم در ۱۴۴۰×۹۰۰ باز شد و دقیقاً همون بخشی که گفتی پیدا و ثبت شد. اسکرین‌شات‌ها کوچیکن و فقط یادآورن؛ موشن رو باید روی خود سایت دید. هیچ کامپوننت آماده‌ای مستقیم استفاده نمی‌شه.</p>
+    <div class="patterns">
+      <div><b>۱ · پایه سفید، نه کرم</b>مشکل نسخه‌ی قبلی «کاغذی بودن» بود، نه روشن بودن. Antigravity، Misc و Apekon سفید خنثی با سکشن‌های مشکی دارن.</div>
+      <div><b>۲ · نقطه همه‌جاست</b>ذره‌های Antigravity، نشان نقطه‌ای Misc، گلوب Vine، لبه‌های خط‌چین Elsalaz، ترک نقطه‌چین Pathline. با Split G و نخ «از نقطه‌چین به خط کامل» جوره.</div>
+      <div><b>۳ · فرایند با پخش خودکار</b>Aively، Stric و Pathline چیزی رو نشون می‌دن که خودش کار می‌کنه. برای Prototype، Build و Automate.</div>
+    </div>
+  </header>
+
+  <h2 class="group">رنگ</h2>
+  <p class="group">آبی Misc که اندازه گرفته شد. نارنجی هنوز انتخاب نشده و در مودبورد کنار آبی مقایسه می‌شه.</p>
+  <div class="swatches">
+    <div class="sw"><i style="background:#0022FF"></i><span>Misc accent <code>#0022FF</code></span></div>
+    <div class="sw"><i style="background:#0019C2"></i><span>Misc deep <code>#0019C2</code></span></div>
+    <div class="sw"><i style="background:#5A6EFF"></i><span>Misc soft <code>#5A6EFF</code></span></div>
+  </div>
+
+  <h2 class="group">رفرنس‌های تو</h2>
+  <p class="group">آبی زیر هر کارت جاییه که فکر می‌کنم توی صفحه‌ی ما به کار میاد. ترتیب سکشن‌ها در فاز ۳ تصمیم گرفته می‌شه.</p>
+  <main class="grid">
+    <article class="ref">
+      <div class="shots">
+        <img src="references/antigravity-hero.jpg" alt="Antigravity hero: white page with small coloured dashes scattered around a centred headline" width="560" height="350" loading="lazy">
+        <img src="references/antigravity-download.jpg" alt="Antigravity download section: black rounded panel with a sphere of particles" width="560" height="350" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="top"><h3><span class="num">1</span>Google Antigravity</h3><a href="https://antigravity.google/" target="_blank" rel="noopener">antigravity.google</a></div>
+        <p class="sec">Hero · Download Google Antigravity</p>
+        <dl><dt>برمی‌داریم</dt><dd>تم سفید با چند سکشن مشکی گوشه‌گرد. ذره‌های ریز که با ماوس جابه‌جا می‌شن، هم روی سفید و هم روی پنل مشکی.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>ساختار رنگی کل صفحه؛ هیرو و CTA پایانی</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots">
+        <img src="references/misc-hero.jpg" alt="Misc Studio hero: blue dot-grid logo mark with a hover ripple, headline, blue and white buttons, huge MISC STUDIO wordmark" width="560" height="350" loading="lazy">
+        <img src="references/misc-seam.jpg" alt="Misc Studio: white hero dissolving into a black section through a dithered dot edge" width="560" height="350" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="top"><h3><span class="num">2</span>Misc Studio</h3><a href="https://miscstudio.nl/" target="_blank" rel="noopener">miscstudio.nl</a></div>
+        <p class="sec">Hero</p>
+        <dl><dt>برمی‌داریم</dt><dd>نشان ساخته‌شده از شبکه‌ی نقطه که با هاور موج می‌گیره و برمی‌گرده. اسم برند خیلی بزرگ پایین هیرو، دو CTA آبی و سفید بالاش. ورود به سکشن مشکی با لبه‌ی نقطه‌ای.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>هیرو؛ ترنزیشن سفید به مشکی</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/misc-bento.jpg" alt="Misc Studio bento grid: one large intro card beside four numbered cards with blue line icons" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">2b</span>Misc Studio</h3><a href="https://miscstudio.nl/" target="_blank" rel="noopener">miscstudio.nl</a></div>
+        <p class="sec">One person. From first sketch to launch.</p>
+        <dl><dt>برمی‌داریم</dt><dd>گرید بنتو: یه کارت بزرگ معرفی کنار چهار کارت کوچیک با شماره، تیتر دوخطی و آیکون خطی آبی.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>سکشن FDE / چرا ما</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/elsalaz-hero.jpg" alt="Elsalaz hero: rotating wireframe polyhedron with dashed pentagon edges on a dotted white grid" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">5</span>Andrés Salazar</h3><a href="https://elsalaz.xyz/" target="_blank" rel="noopener">elsalaz.xyz</a></div>
+        <p class="sec">Hero</p>
+        <dl><dt>برمی‌داریم</dt><dd>چندوجهی سیمی با وجه‌های پنج‌ضلعی و لبه‌های خط‌چین که می‌چرخه، روی شبکه‌ی نقطه. ایده‌ی تو: روی هر پنج‌ضلعی آیکون و اسم یکی از خدمات.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>کاندید جدی هیرو</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/framer-pathline.jpg" alt="Framer Scroll Pathline demo: a glowing path drawn through milestones Idea, Research, Prototype, Design, Beta, Launch" width="480" height="303" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">10</span>Scroll Pathline</h3><a href="https://www.framer.com/marketplace/components/scroll-pathline/" target="_blank" rel="noopener">framer.com</a></div>
+        <p class="sec">Framer component</p>
+        <dl><dt>برمی‌داریم</dt><dd>مسیری که با اسکرول کشیده می‌شه و از مایل‌استون‌ها رد می‌شه؛ ترک نقطه‌چین که خط پررنگ می‌شه. کامپوننت پولیه، نسخه‌ی خودمون رو می‌سازیم.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>سکشن مسیر شش‌مرحله‌ای (Discover تا Automate)</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/aively-hub.jpg" alt="Aively: inputs on the left travel along lines into a central hub and out to the right" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">4</span>Aively</h3><a href="https://www.aively.com/" target="_blank" rel="noopener">aively.com</a></div>
+        <p class="sec">The only platform where other people build your business for you</p>
+        <dl><dt>برمی‌داریم</dt><dd>دیاگرام هاب با پخش خودکار: ورودی‌ها روی خط‌ها به هاب مرکزی می‌رسن و خروجی بیرون میاد. با المان بیشتر.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>سکشن Automate (workflow و AI agent)</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/microdose-services.jpg" alt="Microdose services: black section with service text and checklist on the left, a light card with a 3D object on the right" width="480" height="300" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">9</span>Microdose</h3><a href="https://microdose.studio/" target="_blank" rel="noopener">microdose.studio</a></div>
+        <p class="sec">Services</p>
+        <dl><dt>برمی‌داریم</dt><dd>سکشن مشکی: متن هر خدمت سمت چپ (شماره، تیتر، چک‌لیست) و کارت روشن چسبیده سمت راست با آبجکتی که برای هر خدمت عوض می‌شه.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>سکشن خدمات</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/stric-benefits.jpg" alt="Stric benefits: deep indigo section with cards showing a line chart, a radar ping and stacked layers" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">7</span>Stric</h3><a href="https://www.stric.com.br/" target="_blank" rel="noopener">stric.com.br</a></div>
+        <p class="sec">Benefícios que impactam seu resultado</p>
+        <dl><dt>برمی‌داریم</dt><dd>سکشن رنگی تیره با کارت‌هایی که نمودار خطی، رادار و لایه‌ها توشون خودکار پخش می‌شن. (سایت پرتغالی باز شد؛ همون سکشن Benefits.)</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>سکشن نتیجه‌ها / Launch &amp; Advise</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots">
+        <img src="references/apekon-dark.jpg" alt="Apekon hero: black page with a wireframe blob and headline" width="480" height="300" loading="lazy">
+        <img src="references/apekon-light.jpg" alt="Apekon after scrolling: white section with the headline We see the business behind the technology" width="480" height="300" loading="lazy">
+      </div>
+      <div class="body">
+        <div class="top"><h3><span class="num">8</span>Apekon</h3><a href="https://apekon.com/" target="_blank" rel="noopener">apekon.com</a></div>
+        <p class="sec">Hero → We see the business behind the technology</p>
+        <dl><dt>برمی‌داریم</dt><dd>ترنزیشن مشکی به سفید با اسکرول. خود Apekon هم‌رده‌ی مستقیم G2MEX ـه: «Digital Product Strategy &amp; Engineering».</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>ترنزیشن بین هیرو و سکشن بعد</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/vine-globe.jpg" alt="Vine Ventures team section: a dotted globe with arcs to San Francisco, Boston, New York and Tel Aviv" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">3</span>Vine Ventures</h3><a href="https://vineventures.com/" target="_blank" rel="noopener">vineventures.com</a></div>
+        <p class="sec">Team</p>
+        <dl><dt>برمی‌داریم</dt><dd>گلوب نقطه‌ای که ازش کمان‌ها به شهرها وصل می‌شن، با برچسب مونو. فقط گلوب؛ زمینه‌ی کرمش رو نه.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>تیم یا «کجا کار می‌کنیم» (با داده‌ی نمونه)</dd></dl>
+      </div>
+    </article>
+
+    <article class="ref">
+      <div class="shots"><img src="references/vandanar-ink.jpg" alt="Vandana Rajesh hero: smoky ink following the cursor behind large PRODUCT DESIGNER type" width="560" height="350" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3><span class="num">6</span>Vandana Rajesh</h3><a href="https://vandanar.design/" target="_blank" rel="noopener">vandanar.design</a></div>
+        <p class="sec">Hero background</p>
+        <dl><dt>برمی‌داریم</dt><dd>جوهر یا دود که دنبال ماوس پخش می‌شه، پشت تایپ بزرگ.</dd></dl>
+        <dl class="where"><dt>کجا</dt><dd>فقط چند جای خاص، با احتیاط</dd></dl>
+      </div>
+    </article>
+  </main>
+
+  <h2 class="group">از پیشنهادهای قبلی من</h2>
+  <p class="group">بقیه کنار رفتن، چون رفرنس‌های تو همون نیازها رو دقیق‌تر پوشش می‌دن.</p>
+  <div class="grid small">
+    <article class="ref">
+      <div class="shots"><img src="references/igloo.jpg" alt="Igloo Inc: an igloo assembled from glowing blocks" width="480" height="300" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3>Igloo Inc.</h3><a href="https://www.igloo.inc" target="_blank" rel="noopener">igloo.inc</a></div>
+        <dl><dt>برمی‌داریم</dt><dd>شیئی که جلوی چشم از قطعه‌ها سرهم می‌شه. مکمل Elsalaz برای هیرو.</dd></dl>
+      </div>
+    </article>
+    <article class="ref">
+      <div class="shots"><img src="references/resend.jpg" alt="Resend: serif headline beside a dark cube" width="480" height="300" loading="lazy"></div>
+      <div class="body">
+        <div class="top"><h3>Resend</h3><a href="https://resend.com" target="_blank" rel="noopener">resend.com</a></div>
+        <dl><dt>برمی‌داریم</dt><dd>فقط برای انتخاب فونت: جفت سریف و سنس (قدم ۲.۲).</dd></dl>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="group">ضد رفرنس</h2>
+  <p class="group">زمینه‌ی کرم و گرم؛ همون حسی که از نسخه‌ی قبلی دوست نداشتی. زمینه‌ی Vine Ventures هم کرمه، برای همین از اون فقط گلوب رو برمی‌داریم.</p>
+  <div class="grid small">
+    <article class="ref">
+      <div class="shots"><img src="references/antimetal.jpg" alt="Antimetal: warm cream background with a serif headline" width="480" height="300" loading="lazy"></div>
+      <div class="body"><div class="top"><h3>Antimetal</h3><a href="https://antimetal.com" target="_blank" rel="noopener">antimetal.com</a></div></div>
+    </article>
+  </div>
+</div>
+</body>
+</html>

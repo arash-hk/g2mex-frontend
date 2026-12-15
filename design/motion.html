@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX motion (step 2.4)</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Step 2.4 sketch: the thread (three options) + the motion vocabulary. Colour, type and layout are final (DESIGN.md). */
+@font-face{font-family:'Mona Sans';src:url('../brand/fonts/MonaSans[wdth,wght].ttf') format('truetype');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--white:#FFFFFF;--mist:#F4F5F7;--night:#0A0B0D;--night-2:#15161A;--ink-900:#0A0B0D;--ink-500:#5B5F6A;--ink-400:#8A8F99;--ink-300:#B9BDC5;--ink-200:#E3E5EA;--ink-100:#EEF0F3;
+  --bone:#F2F3F5;--night-dim:#9A9EA8;--night-line:#24262C;--blue-500:#0022FF;--blue-600:#0019C2;--blue-400:#5A6EFF;
+  --sans:'Mona Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--fa:'Vazirmatn',system-ui,sans-serif;
+  /* motion tokens (proposal) */
+  --ease-out:cubic-bezier(.22,1,.36,1);--ease-inout:cubic-bezier(.65,0,.35,1);--ease-in:cubic-bezier(.55,0,1,.45);
+  --t-micro:160ms;--t-short:320ms;--t-med:600ms;--t-long:1200ms;--stagger:60ms}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink-900);font:15px/1.8 var(--fa);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--ink-500);font-weight:400;font-size:.55em}
+header p{color:var(--ink-500);margin:0 0 6px;max-width:78ch}
+.rmtoggle{display:inline-flex;align-items:center;gap:8px;margin-top:10px;background:#fff;border:1px solid var(--ink-200);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.rmtoggle input{accent-color:var(--blue-500);width:16px;height:16px}
+h2.g{font-size:22px;margin:clamp(44px,6vw,80px) 0 4px}
+p.g{color:var(--ink-500);margin:0 0 16px;max-width:78ch}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{background:#fff;border:1px solid var(--ink-200);border-radius:24px;padding:16px;display:grid;gap:12px;align-content:start}
+.opt h3{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rec{font-size:11px;border-radius:999px;padding:0 9px;background:var(--blue-500);color:#fff;font-weight:600}
+.opt>p{margin:0;color:var(--ink-500);font-size:14px;line-height:1.7}
+.opt ul{margin:0;padding-inline-start:18px;font-size:13.5px;line-height:1.7;display:grid;gap:2px}
+.opt .risk{color:var(--ink-500)}
+.hint{direction:ltr;text-align:center;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-400)}
+
+/* ---------- scroll scenes (LTR) ---------- */
+.scene{direction:ltr;text-align:left;height:480px;overflow:auto;border-radius:16px;border:1px solid var(--ink-200);background:var(--white);position:relative;font-family:var(--sans);scrollbar-width:thin;overscroll-behavior:contain}
+.sec{min-height:300px;padding:26px 22px 26px 56px;position:relative;border-bottom:1px dashed var(--ink-200)}
+.sec:last-child{border-bottom:0;min-height:340px}
+.sec .eb{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-500)}
+.sec h4{margin:8px 0 8px;font:600 24px/1.04 var(--sans);font-stretch:112%;letter-spacing:-.03em}
+.sec p{margin:0;font-size:13px;line-height:1.55;color:var(--ink-500);max-width:30ch}
+.sec.night{background:var(--night);color:var(--bone);margin:0 8px;border-radius:20px;border:0}
+.sec.night .eb,.sec.night p{color:var(--night-dim)}
+.badge{width:34px;height:34px;margin-top:16px;display:block}
+.badge circle.ring{fill:none;stroke:var(--ink-900);stroke-width:2.4;stroke-dasharray:1.2 5.2;stroke-linecap:round;transition:stroke-dasharray var(--t-med) var(--ease-out),stroke var(--t-med) var(--ease-out)}
+.badge circle.core{fill:var(--ink-300);transition:fill var(--t-short) var(--ease-out),r var(--t-short) var(--ease-out)}
+.sec.night .badge circle.ring{stroke:var(--bone)}
+.is-built .badge circle.ring{stroke-dasharray:200 0;stroke:var(--blue-500)}
+.sec.night.is-built .badge circle.ring{stroke:var(--blue-400)}
+.is-built .badge circle.core{fill:var(--blue-500)}
+
+/* A · travelling line */
+.thread{position:absolute;left:28px;top:0;width:2px;pointer-events:none;z-index:2}
+.thread .track{position:absolute;inset:0;background:radial-gradient(circle,var(--ink-300) 1.2px,transparent 1.5px) 0 0/2px 8px repeat-y}
+.thread .fill{position:absolute;left:0;top:0;width:2px;background:var(--blue-500);border-radius:2px;height:0}
+.thread .head{position:absolute;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 0 6px rgba(0,34,255,.12)}
+.node{position:absolute;z-index:3;left:22px;width:14px;height:14px;border-radius:50%;background:var(--white);border:2px dotted var(--ink-400);transition:background var(--t-short) var(--ease-out),border var(--t-short) var(--ease-out),transform var(--t-short) var(--ease-out)}
+.node.on{background:var(--blue-500);border:2px solid var(--blue-500);transform:scale(1.15)}
+
+/* B · particles */
+.scene.b .sec{padding-left:22px;background:transparent}
+.scene.b .sec.night{background:rgba(10,11,13,.92)}
+.scene.b canvas{position:sticky;top:0;display:block;width:100%;height:480px;margin-bottom:-480px;pointer-events:none}
+
+/* C · local fills */
+.scene.c .sec{padding-left:22px}
+.pathc{width:100%;max-width:300px;height:56px;margin-top:14px;display:block;overflow:visible}
+.pathc .base{fill:none;stroke:var(--ink-300);stroke-width:2;stroke-dasharray:1.5 7;stroke-linecap:round}
+.pathc .draw{fill:none;stroke:var(--blue-500);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset var(--t-long) var(--ease-inout)}
+.is-built .pathc .draw{stroke-dashoffset:0}
+.sec.night .pathc .draw{stroke:var(--blue-400)}
+.sec.night .pathc .base{stroke:var(--night-line)}
+
+/* ---------- vocabulary ---------- */
+.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--ink-200);border-radius:24px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.card h3{margin:0;font-size:16px}
+.card p{margin:0;color:var(--ink-500);font-size:14px;line-height:1.7}
+.ltr{direction:ltr;text-align:left}
+.lane{position:relative;height:26px;border-bottom:1px dashed var(--ink-200);display:flex;align-items:center}
+.lane span{position:absolute;left:0;font:500 11px var(--mono);color:var(--ink-500)}
+.lane i{position:absolute;left:150px;width:12px;height:12px;border-radius:50%;background:var(--blue-500)}
+.lanes.run .lane i{transform:translateX(calc(var(--w) - 180px))}
+.play{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ink-300);background:#fff;font:500 13px var(--sans);cursor:pointer;direction:ltr}
+table.tok{width:100%;border-collapse:collapse;font-size:13px}
+table.tok td{padding:6px 8px;border-bottom:1px solid var(--ink-200)}
+table.tok td.n{direction:ltr;text-align:left;font:12px var(--mono);white-space:nowrap}
+.demo-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;direction:ltr}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font:500 15px var(--sans);text-decoration:none;border:1px solid transparent;transition:background var(--t-micro) var(--ease-out),border-color var(--t-micro) var(--ease-out)}
+.btn.p{background:var(--blue-500);color:#fff}.btn.p:hover{background:var(--blue-600)}
+.btn.p .arr{display:inline-block;transition:transform var(--t-short) var(--ease-out)}.btn.p:hover .arr{transform:translateX(4px)}
+.btn.g{border-color:var(--ink-300);color:var(--ink-900)}.btn.g:hover{border-color:var(--ink-900)}
+.mini{text-decoration:none;width:190px;min-height:120px;border-radius:20px;background:var(--mist);padding:16px;display:grid;align-content:space-between;transition:background var(--t-short) var(--ease-out);font-family:var(--sans);color:var(--ink-900)}
+.mini b{font:600 16px var(--sans)}
+.mini:hover{background:var(--ink-100)}
+.mini svg{width:28px;height:28px}
+.mini .ring{fill:none;stroke:var(--blue-500);stroke-width:2;stroke-dasharray:1.2 5;stroke-linecap:round;transition:stroke-dasharray var(--t-short) var(--ease-out)}
+.mini:hover .ring,.mini:focus-visible .ring{stroke-dasharray:200 0}
+.card .reveal{color:var(--ink-900);font:600 34px/1.05 var(--sans);font-stretch:118%;letter-spacing:-.035em;direction:ltr;text-align:left;margin:0}
+.reveal .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.reveal .ln span{display:block;transform:translateY(105%);transition:transform var(--t-med) var(--ease-out)}
+.reveal.in .ln span{transform:none}
+.reveal.in .ln:nth-child(2) span{transition-delay:var(--stagger)}
+
+/* reduced motion: final states, no movement (real OS setting or the toggle on this page) */
+.rm *,.rm *::before,.rm *::after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+@media (max-width:1000px){.opts{grid-template-columns:1fr}.vocab{grid-template-columns:1fr}.scene{height:440px}.scene.b canvas{height:440px;margin-bottom:-440px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="badge" viewBox="0 0 34 34"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <h1>G2MEX · موشن و نخ صفحه <span>قدم ۲.۴ · انتخاب شد: A، با ورود هیرو از B</span></h1>
+    <p>«نخ» یعنی ایده‌ای که از هیرو تا آخر صفحه سفر می‌کنه: <b>از نقطه به خط کامل</b>. هر کدوم از سه قاب پایین یه صفحه‌ی کوچیکه که داخلش اسکرول می‌شه (هیرو، مسیر، FDE، خدمات، CTA). اسکرول کن و ببین هر نسخه چطور «ساخته شدن» رو نشون می‌ده.</p>
+    <p>رنگ، فونت و لی‌اوت نهایی‌ان. متن‌های انگلیسی موقتن.</p>
+    <label class="rmtoggle"><input type="checkbox" id="rm"> نمایش حالت «حرکت خاموش»</label>
+  </header>
+
+  <h2 class="g">نخ صفحه: سه نسخه</h2>
+  <p class="g">داخل هر قاب اسکرول کن.</p>
+  <div class="opts">
+    <!-- A -->
+    <section class="opt" aria-labelledby="ta">
+      <h3 id="ta">A · خط سازنده <span class="rec">انتخاب شد</span></h3>
+      <div class="scene a" data-scene="a" tabindex="0" aria-label="Option A: a dotted line fills with blue as you scroll">
+        <div class="thread"><div class="track"></div><div class="fill"></div><div class="head"></div></div>
+        <div class="sec"><div class="eb">Hero</div><h4>Ideas, built to reach the market.</h4><p>The line starts at the centre dot of the logo.</p><svg class="badge" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></svg></div>
+        <div class="sec"><div class="eb">01 · Process</div><h4>Discover → Automate.</h4><p>Each stage is a node on the line.</p><svg class="badge" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></svg></div>
+        <div class="sec night"><div class="eb">02 · FDE</div><h4>An engineer at your side.</h4><p>On night panels the line turns lighter blue.</p><svg class="badge" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></svg></div>
+        <div class="sec"><div class="eb">03 · Services</div><h4>What we build.</h4><p>Dotted icons fill when the line reaches them.</p><svg class="badge" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></svg></div>
+        <div class="sec"><div class="eb">04 · Start</div><h4>Tell us what you want to build.</h4><p>The line ends in the contact button.</p><svg class="badge" viewBox="0 0 34 34" aria-hidden="true"><circle class="ring" cx="17" cy="17" r="14"/><circle class="core" cx="17" cy="17" r="4"/></svg></div>
+      </div>
+      <p>یه خط نقطه‌چین از نقطه‌ی وسط لوگو توی هیرو شروع می‌شه و کنار صفحه پایین میاد. با اسکرول آبی و پر می‌شه، به هر سکشن که می‌رسه گره‌ش روشن می‌شه و آیکون‌های نقطه‌چین اون سکشن کامل می‌شن. آخرش هم به دکمه‌ی تماس می‌رسه.</p>
+      <ul><li>داستان رو روشن می‌گه: «از اینجا شروع کردی، تا اینجا ساخته شد»</li><li>رفرنس‌ها: Framer Pathline، لبه‌ی نقطه‌ای Misc</li><li>سبک: SVG و CSS، بدون WebGL</li><li class="risk">ریسک: یه خط عمودی کنار صفحه توی موبایل جا می‌گیره؛ توی موبایل خط از کنار به یه نوار پیشرفت باریک بالای سکشن تبدیل می‌شه</li></ul>
+    </section>
+    <!-- B -->
+    <section class="opt" aria-labelledby="tb">
+      <h3 id="tb">B · نقطه‌های سرهم‌شونده</h3>
+      <div class="scene b" data-scene="b" tabindex="0" aria-label="Option B: one field of dots re-forms into a new shape per section">
+        <canvas aria-hidden="true"></canvas>
+        <div class="sec"><div class="eb">Hero</div><h4>Ideas, built to reach the market.</h4><p>Dots form the polyhedron.</p></div>
+        <div class="sec"><div class="eb">01 · Process</div><h4>Discover → Automate.</h4><p>They line up into the path.</p></div>
+        <div class="sec night"><div class="eb">02 · FDE</div><h4>An engineer at your side.</h4><p>They gather into the G.</p></div>
+        <div class="sec"><div class="eb">03 · Team</div><h4>Where we work.</h4><p>They become the globe.</p></div>
+        <div class="sec"><div class="eb">04 · Start</div><h4>Tell us what you want to build.</h4><p>They settle into a grid.</p></div>
+      </div>
+      <p>یه میدان از نقطه‌ها پشت کل صفحه هست که برای هر سکشن به یه شکل جدید درمیاد: چندوجهی، مسیر، حرف G، گلوب. با ماوس هم کنار می‌رن.</p>
+      <ul><li>خلاقانه‌ترین و «وای‌دار»ترین؛ نزدیک به Antigravity و Igloo</li><li class="risk">ریسک: سنگین‌ترین (Canvas یا WebGL روی کل صفحه)، و روی موبایل باید خیلی ساده بشه</li><li class="risk">ریسک: شکل‌ها تزئینی‌ان؛ پیام «ساختن» کمتر از A روشنه</li></ul>
+    </section>
+    <!-- C -->
+    <section class="opt" aria-labelledby="tc">
+      <h3 id="tc">C · پر شدن محلی</h3>
+      <div class="scene c" data-scene="c" tabindex="0" aria-label="Option C: each section fills its own dotted element when it comes into view">
+        <div class="sec"><div class="eb">Hero</div><h4>Ideas, built to reach the market.</h4><p>Nothing travels between sections.</p><svg class="pathc" viewBox="0 0 300 56"><path class="base" d="M4 46C70 46 70 10 150 10S230 46 296 46"/><path class="draw" d="M4 46C70 46 70 10 150 10S230 46 296 46"/></svg></div>
+        <div class="sec"><div class="eb">01 · Process</div><h4>Discover → Automate.</h4><p>Each section fills its own dotted shape when it enters.</p><svg class="pathc" viewBox="0 0 300 56"><path class="base" d="M4 30H296"/><path class="draw" d="M4 30H296"/></svg></div>
+        <div class="sec night"><div class="eb">02 · FDE</div><h4>An engineer at your side.</h4><p>Same rule on night panels.</p><svg class="pathc" viewBox="0 0 300 56"><path class="base" d="M4 46L80 12 160 40 296 8"/><path class="draw" d="M4 46L80 12 160 40 296 8"/></svg></div>
+        <div class="sec"><div class="eb">03 · Services</div><h4>What we build.</h4><p>Icons, charts and paths draw in.</p><svg class="pathc" viewBox="0 0 300 56"><path class="base" d="M4 28C60 0 100 56 150 28S240 0 296 28"/><path class="draw" d="M4 28C60 0 100 56 150 28S240 0 296 28"/></svg></div>
+        <div class="sec"><div class="eb">04 · Start</div><h4>Tell us what you want to build.</h4><p>Quiet and light.</p><svg class="pathc" viewBox="0 0 300 56"><path class="base" d="M4 46H296"/><path class="draw" d="M4 46H296"/></svg></div>
+      </div>
+      <p>هیچ چیزی بین سکشن‌ها سفر نمی‌کنه. هر سکشن وقتی وارد صفحه می‌شه، المان نقطه‌چین خودش رو پر می‌کنه: آیکون، نمودار یا مسیر.</p>
+      <ul><li>سبک‌ترین و ساده‌ترین برای ساخت و موبایل</li><li class="risk">ریسک: نخ مشترکی نیست؛ هر سکشن جدا حس می‌شه و «اتصال» داستان گم می‌شه</li></ul>
+    </section>
+  </div>
+
+  <h2 class="g">واژگان موشن</h2>
+  <p class="g">این‌ها با هر نسخه‌ای از نخ یکسانن.</p>
+  <div class="vocab">
+    <div class="card">
+      <h3>منحنی‌ها</h3>
+      <p>Settle برای ورود و هاور؛ Glide برای حرکت‌های وابسته به اسکرول و تغییر حالت؛ Exit فقط برای خروج.</p>
+      <div class="lanes ltr" id="lanes">
+        <div class="lane"><span>settle · .22,1,.36,1</span><i style="transition:transform var(--t-long) var(--ease-out)"></i></div>
+        <div class="lane"><span>glide · .65,0,.35,1</span><i style="transition:transform var(--t-long) var(--ease-inout)"></i></div>
+        <div class="lane"><span>exit · .55,0,1,.45</span><i style="transition:transform var(--t-long) var(--ease-in)"></i></div>
+        <div class="lane"><span>linear (never)</span><i style="transition:transform var(--t-long) linear;background:var(--ink-300)"></i></div>
+      </div>
+      <button class="play" id="playLanes" type="button">▶ Play</button>
+    </div>
+    <div class="card">
+      <h3>مدت‌ها</h3>
+      <table class="tok"><tbody>
+        <tr><td>Micro: رنگ هاور، فوکوس</td><td class="n">160ms</td></tr>
+        <tr><td>Short: هاور کارت، فلش، باز شدن منو</td><td class="n">320ms</td></tr>
+        <tr><td>Medium: ورود متن و کارت</td><td class="n">600ms</td></tr>
+        <tr><td>Long: پر شدن مسیر، صحنه</td><td class="n">1200ms</td></tr>
+        <tr><td>Stagger بین آیتم‌ها</td><td class="n">60ms</td></tr>
+        <tr><td>هیچ انیمیشنی بیشتر از (به‌جز اسکرول)</td><td class="n">1600ms</td></tr>
+      </tbody></table>
+    </div>
+    <div class="card">
+      <h3>ورود متن</h3>
+      <p>هر خط از زیر ماسک بالا میاد (۶۰۰ms، Settle، با ۶۰ms فاصله). بدون محو شدن، بدون blur.</p>
+      <p class="reveal" id="reveal"><span class="ln"><span>Ideas, built</span></span><span class="ln"><span>to reach the market.</span></span></p>
+      <button class="play" id="playReveal" type="button">↻ Replay</button>
+    </div>
+    <div class="card">
+      <h3>هاور</h3>
+      <p>دکمه‌ی اصلی: آبی یه پله تیره‌تر و فلش ۴px جلو. کارت: زمینه یه پله تیره‌تر و آیکون نقطه‌چین کامل می‌شه. هیچ‌چیز بزرگ نمی‌شه یا نمی‌پره.</p>
+      <div class="demo-row">
+        <a class="btn p" href="#playReveal">Book a call <span class="arr">→</span></a>
+        <a class="btn g" href="#playReveal">How we work</a>
+        <a class="mini" href="#playReveal"><svg viewBox="0 0 28 28" aria-hidden="true"><circle class="ring" cx="14" cy="14" r="11"/><circle cx="14" cy="14" r="3.5" fill="var(--blue-500)"/></svg><b>Fast build</b></a>
+      </div>
+    </div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>حالت «حرکت خاموش» (prefers-reduced-motion)</h3>
+      <p>هیچ چیزی با اسکرول حرکت نمی‌کنه یا جابه‌جا نمی‌شه. همه‌ی المان‌ها از اول توی حالت نهایی‌ان: خط کاملاً آبی، گره‌ها روشن، آیکون‌ها کامل. نقطه‌ها به ماوس واکنش نشون نمی‌دن. فقط تغییر رنگ هاور (بدون انیمیشن) می‌مونه. تیک بالای صفحه همین حالت رو شبیه‌سازی می‌کنه.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const rmBox = document.getElementById('rm');
+  const reduced = () => mq.matches || rmBox.checked;
+  rmBox.checked = mq.matches;
+  rmBox.addEventListener('change', () => { document.body.classList.toggle('rm', rmBox.checked); refreshAll(); });
+  document.body.classList.toggle('rm', rmBox.checked);
+
+  /* ---------- A: travelling line ---------- */
+  const A = document.querySelector('[data-scene="a"]');
+  const thread = A.querySelector('.thread'), fill = thread.querySelector('.fill'), head = thread.querySelector('.head');
+  const secsA = [...A.querySelectorAll('.sec')];
+  const nodes = secsA.map(s => { const n = document.createElement('span'); n.className = 'node'; A.appendChild(n); return n; });
+  function layoutA() {
+    thread.style.height = A.scrollHeight + 'px';
+    secsA.forEach((s, i) => { nodes[i].style.top = (s.offsetTop + 34) + 'px'; });
+    // over night panels the line switches to blue-400 (DESIGN.md: no thin blue-500 lines on night)
+    const stops = [];
+    secsA.forEach(s => { if (s.classList.contains('night')) { const a = s.offsetTop, b = a + s.offsetHeight; stops.push(`var(--blue-500) ${a}px, var(--blue-400) ${a}px, var(--blue-400) ${b}px, var(--blue-500) ${b}px`); } });
+    fill.style.background = stops.length ? `linear-gradient(to bottom, var(--blue-500) 0px, ${stops.join(', ')}, var(--blue-500) 100%)` : 'var(--blue-500)';
+    fill.style.backgroundSize = `2px ${A.scrollHeight}px`;
+  }
+  function updateA() {
+    const total = A.scrollHeight;
+    const y = reduced() ? total : Math.min(total, A.scrollTop + A.clientHeight * 0.55);
+    fill.style.height = y + 'px';
+    head.style.top = (y - 6) + 'px';
+    head.style.display = reduced() ? 'none' : 'block';
+    secsA.forEach((s, i) => {
+      const on = y >= s.offsetTop + 40;
+      nodes[i].classList.toggle('on', on); s.classList.toggle('is-built', on);
+    });
+  }
+  A.addEventListener('scroll', () => requestAnimationFrame(updateA), { passive: true });
+
+  /* ---------- C: local fills ---------- */
+  const C = document.querySelector('[data-scene="c"]');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-built'); }), { root: C, threshold: 0.45 });
+  C.querySelectorAll('.sec').forEach(s => io.observe(s));
+  function updateC() { if (reduced()) C.querySelectorAll('.sec').forEach(s => s.classList.add('is-built')); }
+
+  /* ---------- B: morphing dot field ---------- */
+  const B = document.querySelector('[data-scene="b"]'), cv = B.querySelector('canvas'), ctx = cv.getContext('2d');
+  const N = 150; let W = 0, H = 0, dpr = 1, mouse = { x: -999, y: -999 };
+  function shapes(w, h) {
+    const cx = w * 0.66, cy = h * 0.5, R = Math.min(w, h) * 0.26, out = [];
+    // 0 polyhedron-ish: points on a rotated dodecahedron silhouette (two pentagon rings + centre)
+    out.push(Array.from({ length: N }, (_, i) => { const k = i % 15, ring = Math.floor(i / 15) % 3; const a = k / 15 * Math.PI * 2 + ring * 0.21; const r = [R, R * .62, R * .25][ring]; const j = (i * 7.3) % 1 - .5; return [cx + Math.cos(a) * r + j * 4, cy + Math.sin(a) * r * .95]; }));
+    // 1 path: a wave across
+    out.push(Array.from({ length: N }, (_, i) => { const t = i / (N - 1); return [w * 0.08 + t * w * 0.86, cy + Math.sin(t * Math.PI * 2) * R * 0.35]; }));
+    // 2 the G: dotted left half + solid right half and crossbar
+    out.push(Array.from({ length: N }, (_, i) => { if (i < 30) { const a = (Math.PI / 2) + (i / 29) * Math.PI; return [cx + Math.cos(a) * R, cy - Math.sin(a) * R]; } if (i < 120) { const a = -Math.PI / 2 + ((i - 30) / 89) * (Math.PI / 2 + Math.PI * 0.22); return [cx + Math.cos(a) * R, cy - Math.sin(a) * R]; } const t = (i - 120) / 29; return [cx + R - t * R * 0.85, cy]; }));
+    // 3 globe: lat/long dots
+    out.push(Array.from({ length: N }, (_, i) => { const lat = (Math.floor(i / 15) / 9 - .5) * Math.PI * .9, lon = (i % 15) / 15 * Math.PI * 2; const x = Math.cos(lat) * Math.cos(lon), z = Math.cos(lat) * Math.sin(lon); return [cx + x * R, cy + Math.sin(lat) * R + z * 2]; }));
+    // 4 grid
+    out.push(Array.from({ length: N }, (_, i) => [w * 0.1 + (i % 15) * (w * 0.8 / 14), h * 0.2 + Math.floor(i / 15) * (h * 0.6 / 9)]));
+    return out;
+  }
+  let S = [];
+  function sizeB() { const r = B.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = B.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); S = shapes(W, H); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function drawB() {
+    ctx.clearRect(0, 0, W, H);
+    const secs = [...B.querySelectorAll('.sec')];
+    const mid = B.scrollTop + H * 0.5;
+    let idx = 0; secs.forEach((s, i) => { if (s.offsetTop <= mid) idx = i; });
+    const s = secs[idx], local = Math.min(1, Math.max(0, (mid - s.offsetTop) / s.offsetHeight));
+    const from = S[idx], to = S[Math.min(idx + 1, S.length - 1)];
+    const t = reduced() ? 0 : ease(Math.max(0, (local - 0.55) / 0.45));
+    const nightOn = secs[idx].classList.contains('night') || (t > .5 && secs[Math.min(idx + 1, secs.length - 1)].classList.contains('night'));
+    for (let i = 0; i < N; i++) {
+      let x = from[i][0] + (to[i][0] - from[i][0]) * t, y = from[i][1] + (to[i][1] - from[i][1]) * t;
+      if (!reduced()) { const dx = x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy); if (d < 70) { const k = (1 - d / 70) * 14; x += dx / (d || 1) * k; y += dy / (d || 1) * k; } }
+      ctx.fillStyle = i % 9 === 0 ? (nightOn ? '#5A6EFF' : '#0022FF') : (nightOn ? 'rgba(242,243,245,.75)' : 'rgba(10,11,13,.55)');
+      ctx.beginPath(); ctx.arc(x, y, i % 9 === 0 ? 3.2 : 2.3, 0, 7); ctx.fill();
+    }
+  }
+  B.addEventListener('scroll', () => requestAnimationFrame(drawB), { passive: true });
+  B.addEventListener('pointermove', e => { const r = B.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; requestAnimationFrame(drawB); });
+  B.addEventListener('pointerleave', () => { mouse = { x: -999, y: -999 }; requestAnimationFrame(drawB); });
+
+  function refreshAll() { layoutA(); updateA(); updateC(); sizeB(); drawB(); }
+  new ResizeObserver(refreshAll).observe(document.body);
+  document.fonts.ready.then(refreshAll);
+  refreshAll();
+
+  /* ---------- vocabulary demos ---------- */
+  const lanes = document.getElementById('lanes');
+  document.getElementById('playLanes').addEventListener('click', () => {
+    lanes.style.setProperty('--w', lanes.clientWidth + 'px');
+    lanes.classList.remove('run'); void lanes.offsetWidth; lanes.classList.add('run');
+    setTimeout(() => lanes.classList.remove('run'), 2600);
+  });
+  const rev = document.getElementById('reveal');
+  const playRev = () => { rev.classList.remove('in'); void rev.offsetWidth; requestAnimationFrame(() => rev.classList.add('in')); };
+  document.getElementById('playReveal').addEventListener('click', playRev);
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) playRev(); }, { threshold: .6 }).observe(rev);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX sections (step 3.1)</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Step 3.1: section order as a page map. Block height is proportional to the planned section height. */
+@font-face{font-family:'Mona Sans';src:url('../brand/fonts/MonaSans[wdth,wght].ttf') format('truetype');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--white:#FFFFFF;--mist:#F4F5F7;--night:#0A0B0D;--deep:#0A1450;--ink-900:#0A0B0D;--ink-500:#5B5F6A;--ink-400:#8A8F99;--ink-300:#B9BDC5;--ink-200:#E3E5EA;
+  --bone:#F2F3F5;--night-dim:#9A9EA8;--deep-dim:#AEB6E8;--blue-500:#0022FF;--blue-400:#5A6EFF;--blue-300:#8E9CFF;--blue-50:#EEF1FF;
+  --sans:'Mona Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--fa:'Vazirmatn',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink-900);font:15px/1.8 var(--fa);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--ink-500);font-weight:400;font-size:.55em}
+header p{color:var(--ink-500);margin:0 0 6px;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0;font-size:13px;color:var(--ink-500)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid var(--ink-200)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;align-items:start}
+.col{background:#fff;border:1px solid var(--ink-200);border-radius:24px;padding:18px}
+.col h2{margin:0 0 2px;font-size:19px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rec{font-size:11px;border-radius:999px;padding:0 9px;background:var(--blue-500);color:#fff;font-weight:600}
+.col>p{margin:0 0 14px;color:var(--ink-500);font-size:14px}
+.map{direction:ltr;text-align:left;position:relative;padding-left:30px;display:grid;gap:6px;font-family:var(--sans)}
+.map::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:2px;background:radial-gradient(circle,var(--ink-300) 1.2px,transparent 1.5px) 0 0/2px 8px repeat-y}
+.sec{position:relative;border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:start;border:1px solid var(--ink-200)}
+.sec::before{content:"";position:absolute;left:-24px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--blue-500);box-shadow:0 0 0 3px #fff}
+.sec.nonode::before{background:#fff;border:2px dotted var(--ink-400);box-shadow:none;width:8px;height:8px;left:-22px}
+.sec .num{font:500 11px var(--mono);color:var(--ink-400);padding-top:3px}
+.sec b{font:600 15px/1.3 var(--sans);font-stretch:108%}
+.sec .k{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:8px;background:var(--blue-50);color:var(--blue-500);white-space:nowrap;align-self:start}
+.sec .k.read{background:#EEF0F3;color:var(--ink-500)}
+.sec small{grid-column:2/4;font-size:12.5px;line-height:1.5;color:var(--ink-500)}
+.sec small{direction:rtl;text-align:right;font-family:var(--fa)}
+.sec.night::before,.sec.deep::before{left:-30px}
+.sec em{grid-column:2/4;font-style:normal;font:500 10.5px var(--mono);color:var(--ink-400);letter-spacing:.02em}
+.sec.white{background:var(--white)}
+.sec.mist{background:var(--mist);border-color:var(--mist)}
+.sec.night{background:var(--night);border-color:var(--night);color:var(--bone);margin:0 6px}
+.sec.night small{color:var(--night-dim)} .sec.night em{color:#6E727C} .sec.night .num{color:var(--night-dim)}
+.sec.night .k{background:#1B1E2E;color:var(--blue-300)} .sec.night .k.read{background:#1C1D22;color:var(--night-dim)}
+.sec.deep{background:var(--deep);border-color:var(--deep);color:#fff;margin:0 6px}
+.sec.deep small{color:var(--deep-dim)} .sec.deep em{color:#7E88C4} .sec.deep .num{color:var(--deep-dim)}
+.sec.deep .k{background:#16226A;color:var(--blue-300)}
+.sec.seam{border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.seamline{height:16px;margin:-6px 6px 0;background:radial-gradient(circle,var(--night) 1.2px,transparent 1.5px) 0 0/5px 5px,linear-gradient(to bottom,transparent,var(--night));border-radius:0}
+.sample{display:inline-block;font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:0 5px;background:#EEF0F3;color:var(--ink-500);margin-left:4px;vertical-align:1px}
+.sec.night .sample,.sec.deep .sample{background:#24262C;color:var(--night-dim)}
+.notes{margin-top:14px;display:grid;gap:4px;font-size:13.5px;padding-inline-start:18px}
+.notes .risk{color:var(--ink-500)}
+.checks{margin-top:24px;background:#fff;border:1px solid var(--ink-200);border-radius:16px;padding:14px 18px}
+.checks h2{font-size:17px;margin:0 0 6px}
+.checks ul{margin:0;padding-inline-start:18px;display:grid;gap:4px;font-size:14px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G2MEX · سکشن‌ها و ترتیبشون <span>قدم ۳.۱ · انتخاب شد: B</span></h1>
+    <p>هر بلوک یه سکشنه، به رنگ سطحی که روش ساخته می‌شه. نقطه‌ی آبی کنار هر بلوک گره‌ایه که خط نخ از روش رد می‌شه. برچسب کنار هر سکشن می‌گه «دیدنی»‌ه (Watch: صحنه و موشن) یا «خوندنی» (Read: متن و مقایسه). زیر هر سکشن هم اومده که از کدوم رفرنس میاد.</p>
+    <p>هر چیزی که <span class="sample">Sample</span> داره، فعلاً با داده‌ی نمونه ساخته می‌شه.</p>
+    <div class="legend"><span><i style="background:var(--white)"></i>White</span><span><i style="background:var(--mist)"></i>Mist</span><span><i style="background:var(--night)"></i>Night panel</span><span><i style="background:var(--deep)"></i>Deep (یه بار)</span><span><i style="background:var(--blue-500);border-radius:50%"></i>گره‌ی خط</span></div>
+  </header>
+
+  <div class="cols">
+    <!-- ========== B (recommended) first in reading order ========== -->
+    <section class="col" aria-labelledby="b">
+      <h2 id="b">B · متمرکز، ۹ سکشن <span class="rec">انتخاب شد</span></h2>
+      <p>فقط چیزهایی که بدون داده‌ی واقعی هم صادقانه و قوی‌ان. بخش‌های نمونه‌کار و تیم بعداً، وقتی داده‌ی واقعی داشتید، اضافه می‌شن.</p>
+      <div class="map">
+        <div class="sec white nonode"><span class="num">00</span><b>Nav</b><span></span><small>Lockup، سه لینک، «Talk to us». با اسکرول پایین مخفی می‌شه.</small></div>
+        <div class="sec white"><span class="num">01</span><b>Hero</b><span class="k">Watch</span><small>نقطه‌ها جمع می‌شن و چندوجهی رو می‌سازن، شش وجه پر می‌شن، اسم برند بزرگ پایینش، دو CTA. خط از نقطه‌ی وسط چندوجهی شروع می‌شه.</small><em>Elsalaz · Misc · Antigravity · Igloo</em></div>
+        <div class="seamline" aria-hidden="true"></div>
+        <div class="sec night seam"><span class="num">02</span><b>Process: idea to automation</b><span class="k">Watch</span><small>شش مرحله روی یه مسیر که با اسکرول کشیده می‌شه؛ هر مرحله یه خط توضیح. ورود با لبه‌ی نقطه‌ای (تنها seam صفحه).</small><em>Framer Pathline · Misc seam</em></div>
+        <div class="sec white"><span class="num">03</span><b>The FDE difference</b><span class="k read">Read</span><small>بنتو: کارت بزرگ FDE (پروتوتایپ با AI کنار تو) + چهار کارت: بازار، سرعت ساخت، مشاوره‌ی بعد لانچ، اتوماسیون.</small><em>Misc bento</em></div>
+        <div class="sec night"><span class="num">04</span><b>Services</b><span class="k">Watch</span><small>لیست خدمات سمت چپ (شماره، تیتر، چک‌لیست)، کارت چسبیده سمت راست که برای هر خدمت شکلش عوض می‌شه.</small><em>Microdose</em></div>
+        <div class="sec white"><span class="num">05</span><b>Automate</b><span class="k">Watch</span><small>دیاگرام هاب که خودش پخش می‌شه: ورودی‌ها (فرم، ایمیل، سفارش) → AI agent و workflow → خروجی‌ها.</small><em>Aively</em></div>
+        <div class="sec deep"><span class="num">06</span><b>After launch: results <span class="sample">Sample</span></b><span class="k">Watch</span><small>کارت‌هایی با نمودار، رادار و لایه‌ها که خودشون پخش می‌شن: کاربرها، تبدیل، زمان صرفه‌جویی‌شده. تنها سکشن Deep.</small><em>Stric</em></div>
+        <div class="sec mist"><span class="num">07</span><b>FAQ</b><span class="k read">Read</span><small>هزینه، زمان، مالکیت کد، کار با تیم خود مشتری، بعد از لانچ.</small><em>—</em></div>
+        <div class="sec night"><span class="num">08</span><b>Contact <span class="sample">Sample cities</span></b><span class="k">Watch</span><small>خط به دکمه‌ی تماس می‌رسه. فرم کوتاه یا رزرو تماس. پس‌زمینه: گلوب نقطه‌ای با کمان به چند شهر.</small><em>Antigravity download panel · Vine globe</em></div>
+        <div class="sec white nonode"><span class="num">09</span><b>Footer</b><span></span><small>Lockup، لینک‌ها، ایمیل، شبکه‌ها، حقوقی.</small></div>
+      </div>
+      <ul class="notes">
+        <li>صادق: فقط دو جای داده‌ی نمونه (نتیجه‌ها و شهرها)، هر دو با برچسب</li>
+        <li>همه‌ی رفرنس‌هایی که گفتی جا دارن؛ گلوب Vine توی Contact</li>
+        <li>ریتم سطح‌ها: W · N · W · N · W · D · Mist · N · W، بدون دو سطح تیره پشت هم</li>
+        <li class="risk">ریسک: بدون نمونه‌کار، «اثبات» فقط از فرایند و موشن میاد</li>
+      </ul>
+    </section>
+
+    <!-- ========== A ========== -->
+    <section class="col" aria-labelledby="a">
+      <h2 id="a">A · کامل، ۱۲ سکشن</h2>
+      <p>همون B، به‌اضافه‌ی نوار لوگوی مشتری‌ها، نمونه‌کارها و تیم. سه تا بخش اضافه همه‌شون الان فقط داده‌ی نمونه دارن.</p>
+      <div class="map">
+        <div class="sec white nonode"><span class="num">00</span><b>Nav</b><span></span><small>مثل B.</small></div>
+        <div class="sec white"><span class="num">01</span><b>Hero</b><span class="k">Watch</span><small>مثل B.</small><em>Elsalaz · Misc · Antigravity · Igloo</em></div>
+        <div class="sec white"><span class="num">02</span><b>Client logos <span class="sample">Sample</span></b><span class="k read">Read</span><small>نوار لوگوی مشتری‌ها زیر هیرو.</small><em>—</em></div>
+        <div class="seamline" aria-hidden="true"></div>
+        <div class="sec night seam"><span class="num">03</span><b>Process</b><span class="k">Watch</span><small>مثل B.</small><em>Framer Pathline · Misc seam</em></div>
+        <div class="sec white"><span class="num">04</span><b>The FDE difference</b><span class="k read">Read</span><small>مثل B.</small><em>Misc bento</em></div>
+        <div class="sec night"><span class="num">05</span><b>Services</b><span class="k">Watch</span><small>مثل B.</small><em>Microdose</em></div>
+        <div class="sec white"><span class="num">06</span><b>Automate</b><span class="k">Watch</span><small>مثل B.</small><em>Aively</em></div>
+        <div class="sec deep"><span class="num">07</span><b>Results <span class="sample">Sample</span></b><span class="k">Watch</span><small>مثل B.</small><em>Stric</em></div>
+        <div class="sec white"><span class="num">08</span><b>Selected work <span class="sample">Sample</span></b><span class="k read">Read</span><small>سه نمونه‌کار با چیپ‌های پروژه.</small><em>Metalab</em></div>
+        <div class="sec white"><span class="num">09</span><b>Team &amp; where we work <span class="sample">Sample</span></b><span class="k">Watch</span><small>گلوب نقطه‌ای با کمان به شهرها، اسم اعضای تیم.</small><em>Vine Ventures</em></div>
+        <div class="sec mist"><span class="num">10</span><b>FAQ</b><span class="k read">Read</span><small>مثل B.</small><em>—</em></div>
+        <div class="sec night"><span class="num">11</span><b>Contact</b><span class="k">Watch</span><small>مثل B، بدون گلوب.</small><em>Antigravity download panel</em></div>
+        <div class="sec white nonode"><span class="num">12</span><b>Footer</b><span></span><small>مثل B.</small></div>
+      </div>
+      <ul class="notes">
+        <li>صفحه کامل‌تر و «شرکتی‌تر» به نظر میاد</li>
+        <li class="risk">ریسک: پنج جای داده‌ی نمونه؛ لوگو و نمونه‌کار ساختگی حتی با برچسب، اعتماد رو کم می‌کنن</li>
+        <li class="risk">ریسک: ۰۸ و ۰۹ دو سکشن سفید پشت همن و بعدش Mist میاد؛ نیمه‌ی پایین صفحه روشن و کند می‌شه</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="checks">
+    <h2>قانون‌هایی که هر دو ترتیب رعایت می‌کنن</h2>
+    <ul>
+      <li>هیچ دو سطح تیره (Night یا Deep) یا دو Mist پشت سر هم نیستن</li>
+      <li>Deep فقط یه بار (نتیجه‌ها)، لبه‌ی نقطه‌ای فقط یه بار (هیرو → Process)</li>
+      <li>سکشن‌های «خوندنی» روی سطح روشن‌ان (FDE و FAQ)، صحنه‌ها بیشتر روی Night</li>
+      <li>خط نخ از هیرو شروع می‌شه و توی Contact به دکمه می‌رسه؛ Nav و Footer گره ندارن</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

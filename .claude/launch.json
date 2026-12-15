@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "app",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": [
+        "dev",
+        "--port",
+        "3010"
+      ],
+      "port": 3010
+    },
+    {
+      "name": "design-sheets",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4180",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/arash/Documents/projects/G2MEX"
+      ],
+      "port": 4180
+    }
+  ]
+}

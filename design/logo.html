@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX logo (step 2.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+/* Direction A tokens (step 1.4). Mark sketches only; the wordmark letters are a system-font placeholder until type is chosen (2.2). */
+:root{--white:#FFFFFF;--sheet:#F4F5F7;--line:#E3E5EA;--ink:#0A0B0D;--dim:#5B5F6A;--night:#0A0B0D;--bone:#F2F3F5;--night-dim:#9A9EA8;
+  --blue:#0022FF;--blue-night:#5A6EFF;--sans:ui-sans-serif,-apple-system,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,Menlo,monospace;--fa:'Vazirmatn',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sheet);color:var(--ink);font:15px/1.8 var(--fa);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--dim);font-weight:400;font-size:.55em}
+header p{color:var(--dim);margin:0 0 6px;max-width:76ch}
+.concept{margin-top:clamp(40px,6vw,72px);border-top:1px solid var(--line);padding-top:clamp(24px,3vw,40px)}
+.concept h2{font-size:20px;margin:0 0 4px}
+.rec{display:inline-block;margin-inline-start:8px;font-size:12px;border-radius:999px;padding:0 10px;vertical-align:middle;background:var(--ink);color:#fff}
+.concept>p{color:var(--dim);margin:0 0 18px;max-width:76ch}
+.row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px;direction:ltr}
+.tile{border-radius:20px;border:1px solid var(--line);background:var(--white);display:grid;place-items:center;min-height:230px;padding:28px;position:relative;color:var(--ink);--dotc:var(--blue)}
+.tile.night{background:var(--night);border-color:#1E2026;color:var(--bone);--dotc:var(--blue-night)}
+.tile small{position:absolute;left:14px;bottom:10px;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tile.night small{color:var(--night-dim)}
+.mark{width:150px;height:auto}
+.lockup{display:inline-flex;align-items:center;gap:.38em;font:600 clamp(30px,3.4vw,42px)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.lockup svg{height:1.05em;width:auto}
+.favs{display:flex;gap:18px;align-items:flex-end}
+.fav{display:grid;place-items:center;background:var(--blue);color:#fff;--dotc:#fff}
+.fav svg{width:66%;height:66%}
+.f64{width:64px;height:64px;border-radius:15px}.f32{width:32px;height:32px;border-radius:8px}.f16{width:16px;height:16px;border-radius:4px}
+.fav.ink{background:var(--ink);--dotc:var(--blue-night)}
+.favcol{display:grid;gap:14px;justify-items:center}
+ul{margin:16px 0 0;padding-inline-start:18px;display:grid;gap:4px;max-width:80ch}
+.risk{color:var(--dim)}
+.s{fill:none;stroke:currentColor;stroke-width:12;stroke-linecap:butt;stroke-linejoin:miter}
+.d{fill:currentColor}
+.c{fill:var(--dotc)}
+.q{margin-top:clamp(40px,6vw,72px);background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.q h2{margin:0 0 6px;font-size:18px}
+@media (max-width:860px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Shared geometry: ring centre (50,50), radius 38, stroke 12. Opening at the top right (40°), crossbar from the right into the centre.
+         Left half (90°→270°) is the "prototype" half; the bottom right is the solid "product" half. Centre dot = the idea, in blue. -->
+
+    <!-- 1 · Dashed: three long dashes (the earlier Split G, fewer and longer dashes so it survives 16px) -->
+    <symbol id="g-dash" viewBox="0 0 100 100">
+      <path class="s" d="M79.1 25.6A38 38 0 0 0 50 12"/>
+      <path class="s" d="M50 12A38 38 0 0 0 50 88" stroke-dasharray="30 14.7"/>
+      <path class="s" d="M50 88A38 38 0 0 0 88 50H56"/>
+      <circle class="c" cx="50" cy="50" r="7"/>
+    </symbol>
+
+    <!-- 2 · Dotted: the prototype half is four dots on the ring (the page's dot motif), the product half is solid -->
+    <symbol id="g-dot" viewBox="0 0 100 100">
+      <path class="s" d="M79.1 25.6A38 38 0 0 0 50 12"/>
+      <circle class="d" cx="27.7" cy="19.3" r="6"/>
+      <circle class="d" cx="13.9" cy="38.3" r="6"/>
+      <circle class="d" cx="13.9" cy="61.7" r="6"/>
+      <circle class="d" cx="27.7" cy="80.7" r="6"/>
+      <path class="s" d="M50 88A38 38 0 0 0 88 50H56"/>
+      <circle class="c" cx="50" cy="50" r="7"/>
+    </symbol>
+    <!-- 2 · small-size cut (32px and below): three bigger dots -->
+    <symbol id="g-dot-sm" viewBox="0 0 100 100">
+      <path class="s" style="stroke-width:14" d="M79.1 25.6A38 38 0 0 0 50 12"/>
+      <circle class="d" cx="23.1" cy="23.1" r="8"/>
+      <circle class="d" cx="12" cy="50" r="8"/>
+      <circle class="d" cx="23.1" cy="76.9" r="8"/>
+      <path class="s" style="stroke-width:14" d="M50 88A38 38 0 0 0 88 50H56"/>
+      <circle class="c" cx="50" cy="50" r="8.5"/>
+    </symbol>
+
+    <!-- 3 · Arrow: dashed prototype half, and the crossbar runs out of the ring as an arrow (Go To Market) -->
+    <symbol id="g-arrow" viewBox="0 0 112 100">
+      <path class="s" d="M79.1 25.6A38 38 0 0 0 50 12"/>
+      <path class="s" d="M50 12A38 38 0 0 0 50 88" stroke-dasharray="30 14.7"/>
+      <path class="s" d="M50 88A38 38 0 0 0 88 50"/>
+      <path class="s" d="M56 50H104M92 37.5L104.5 50L92 62.5"/>
+      <circle class="c" cx="50" cy="50" r="7"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header>
+    <h1>G2MEX · لوگو <span>قدم ۲.۰ و ۲.۰b · Dotted G + وردمارک Mona Sans</span></h1>
+    <p>هر سه نسخه همون ایده‌ی Split G رو دارن: نیمه‌ی چپ «پروتوتایپ»ـه و نیمه‌ی راست «محصول». نقطه‌ی وسط هم ایده‌ست که آبیه. فرقشون توی این دو تا مشکلیه که برای Split G ثبت شده بود: خط‌چین توی ۱۶px خراب می‌شه، و معنی اسم (Go To Market) توی نشان نیست.</p>
+    <p>رنگ‌ها از جهت A ان. وردمارک نهایی (Mona Sans) توی بخش «وردمارک و لاک‌آپ» ـه؛ حروف کنار سه نسخه‌ی پایین هنوز اسکیس با فونت سیستم‌ان. فاوآیکن‌ها با <b>اندازه‌ی واقعی</b> کشیده شدن، بدون بزرگ‌نمایی.</p>
+  </header>
+
+  <section class="concept final" aria-labelledby="c0">
+    <h2 id="c0">انتخاب: ۲ · Dotted <span class="rec" style="background:var(--blue)">۱۳ دسامبر ۲۰۲۶</span></h2>
+    <p>نقطه‌ی وسط آبیه (روی مشکی آبی روشن، روی آبی سفید). از ۳۲px به پایین نسخه‌ی ساده با سه نقطه‌ی درشت استفاده می‌شه. وردمارک کامل بعد از انتخاب فونت (۲.۲) قفل می‌شه. همه‌ی تصویرهای این بخش خود فایل‌های <code>brand/</code> ان.</p>
+    <div class="row">
+      <div class="tile"><img src="../brand/g2mex-mark.svg" width="150" height="150" alt="G2MEX dotted G mark, ink with a blue centre dot"><small>g2mex-mark.svg</small></div>
+      <div class="tile night"><img src="../brand/g2mex-mark-night.svg" width="150" height="150" alt="G2MEX dotted G mark for dark backgrounds"><small>g2mex-mark-night.svg</small></div>
+      <div class="tile" style="background:var(--blue);border-color:var(--blue)"><img src="../brand/g2mex-mark-white.svg" width="150" height="150" alt="G2MEX dotted G mark in white on blue"><small style="color:#fff">g2mex-mark-white.svg</small></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="tile"><div class="favs"><img src="../brand/favicon.svg" width="64" height="64" alt="Favicon at 64 pixels"><img src="../brand/favicon.svg" width="32" height="32" alt="Favicon at 32 pixels"><img src="../brand/favicon.svg" width="16" height="16" alt="Favicon at 16 pixels"></div><small>favicon.svg · 64 · 32 · 16</small></div>
+      <div class="tile"><div class="favs"><img src="../brand/g2mex-mark-sm.svg" width="32" height="32" alt="Small mark at 32 pixels"><img src="../brand/g2mex-mark-sm.svg" width="24" height="24" alt="Small mark at 24 pixels"><img src="../brand/g2mex-mark-sm.svg" width="16" height="16" alt="Small mark at 16 pixels"></div><small>g2mex-mark-sm.svg · 32 · 24 · 16</small></div>
+      <div class="tile"><div style="direction:ltr;display:flex;align-items:center;gap:8px;background:#E9EBEF;border-radius:10px 10px 0 0;padding:8px 14px;font:13px var(--sans);color:var(--ink);min-width:220px"><img src="../brand/favicon.svg" width="16" height="16" alt="">G2MEX · Go To Market Experts</div><small>browser tab · 16</small></div>
+    </div>
+  </section>
+
+  <section class="concept final" aria-labelledby="w0">
+    <h2 id="w0">وردمارک و لاک‌آپ <span class="rec" style="background:var(--blue)">۲.۰b</span></h2>
+    <p>«G2MEX» با Mona Sans، وزن ۷۰۰، عرض ۱۱۸٪، فاصله‌ی حروف ‎-0.01em، به مسیر SVG تبدیل شده و به فایل فونت وابسته نیست. نشان ۱.۰۵ برابر ارتفاع حروفه و روی وسط ارتفاع حروف بزرگ تراز شده؛ فاصله‌ی نشان تا حروف ۰.۳۸em.</p>
+    <div class="row">
+      <div class="tile" style="grid-column:span 2"><img src="../brand/g2mex-lockup.svg" style="width:min(100%,420px);height:auto" alt="G2MEX lockup: dotted G mark and wordmark in ink"><small>g2mex-lockup.svg</small></div>
+      <div class="tile night"><img src="../brand/g2mex-lockup-night.svg" style="width:min(100%,260px);height:auto" alt="G2MEX lockup for dark backgrounds"><small>g2mex-lockup-night.svg</small></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="tile" style="background:var(--blue);border-color:var(--blue)"><img src="../brand/g2mex-lockup-white.svg" style="width:min(100%,260px);height:auto" alt="G2MEX lockup in white on blue"><small style="color:#fff">g2mex-lockup-white.svg</small></div>
+      <div class="tile"><img src="../brand/g2mex-wordmark.svg" style="width:min(100%,260px);height:auto" alt="G2MEX wordmark only"><small>g2mex-wordmark.svg</small></div>
+      <div class="tile"><div style="display:grid;gap:14px;justify-items:start"><img src="../brand/g2mex-lockup.svg" style="height:32px;width:auto" alt="Lockup at 32 pixels tall"><img src="../brand/g2mex-lockup.svg" style="height:24px;width:auto" alt="Lockup at 24 pixels tall"><img src="../brand/g2mex-lockup.svg" style="height:18px;width:auto" alt="Lockup at 18 pixels tall"></div><small>nav sizes · 32 · 24 · 18</small></div>
+    </div>
+    <div class="tile" id="overlay-check" style="margin-top:12px;min-height:0;place-items:start;direction:ltr;overflow-x:auto">
+      <div style="position:relative;line-height:0">
+        <span id="live" aria-hidden="true" style="font-family:'Mona Sans';font-weight:700;font-stretch:118%;letter-spacing:-.01em;font-size:200px;line-height:1;color:#FF4D00;white-space:nowrap;display:inline-block">G2MEX</span>
+        <img id="outl" src="../brand/g2mex-wordmark.svg" alt="" style="position:absolute;opacity:.55">
+      </div>
+      <small>check · orange = live Mona Sans text, dark = outlined SVG on top</small>
+    </div>
+  </section>
+
+  <section class="concept" aria-labelledby="c1">
+    <h2 id="c1">۱ · Dashed</h2>
+    <p>همون Split G قبلی، با سه خط‌تیره‌ی بلند به‌جای پنج‌تا. چون فاصله‌ها کمتر و بزرگ‌ترن، توی اندازه‌ی کوچیک دیرتر به‌هم می‌چسبن.</p>
+    <div class="row">
+      <div class="tile"><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Dashed G mark on white"><use href="#g-dash"/></svg><small>mark · white</small></div>
+      <div class="tile night"><span class="lockup" aria-label="G2MEX"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg>G2MEX</span><small>lockup · night</small></div>
+      <div class="tile"><div class="favcol"><div class="favs"><span class="fav f64"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg></span><span class="fav f32"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg></span><span class="fav f16"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg></span></div><div class="favs"><span class="fav ink f32"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg></span><span class="fav ink f16"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dash"/></svg></span></div></div><small>favicon 64 · 32 · 16</small></div>
+    </div>
+    <ul>
+      <li>کمترین تغییر نسبت به چیزی که دوست داشتی</li>
+      <li class="risk">ریسک: توی ۱۶px هنوز شبیه یه «C» با دو تا شکاف دیده می‌شه</li>
+      <li class="risk">ریسک: معنی Go To Market هنوز توش نیست</li>
+    </ul>
+  </section>
+
+  <section class="concept" aria-labelledby="c2">
+    <h2 id="c2">۲ · Dotted <span class="rec">پیشنهاد من</span></h2>
+    <p>نیمه‌ی پروتوتایپ از نقطه ساخته شده، همون نقطه‌هایی که توی کل صفحه هستن: شبکه‌ی نقطه، ذره‌ها و گلوب. برای اندازه‌ی ۳۲ و کوچیک‌تر یه نسخه‌ی ساده با سه نقطه‌ی درشت‌تر داره.</p>
+    <div class="row">
+      <div class="tile"><svg class="mark" viewBox="0 0 100 100" role="img" aria-label="Dotted G mark on white"><use href="#g-dot"/></svg><small>mark · white</small></div>
+      <div class="tile night"><span class="lockup" aria-label="G2MEX"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot"/></svg>G2MEX</span><small>lockup · night</small></div>
+      <div class="tile"><div class="favcol"><div class="favs"><span class="fav f64"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot"/></svg></span><span class="fav f32"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot-sm"/></svg></span><span class="fav f16"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot-sm"/></svg></span></div><div class="favs"><span class="fav ink f32"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot-sm"/></svg></span><span class="fav ink f16"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#g-dot-sm"/></svg></span></div></div><small>favicon 64 · 32 (sm) · 16 (sm)</small></div>
+    </div>
+    <ul>
+      <li>لوگو و صفحه یه زبان دارن: نقطه‌ها توی هیرو می‌تونن جمع بشن و همین G رو بسازن</li>
+      <li>داستان «از نقطه تا خط کامل» رو دقیق‌تر از خط‌چین می‌گه</li>
+      <li class="risk">ریسک: دو نسخه داره (بزرگ و کوچیک) که باید هر دو نگه داشته بشن</li>
+      <li class="risk">ریسک: معنی Go To Market هنوز توش نیست؛ این کار رو اسم و شعار انجام می‌دن</li>
+    </ul>
+  </section>
+
+  <section class="concept" aria-labelledby="c3">
+    <h2 id="c3">۳ · Arrow</h2>
+    <p>نیمه‌ی پروتوتایپ خط‌چینه، و میله‌ی وسط G از حلقه بیرون می‌زنه و فلش می‌شه، یعنی «به سمت بازار».</p>
+    <div class="row">
+      <div class="tile"><svg class="mark" viewBox="0 0 112 100" role="img" aria-label="Arrow G mark on white"><use href="#g-arrow"/></svg><small>mark · white</small></div>
+      <div class="tile night"><span class="lockup" aria-label="G2MEX"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg>G2MEX</span><small>lockup · night</small></div>
+      <div class="tile"><div class="favcol"><div class="favs"><span class="fav f64"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg></span><span class="fav f32"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg></span><span class="fav f16"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg></span></div><div class="favs"><span class="fav ink f32"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg></span><span class="fav ink f16"><svg viewBox="0 0 112 100" aria-hidden="true"><use href="#g-arrow"/></svg></span></div></div><small>favicon 64 · 32 · 16</small></div>
+    </div>
+    <ul>
+      <li>تنها نسخه‌ای که معنی Go To Market رو توی خود نشان داره</li>
+      <li class="risk">ریسک: فلش زیاد دیده شده (لوگوهای حمل‌ونقل و فین‌تک)، و G رو نامتقارن و پهن می‌کنه</li>
+      <li class="risk">ریسک: توی ۱۶px فلش و خط‌چین با هم شلوغ می‌شن</li>
+    </ul>
+  </section>
+
+  <section class="q" aria-labelledby="q">
+    <h2 id="q">بعد از انتخاب</h2>
+    <p style="margin:0;color:var(--dim)">نسخه‌ی انتخاب‌شده رو دقیق می‌کنم (ضخامت‌ها، فاصله‌ی نقطه‌ها، وزن نوری توی اندازه‌های مختلف) و فایل‌های SVG رو توی <code>brand/</code> می‌ذارم. وردمارک کامل بعد از انتخاب فونت (قدم ۲.۲) قفل می‌شه.</p>
+  </section>
+</div>
+<script>
+// Place the outlined wordmark exactly over the live text: same em, aligned on the baseline and the first glyph's ink.
+document.fonts.ready.then(() => {
+  const live = document.getElementById('live'), img = document.getElementById('outl');
+  const place = () => {
+    const vb = [23.4 - 40, -729 - 40, 3890.6 + 80, 729 + 80]; // from the SVG viewBox (font units, em = 1000)
+    const em = 200, k = em / 1000;
+    img.style.width = (vb[2] * k) + 'px'; img.style.height = (vb[3] * k) + 'px';
+    // live text: baseline sits at ascender from the top of the line box; read it from a probe
+    const probe = document.createElement('span'); probe.style.cssText = 'display:inline-block;width:1px;height:0;vertical-align:baseline';
+    live.appendChild(probe);
+    const base = probe.getBoundingClientRect().top - live.getBoundingClientRect().top; probe.remove();
+    img.style.left = (vb[0] * k) + 'px'; img.style.top = (base + vb[1] * k) + 'px';
+  };
+  if (img.complete) place(); else img.onload = place;
+});
+</script>
+</body>
+</html>

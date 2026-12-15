@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T20:28:01.013570+00:00",
+  "title": "Design System: G2MEX",
+  "extensions": {
+    "colorMeta": {
+      "blue-500": {
+        "role": "primary",
+        "displayName": "Blue",
+        "canonical": "#0022FF",
+        "tonalRamp": [
+          "#00128F",
+          "#0019C2",
+          "#0022FF",
+          "#5A6EFF",
+          "#8E9CFF",
+          "#D9DFFF",
+          "#EEF1FF"
+        ]
+      },
+      "blue-600": {
+        "role": "primary",
+        "displayName": "Blue Hover",
+        "canonical": "#0019C2"
+      },
+      "blue-400": {
+        "role": "primary",
+        "displayName": "Blue on Night",
+        "canonical": "#5A6EFF"
+      },
+      "blue-300": {
+        "role": "primary",
+        "displayName": "Blue on Deep",
+        "canonical": "#8E9CFF"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF"
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#F4F5F7"
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0A0B0D",
+        "tonalRamp": [
+          "#0A0B0D",
+          "#2A2D33",
+          "#5B5F6A",
+          "#8A8F99",
+          "#B9BDC5",
+          "#E3E5EA",
+          "#EEF0F3",
+          "#F4F5F7"
+        ]
+      },
+      "ink-500": {
+        "role": "neutral",
+        "displayName": "Ink 500",
+        "canonical": "#5B5F6A"
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#0A0B0D"
+      },
+      "night-2": {
+        "role": "neutral",
+        "displayName": "Night 2",
+        "canonical": "#15161A"
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#F2F3F5"
+      },
+      "night-dim": {
+        "role": "neutral",
+        "displayName": "Night Dim",
+        "canonical": "#9A9EA8"
+      },
+      "deep": {
+        "role": "neutral",
+        "displayName": "Deep",
+        "canonical": "#0A1450"
+      },
+      "deep-dim": {
+        "role": "neutral",
+        "displayName": "Deep Dim",
+        "canonical": "#AEB6E8"
+      },
+      "error": {
+        "role": "state",
+        "displayName": "Error",
+        "canonical": "#D3261A"
+      },
+      "success": {
+        "role": "state",
+        "displayName": "Success",
+        "canonical": "#0B7A55"
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "Hero headline. Mona Sans 600, wdth 118."
+      },
+      "display-l": {
+        "displayName": "Display L",
+        "purpose": "Section headlines. Mona Sans 600, wdth 112."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and sub-section titles. Normal width."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intro paragraph under a headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Card text, captions."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "JetBrains Mono uppercase labels, stage numbers, HUD text."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Big numbers, tabular, wdth 118."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Entrances and hover. GSAP expo.out is close."
+      },
+      {
+        "name": "ease-glide",
+        "value": "cubic-bezier(.65,0,.35,1)",
+        "purpose": "Scroll-linked motion, state changes, path drawing. GSAP power3.inOut."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(.55,0,1,.45)",
+        "purpose": "Leaving only."
+      },
+      {
+        "name": "dur-micro",
+        "value": "160ms",
+        "purpose": "Colour on hover and focus."
+      },
+      {
+        "name": "dur-short",
+        "value": "320ms",
+        "purpose": "Card hover, arrow nudge, node fill, menu open."
+      },
+      {
+        "name": "dur-medium",
+        "value": "600ms",
+        "purpose": "Text and card entrances, dotted-to-solid fills."
+      },
+      {
+        "name": "dur-long",
+        "value": "1200ms",
+        "purpose": "Path drawing, polyhedron face fill."
+      },
+      {
+        "name": "stagger",
+        "value": "60ms",
+        "purpose": "Between items in a group."
+      },
+      {
+        "name": "max-single",
+        "value": "1600ms",
+        "purpose": "Ceiling for any single animation (scroll-scrubbed excepted)."
+      },
+      {
+        "name": "hero-assembly",
+        "value": "1800ms",
+        "purpose": "Ceiling for the first-load dot assembly into the polyhedron."
+      },
+      {
+        "name": "thread-reading-line",
+        "value": "55%",
+        "purpose": "Viewport height the thread fill is scrubbed to."
+      },
+      {
+        "name": "dot-repel",
+        "value": "130px / 12px",
+        "purpose": "Dot field: pointer radius and maximum push."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "final-state",
+        "purpose": "prefers-reduced-motion: everything renders finished; no scrub, no pointer reaction."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1440px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "One main action per view. Arrow nudges 4px on hover.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a call <span>→</span></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:#0022FF;color:#fff;font:500 15px/1 'Mona Sans',system-ui,sans-serif;text-decoration:none;transition:background .16s cubic-bezier(.22,1,.36,1)}.ds-btn-primary span{transition:transform .32s cubic-bezier(.22,1,.36,1)}.ds-btn-primary:hover{background:#0019C2}.ds-btn-primary:hover span{transform:translateX(4px)}.ds-btn-primary:active{background:#00128F}.ds-btn-primary:focus-visible{outline:2px solid #0022FF;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second action, outlined.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">How we work</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:46px;padding:0 20px;border-radius:999px;border:1px solid #B9BDC5;color:#0A0B0D;font:500 15px/1 'Mona Sans',system-ui,sans-serif;text-decoration:none;transition:border-color .16s cubic-bezier(.22,1,.36,1)}.ds-btn-secondary:hover{border-color:#0A0B0D}.ds-btn-secondary:focus-visible{outline:2px solid #0022FF;outline-offset:3px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Mist card with a dotted icon that closes into a solid line on hover.",
+      "html": "<a class=\"ds-card\" href=\"#\"><span class=\"n\">03</span><b>Fast build</b><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><circle cx=\"14\" cy=\"14\" r=\"11\"/></svg></a>",
+      "css": ".ds-card{display:grid;gap:10px;padding:24px;border-radius:24px;background:#F4F5F7;color:#0A0B0D;text-decoration:none;transition:background .32s cubic-bezier(.22,1,.36,1)}.ds-card .n{font:500 11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#5B5F6A}.ds-card b{font:600 20px/1.2 'Mona Sans',sans-serif}.ds-card circle{fill:none;stroke:#0022FF;stroke-width:2;stroke-dasharray:1.2 5;stroke-linecap:round;transition:stroke-dasharray .32s cubic-bezier(.22,1,.36,1)}.ds-card:hover{background:#EEF0F3}.ds-card:hover circle{stroke-dasharray:200 0}"
+    },
+    {
+      "name": "Night Panel",
+      "kind": "section",
+      "refersTo": "panel-night",
+      "description": "Inset rounded night section with a dot grid.",
+      "html": "<section class=\"ds-panel\"><p>Tell us what you want to build.</p></section>",
+      "css": ".ds-panel{margin:0 12px;padding:72px 32px;border-radius:32px;background:#0A0B0D radial-gradient(circle,rgba(242,243,245,.14) 1px,transparent 1.3px) 0 0/22px 22px;color:#F2F3F5;font:600 40px/1.05 'Mona Sans',sans-serif;font-stretch:112%;letter-spacing:-.03em}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "16px text to avoid iOS zoom; border ink-400 on white.",
+      "html": "<input class=\"ds-input\" placeholder=\"you@company.com\">",
+      "css": ".ds-input{height:46px;padding:0 14px;border-radius:14px;border:1px solid #8A8F99;background:#fff;color:#0A0B0D;font:400 16px 'Mona Sans',sans-serif}.ds-input::placeholder{color:#5B5F6A}.ds-input:focus-visible{outline:2px solid #0022FF;outline-offset:3px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "tag",
+      "refersTo": "tag",
+      "description": "Mono label chip; the grey variant marks sample data.",
+      "html": "<span class=\"ds-tag\">Sample</span>",
+      "css": ".ds-tag{display:inline-block;padding:3px 8px;border-radius:8px;background:#EEF1FF;color:#0022FF;font:500 11px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dots become a solid line",
+    "overview": "G2MEX (Go To Market Experts) takes an idea from discovery and a prototype built with an engineer at the client's side to a launched, automated business. The page tells that story with one motif: scattered dots that become something solid. The Dotted G mark says it in one glyph. In the hero, a field of dots gathers into a wireframe polyhedron whose six faces are the six stages, and they fill in blue one by one. From its centre dot a dotted line runs down the page and fills as the visitor scrolls, lighting each section's node and completing its dotted icons, until it ends in the contact button.\n\nThe surface is a clean, cool white with a few night panels for moments, one deep-blue section for results, and a single electric blue (#0022FF) used only for the primary action and for what is built. Display type is wide Mona Sans; reading type is the same family at normal width; labels are JetBrains Mono. Corners are soft and generous.\n\nWe reject cream or paper backgrounds, neon or blue gradients, glassmorphism, stock 3D, every section fading up the same way, and anything that hijacks the scroll.",
+    "keyCharacteristics": [
+      "White base, inset rounded night panels, one deep section.",
+      "One accent, blue #0022FF, only for actions and what is built.",
+      "Wide Mona Sans display, normal-width reading, mono labels.",
+      "Dots that become solid: the logo, the hero polyhedron, the thread.",
+      "Calm motion: Settle and Glide curves, nothing bounces."
+    ],
+    "rules": [
+      {
+        "name": "The Built Is Blue Rule",
+        "body": "Blue marks only the primary action, links and what has been built (filled faces, the drawn line, the logo's centre dot)."
+      },
+      {
+        "name": "The Surface Decides Blue Rule",
+        "body": "blue-500 on white and mist; blue-400 for links and lines on night; blue-300 on night-2 and deep. Never blue-500 text or thin lines on night or deep."
+      },
+      {
+        "name": "The Width Is Hierarchy Rule",
+        "body": "Display type is wide (wdth 112–125) at 32px and up; everything read at length stays at wdth 100."
+      },
+      {
+        "name": "The One Thread Rule",
+        "body": "The building line is the only element that travels between sections."
+      },
+      {
+        "name": "The Sample Label Rule",
+        "body": "Invented numbers, logos and quotes always carry a Sample tag."
+      }
+    ],
+    "dos": [
+      "Use inset rounded panels for night and deep.",
+      "Use the dotted seam only once, after the hero.",
+      "Keep display headlines to about eight words.",
+      "Render everything finished under reduced motion.",
+      "Pause off-screen canvases."
+    ],
+    "donts": [
+      "Cream, paper or warm backgrounds.",
+      "Gradients, glassmorphism, card shadows.",
+      "Radii above 32 except pills.",
+      "Scroll-jacking, bounce or scale on hover.",
+      "Third-party widgets.",
+      "Invented testimonials or logos shown as real."
+    ]
+  }
+}

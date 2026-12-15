@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX palette (step 2.1)</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+/* Step 2.1 palette. Every ratio on this page was measured with the WCAG 2.x formula (13 Dec 2026). Fonts are placeholders until 2.2. */
+:root{
+  --white:#FFFFFF;--mist:#F4F5F7;--night:#0A0B0D;--night-2:#15161A;--deep:#0A1450;
+  --ink-900:#0A0B0D;--ink-700:#2A2D33;--ink-500:#5B5F6A;--ink-400:#8A8F99;--ink-300:#B9BDC5;--ink-200:#E3E5EA;--ink-100:#EEF0F3;
+  --bone:#F2F3F5;--night-dim:#9A9EA8;--night-line:#24262C;--deep-dim:#AEB6E8;--deep-line:#1C2768;
+  --blue-50:#EEF1FF;--blue-100:#D9DFFF;--blue-300:#8E9CFF;--blue-400:#5A6EFF;--blue-500:#0022FF;--blue-600:#0019C2;--blue-700:#00128F;
+  --error:#D3261A;--success:#0B7A55;--error-night:#FF6B5E;--success-night:#3DD68C;
+  --sans:ui-sans-serif,-apple-system,'Helvetica Neue',Arial,sans-serif;--mono:ui-monospace,Menlo,monospace;--fa:'Vazirmatn',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink-900);font:15px/1.8 var(--fa);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px)}
+header h1{font-size:clamp(22px,2.6vw,32px);margin:0 0 6px;font-weight:700}
+header h1 span{color:var(--ink-500);font-weight:400;font-size:.55em}
+header p{color:var(--ink-500);margin:0 0 6px;max-width:76ch}
+h2{font-size:20px;margin:clamp(40px,6vw,64px) 0 6px}
+h2+p{color:var(--ink-500);margin:0 0 16px;max-width:76ch}
+code{direction:ltr;display:inline-block;font:13px var(--mono)}
+
+/* share bar */
+.share{display:flex;height:56px;border-radius:14px;overflow:hidden;border:1px solid var(--ink-200);direction:ltr}
+.share div{display:grid;place-items:center;font:500 12px var(--mono)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:13px;color:var(--ink-500)}
+
+/* surfaces */
+.surfaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.surf{border-radius:20px;padding:22px 22px 18px;direction:ltr;text-align:left;font-family:var(--sans);border:1px solid var(--ink-200);display:grid;gap:10px;align-content:start}
+.surf .eb{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.surf h3{margin:0;font:600 26px/1.08 var(--sans);letter-spacing:-.03em}
+.surf p{margin:0;font-size:14px;line-height:1.55}
+.surf a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.b{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;font:500 14px var(--sans);border:1px solid transparent;text-decoration:none!important}
+.surf dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font:12px var(--mono)}
+.surf dt{opacity:.75}.surf dd{margin:0}
+.s-white{background:var(--white);color:var(--ink-900)}
+.s-white .eb,.s-white p{color:var(--ink-500)} .s-white a{color:var(--blue-500)}
+.s-white .b1{background:var(--blue-500);color:#fff}.s-white .b2{border-color:var(--ink-300);color:var(--ink-900)}
+.s-mist{background:var(--mist);color:var(--ink-900)}
+.s-mist .eb,.s-mist p{color:var(--ink-500)} .s-mist a{color:var(--blue-500)}
+.s-mist .b1{background:var(--blue-500);color:#fff}.s-mist .b2{border-color:var(--ink-300);color:var(--ink-900);background:#fff}
+.s-night{background:var(--night);color:var(--bone);border-color:var(--night)}
+.s-night .eb,.s-night p{color:var(--night-dim)} .s-night a{color:var(--blue-400)}
+.s-night .b1{background:var(--blue-500);color:#fff}.s-night .b2{border-color:var(--night-line);color:var(--bone)}
+.s-deep{background:var(--deep);color:#fff;border-color:var(--deep)}
+.s-deep .eb,.s-deep p{color:var(--deep-dim)} .s-deep a{color:var(--blue-300)}
+.s-deep .b1{background:#fff;color:var(--deep)}.s-deep .b2{border-color:var(--deep-line);color:#fff}
+
+/* scales */
+.scale{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr));gap:8px;direction:ltr}
+.chip{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--ink-200);font-size:12px}
+.chip i{display:block;height:64px}
+.chip span{display:block;padding:6px 10px;line-height:1.4;font-family:var(--sans)}
+.chip b{font-weight:600}
+.chip em{font-style:normal;color:var(--ink-500);display:block;font-family:var(--mono);font-size:11px}
+
+/* tables + rules */
+.scroll-x{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--ink-200);border-radius:16px;overflow:hidden;font-size:14px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--ink-200);text-align:right;vertical-align:middle}
+th{background:#FAFBFC;font-weight:600}
+tr:last-child td{border-bottom:0}
+td.n{direction:ltr;text-align:left;font:13px var(--mono);white-space:nowrap}
+.ok{color:var(--success);font-weight:600}.warn{color:var(--error);font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.12)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rules div{background:#fff;border:1px solid var(--ink-200);border-radius:16px;padding:14px 18px}
+.rules h3{margin:0 0 6px;font-size:16px}
+.rules ul{margin:0;padding-inline-start:18px;display:grid;gap:4px}
+@media (max-width:760px){.rules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>G2MEX · پالت رنگ <span>قدم ۲.۱ · جهت A، کامل‌شده</span></h1>
+    <p>چهار سطح داریم: سفید (پایه)، Mist (سطح دوم روشن)، Night (لحظه‌های خاص) و Deep (آبی خیلی تیره، فقط یه بار در کل صفحه). آبی <code>#0022FF</code> فقط برای «چیزی که ساخته شده» و CTA اصلیه.</p>
+    <p>هر عددی که اینجا می‌بینی با فرمول WCAG اندازه گرفته شده. حداقل لازم: ۴.۵ برای متن معمولی، ۳ برای متن بزرگ (۲۴px به بالا) و برای لبه‌ی فیلدها و آیکون‌ها.</p>
+  </header>
+
+  <h2>سهم هر رنگ در صفحه</h2>
+  <p>تقریبی، برای حس تعادل. آبی کمه تا وقتی دیده می‌شه معنی داشته باشه.</p>
+  <div class="share" role="img" aria-label="Approximate share: white 62 percent, mist 12, night 18, deep 5, blue 3">
+    <div style="flex:62;background:var(--white)">White 62%</div>
+    <div style="flex:12;background:var(--mist)">Mist 12%</div>
+    <div style="flex:18;background:var(--night);color:var(--bone)">Night 18%</div>
+    <div style="flex:5;background:var(--deep);color:#fff">5%</div>
+    <div style="flex:3;background:var(--blue-500);color:#fff"></div>
+  </div>
+  <div class="legend"><span>White: پایه‌ی صفحه</span><span>Mist: کارت‌ها و سکشن‌های خوندنی روشن</span><span>Night: هیروهای دوم، خدمات، CTA پایانی</span><span>Deep: یه سکشن (نتیجه‌ها)</span><span>Blue: CTA و «ساخته‌شده»</span></div>
+
+  <h2>چهار سطح</h2>
+  <p>هر کارت با رنگ‌های واقعی همون سطح ساخته شده: تیتر، متن دوم، لینک، دکمه‌ها. عددها کنتراست متن دوم و لینک روی همون سطحه.</p>
+  <div class="surfaces">
+    <div class="surf s-white"><span class="eb">White · base</span><h3>Ideas, built to reach the market.</h3><p>Secondary text in Ink 500 for body copy and captions.</p><a href="#">Text link in Blue 500</a><div class="btns"><a class="b b1" href="#">Book a call</a><a class="b b2" href="#">See work</a></div>
+      <dl><dt>bg</dt><dd>#FFFFFF</dd><dt>text 2</dt><dd>6.38 : 1</dd><dt>link</dt><dd>7.86 : 1</dd><dt>button</dt><dd>white on blue 7.86</dd></dl></div>
+    <div class="surf s-mist"><span class="eb">Mist · second light</span><h3>Read, compare, decide.</h3><p>For FAQ, comparison tables and cards on white.</p><a href="#">Text link in Blue 500</a><div class="btns"><a class="b b1" href="#">Book a call</a><a class="b b2" href="#">See work</a></div>
+      <dl><dt>bg</dt><dd>#F4F5F7</dd><dt>text 2</dt><dd>5.85 : 1</dd><dt>link</dt><dd>7.20 : 1</dd></dl></div>
+    <div class="surf s-night"><span class="eb">Night · moments</span><h3>From the first sketch to launch.</h3><p>Secondary text in Night Dim. Links switch to Blue 400.</p><a href="#">Text link in Blue 400</a><div class="btns"><a class="b b1" href="#">Book a call</a><a class="b b2" href="#">See work</a></div>
+      <dl><dt>bg</dt><dd>#0A0B0D</dd><dt>text 2</dt><dd>7.34 : 1</dd><dt>link</dt><dd>4.79 : 1</dd></dl></div>
+    <div class="surf s-deep"><span class="eb">Deep · once per page</span><h3>What changes after launch.</h3><p>Secondary text in Deep Dim. Links in Blue 300. The main button turns white.</p><a href="#">Text link in Blue 300</a><div class="btns"><a class="b b1" href="#">Book a call</a><a class="b b2" href="#">See work</a></div>
+      <dl><dt>bg</dt><dd>#0A1450</dd><dt>text 2</dt><dd>8.67 : 1</dd><dt>link</dt><dd>6.79 : 1</dd><dt>button</dt><dd>deep on white 17.09</dd></dl></div>
+  </div>
+
+  <h2>خاکستری‌ها (Ink)</h2>
+  <p>خاکستری سرد و خنثی، بدون ته‌رنگ گرم. کرم یا کاغذی نداریم.</p>
+  <div class="scale">
+    <div class="chip"><i style="background:var(--ink-900)"></i><span><b>Ink 900</b><em>#0A0B0D</em>تیتر و متن اصلی</span></div>
+    <div class="chip"><i style="background:var(--ink-700)"></i><span><b>Ink 700</b><em>#2A2D33</em>متن روی Mist</span></div>
+    <div class="chip"><i style="background:var(--ink-500)"></i><span><b>Ink 500</b><em>#5B5F6A</em>متن دوم، placeholder</span></div>
+    <div class="chip"><i style="background:var(--ink-400)"></i><span><b>Ink 400</b><em>#8A8F99</em>لبه‌ی فیلد، غیرفعال</span></div>
+    <div class="chip"><i style="background:var(--ink-300)"></i><span><b>Ink 300</b><em>#B9BDC5</em>لبه‌ی دکمه‌ی دوم</span></div>
+    <div class="chip"><i style="background:var(--ink-200)"></i><span><b>Ink 200</b><em>#E3E5EA</em>خط جداکننده</span></div>
+    <div class="chip"><i style="background:var(--ink-100)"></i><span><b>Ink 100</b><em>#EEF0F3</em>هاور روی سفید</span></div>
+    <div class="chip"><i style="background:var(--mist)"></i><span><b>Mist</b><em>#F4F5F7</em>سطح دوم روشن</span></div>
+  </div>
+
+  <h2>سمت تیره</h2>
+  <p>برای Night و Deep.</p>
+  <div class="scale">
+    <div class="chip"><i style="background:var(--night)"></i><span><b>Night</b><em>#0A0B0D</em>سطح</span></div>
+    <div class="chip"><i style="background:var(--night-2)"></i><span><b>Night 2</b><em>#15161A</em>کارت روی Night</span></div>
+    <div class="chip"><i style="background:var(--night-line)"></i><span><b>Night line</b><em>#24262C</em>خط</span></div>
+    <div class="chip"><i style="background:var(--night-dim)"></i><span><b>Night dim</b><em>#9A9EA8</em>متن دوم</span></div>
+    <div class="chip"><i style="background:var(--bone)"></i><span><b>Bone</b><em>#F2F3F5</em>متن اصلی</span></div>
+    <div class="chip"><i style="background:var(--deep)"></i><span><b>Deep</b><em>#0A1450</em>سطح آبی تیره</span></div>
+    <div class="chip"><i style="background:var(--deep-line)"></i><span><b>Deep line</b><em>#1C2768</em>خط روی Deep</span></div>
+    <div class="chip"><i style="background:var(--deep-dim)"></i><span><b>Deep dim</b><em>#AEB6E8</em>متن دوم روی Deep</span></div>
+  </div>
+
+  <h2>آبی</h2>
+  <p>Blue 500 رنگ برنده. بقیه برای حالت‌ها و سطح‌های مختلفن.</p>
+  <div class="scale">
+    <div class="chip"><i style="background:var(--blue-50)"></i><span><b>Blue 50</b><em>#EEF1FF</em>زمینه‌ی برچسب</span></div>
+    <div class="chip"><i style="background:var(--blue-100)"></i><span><b>Blue 100</b><em>#D9DFFF</em>انتخاب متن</span></div>
+    <div class="chip"><i style="background:var(--blue-300)"></i><span><b>Blue 300</b><em>#8E9CFF</em>لینک روی Deep و Night 2</span></div>
+    <div class="chip"><i style="background:var(--blue-400)"></i><span><b>Blue 400</b><em>#5A6EFF</em>لینک و خط روی Night</span></div>
+    <div class="chip"><i style="background:var(--blue-500)"></i><span><b>Blue 500</b><em>#0022FF</em>CTA، «ساخته‌شده»</span></div>
+    <div class="chip"><i style="background:var(--blue-600)"></i><span><b>Blue 600</b><em>#0019C2</em>هاور CTA</span></div>
+    <div class="chip"><i style="background:var(--blue-700)"></i><span><b>Blue 700</b><em>#00128F</em>فشرده‌شدن CTA</span></div>
+  </div>
+
+  <h2>وضعیت‌ها</h2>
+  <p>فقط برای فرم تماس و پیام‌ها. هیچ‌وقت تزئینی استفاده نمی‌شن.</p>
+  <div class="scale">
+    <div class="chip"><i style="background:var(--error)"></i><span><b>Error</b><em>#D3261A</em>روی سفید ۵.۱۷</span></div>
+    <div class="chip"><i style="background:var(--success)"></i><span><b>Success</b><em>#0B7A55</em>روی سفید ۵.۳۴</span></div>
+    <div class="chip"><i style="background:var(--error-night)"></i><span><b>Error night</b><em>#FF6B5E</em>روی Night ۷.۰۵</span></div>
+    <div class="chip"><i style="background:var(--success-night)"></i><span><b>Success night</b><em>#3DD68C</em>روی Night ۱۰.۵۰</span></div>
+  </div>
+
+  <h2>جدول کنتراست</h2>
+  <p>ترکیب‌هایی که توی صفحه استفاده می‌شن. قرمز یعنی برای متن کوچیک ممنوعه و جلوش نوشته کجا اجازه داره.</p>
+  <div class="scroll-x">
+  <table>
+    <thead><tr><th scope="col">ترکیب</th><th scope="col">نسبت</th><th scope="col">وضعیت</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:#0A0B0D"></span>Ink 900 روی سفید</td><td class="n">19.69</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#5B5F6A"></span>Ink 500 روی سفید</td><td class="n">6.38</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#5B5F6A"></span>Ink 500 روی Mist</td><td class="n">5.85</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#8A8F99"></span>Ink 400 روی سفید</td><td class="n">3.25</td><td class="warn">فقط لبه‌ی فیلد، آیکون و متن ۲۴px+</td></tr>
+      <tr><td><span class="sw" style="background:#8A8F99"></span>Ink 400 روی Mist</td><td class="n">2.98</td><td class="warn">لبه‌ی فیلد روی Mist با Ink 500؛ یا فیلد روی کارت سفید</td></tr>
+      <tr><td><span class="sw" style="background:#0022FF"></span>سفید روی Blue 500 / Blue 500 روی سفید</td><td class="n">7.86</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#0019C2"></span>سفید روی Blue 600 (هاور)</td><td class="n">10.95</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#0022FF"></span>Blue 500 روی Blue 50</td><td class="n">6.98</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#F2F3F5"></span>Bone روی Night</td><td class="n">17.73</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#9A9EA8"></span>Night dim روی Night / Night 2</td><td class="n">7.34 / 6.74</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#5A6EFF"></span>Blue 400 روی Night</td><td class="n">4.79</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#5A6EFF"></span>Blue 400 روی Night 2</td><td class="n">4.40</td><td class="warn">روی کارت Night 2 از Blue 300 استفاده کن (۷.۱۹)</td></tr>
+      <tr><td><span class="sw" style="background:#0022FF"></span>Blue 500 روی Night</td><td class="n">2.55</td><td class="warn">فقط سطح پر (دکمه، وجه)، نه متن یا خط نازک</td></tr>
+      <tr><td><span class="sw" style="background:#FFFFFF"></span>سفید روی Deep</td><td class="n">17.09</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#AEB6E8"></span>Deep dim روی Deep</td><td class="n">8.67</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#8E9CFF"></span>Blue 300 روی Deep</td><td class="n">6.79</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#5A6EFF"></span>Blue 400 روی Deep</td><td class="n">4.16</td><td class="warn">فقط خط و متن ۲۴px+</td></tr>
+      <tr><td><span class="sw" style="background:#0022FF"></span>Blue 500 روی Deep</td><td class="n">2.18</td><td class="warn">استفاده نکن؛ روی Deep دکمه سفیده</td></tr>
+      <tr><td><span class="sw" style="background:#D3261A"></span>Error / Success روی سفید</td><td class="n">5.17 / 5.34</td><td class="ok">متن</td></tr>
+      <tr><td><span class="sw" style="background:#FF6B5E"></span>Error / Success night روی Night</td><td class="n">7.05 / 10.50</td><td class="ok">متن</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>قانون‌ها</h2>
+  <div class="rules">
+    <div><h3>Do</h3><ul>
+      <li>آبی فقط برای CTA اصلی، لینک و چیزی که «ساخته شده» (وجه پرشده‌ی چندوجهی، بخش پرشده‌ی مسیر، نقطه‌ی وسط لوگو)</li>
+      <li>روی Night لینک و خط با Blue 400، روی Deep با Blue 300</li>
+      <li>Deep فقط یه بار در کل صفحه</li>
+      <li>لبه‌ی فیلدهای فرم روی سفید با Ink 400 (۳.۲۵)، روی Mist با Ink 500 (Ink 400 روی Mist فقط ۲.۹۸ه)</li>
+      <li>فوکوس: ۲px، روی سفید Blue 500، روی Night Blue 400، روی Blue و Deep سفید</li>
+    </ul></div>
+    <div><h3>Don't</h3><ul>
+      <li>هیچ زمینه‌ی کرم، کاغذی یا گرم</li>
+      <li>گرادیان آبی یا نئونی</li>
+      <li>متن کوچیک یا خط نازک با Blue 500 روی Night یا Deep</li>
+      <li>دو سکشن Night یا Mist پشت سر هم بدون یه سکشن سفید بینشون</li>
+      <li>رنگ وضعیت (قرمز و سبز) برای تزئین</li>
+    </ul></div>
+  </div>
+</div>
+</body>
+</html>
