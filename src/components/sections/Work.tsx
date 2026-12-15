@@ -10,7 +10,7 @@ const featured = featuredSlugs.map((s) => projectBySlug(s)).filter((p): p is Pro
  */
 export function Work() {
   return (
-    <section id="work" aria-labelledby="work-title" className="py-[var(--panel-pad)]">
+    <section id="work" aria-labelledby="work-title" className="py-[var(--section-y)]">
       <div className="wrap">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>

@@ -158,7 +158,7 @@ export function Automate() {
         if (h.skip) { h.skip = false; return; }
         if (holding() || h.offscreen) t.pause();
       }, undefined, BEAT.hold);
-      t.to(mine, { opacity: 0, duration: 0.3, ease: ease.exit }, BEAT.hold);
+      t.to(mine, { opacity: 0, duration: dur.short, ease: ease.exit }, BEAT.hold);
       t.call(() => { setOutLit(false); setStep(0); }, undefined, BEAT.end - 0.05);
       t.set({}, {}, BEAT.end);
       tl.current = t;

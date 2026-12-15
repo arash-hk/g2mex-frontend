@@ -99,9 +99,17 @@ export function Engage() {
             </svg>
           </div>
 
-          <ol role="list" className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-8 lg:grid-cols-4 lg:gap-y-0">
+          <div className="relative">
+          {/* phone: the commitment as a rail of dots, each sized by how much that step asks of you (decorative) */}
+          <span aria-hidden="true" className="absolute top-14 bottom-4 left-[11px] w-[2px] bg-[radial-gradient(circle,var(--color-ink-500)_1px,transparent_1.2px)] bg-[length:2px_8px] md:hidden" />
+          <ol role="list" className="mt-12 grid gap-x-8 gap-y-12 max-md:pl-9 md:grid-cols-2 lg:mt-8 lg:grid-cols-4 lg:gap-y-0">
             {engage.steps.map((st, i) => (
-              <li key={st.n} data-step className="flex flex-col lg:row-span-4 lg:grid lg:grid-rows-subgrid">
+              <li key={st.n} data-step className="relative flex flex-col lg:row-span-4 lg:grid lg:grid-rows-subgrid">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-3 rounded-full bg-blue-400 md:hidden"
+                  style={{ width: 8 + st.level * 12, height: 8 + st.level * 12, left: -24 - (8 + st.level * 12) / 2, translate: "0 -50%", opacity: 0.45 + st.level * 0.55 }}
+                />
                 <div className="flex items-center gap-3">
                   <span className="label text-night-dim">{st.n}</span>
                   <span className={`label inline-flex h-6 items-center rounded-pill px-2.5 ${i === 0 ? "bg-blue-500/15 text-blue-300" : "bg-bone/8 text-bone/80"}`}>
@@ -119,6 +127,7 @@ export function Engage() {
               </li>
             ))}
           </ol>
+          </div>
           <a
             href={hero.primary.href}
             className="group mt-14 inline-flex h-[46px] items-center gap-2 rounded-pill bg-blue-500 px-5 text-button text-white transition-colors duration-micro ease-settle hover:bg-blue-600 active:bg-blue-700 focus-visible:outline-white"

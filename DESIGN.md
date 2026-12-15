@@ -536,3 +536,8 @@ Don't:
 - Results is the one place where blue gradients and glow are allowed (night panel, charts only); everywhere else the no-gradient rule stands.
 - Services: inactive dial numbers never drop below 55% opacity; the support line shows (small) on phone and tablet too.
 
+### Phase 6–7 pass, 15 Dec 2026
+- White sections share one rhythm: block padding `--section-y` (96 / 64 mobile). Two white sections in a row (Selected work → Fit Check) share one gap: the second has no top padding.
+- How we work together below 768: a dotted rail on the left with one `blue-400` dot per step, sized and weighted by how much the step asks of you (Idea check small, Build largest, Support smaller again). Decorative; the cost tags carry the meaning.
+- Every GSAP duration and ease comes from the motion tokens (`dur`, `ease`).
+

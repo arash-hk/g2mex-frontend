@@ -72,7 +72,7 @@ export function FitCheck() {
   );
 
   return (
-    <section ref={root} id="fit" aria-labelledby="fit-title" className="py-[var(--panel-pad)]">
+    <section ref={root} id="fit" aria-labelledby="fit-title" className="pb-[var(--section-y)]">
       <div className="wrap">
         <h2 id="fit-title" className="display-l max-w-[14ch] text-balance">
           {fit.headline}
