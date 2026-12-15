@@ -37,3 +37,12 @@ Then open http://localhost:4180/design/logo.html (also wired as `design-sheets` 
 ## Deploy
 
 TBD (phase 9).
+
+## Deploy (Dokploy)
+
+- Live: https://app.g2mex.com (Cloudflare in front, still `noindex` until launch; see `src/lib/site.ts`).
+- Dokploy: project **g2mex**, app **landing**, build type Dockerfile (`Dockerfile`, Next.js standalone on Node 22, port 3000).
+- Source: `ssh://git@ssh.github.com:443/arash-hk/g2mex-frontend.git`, branch `main`, read-only deploy key "g2mex-frontend deploy key".
+- Redeploy: push to `main`, then deploy from Dokploy (or add Dokploy's webhook to the GitHub repo to deploy on every push).
+- Environment: `CONTACT_WEBHOOK_URL` (the contact form returns 503 until it is set), optional `SITE_URL`.
+
