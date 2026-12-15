@@ -63,7 +63,7 @@ export function Hero() {
     () => {
       registerGsap();
       const root = section.current!;
-      const show = () => root.querySelectorAll<HTMLElement>("[data-hero-hide]").forEach((el) => (el.style.visibility = "visible"));
+      const show = () => root.querySelectorAll<HTMLElement>("[data-hero-hide], [data-hero-hide-md]").forEach((el) => (el.style.visibility = "visible"));
       if (prefersReducedMotion() || performance.now() > LATE_START) return show();
       // The timeline is built after the font promise, so it lives in its own context that cleanup reverts.
       let anim: gsap.Context | null = null;
@@ -72,14 +72,16 @@ export function Hero() {
         if (cancelled) return;
         if (performance.now() > LATE_START) return show();
         anim = gsap.context(() => {
-          const h1 = root.querySelector("h1")!, lead = root.querySelector("[data-lead]")!;
-          const splits = [SplitText.create(h1, { type: "lines", mask: "lines" }), SplitText.create(lead, { type: "lines", mask: "lines" })];
+          // the headline is on screen from the first paint (it is the page's largest content, LCP);
+          // only the lead, buttons, stage card and wordmark come in
+          // on phones the lead is the largest block on screen, so it is shown at once there too
+          const lead = root.querySelector("[data-lead]")!;
+          const wide = matchMedia("(min-width: 768px)").matches;
+          const splits = wide ? [SplitText.create(lead, { type: "lines", mask: "lines" })] : [];
           show();
-          gsap
-            .timeline({ onComplete: () => splits.forEach((s) => s.revert()) })
-            .from(splits[0].lines, { yPercent: 105, duration: dur.medium, ease: ease.settle, stagger: dur.stagger }, 0)
-            .from(splits[1].lines, { yPercent: 105, duration: dur.medium, ease: ease.settle, stagger: dur.stagger }, 0.25)
-            .from(root.querySelectorAll("[data-cta]"), { y: 8, opacity: 0, duration: dur.short, ease: ease.settle, stagger: dur.stagger }, 0.45)
+          const tl = gsap.timeline({ onComplete: () => splits.forEach((s) => s.revert()) });
+          if (wide) tl.from(splits[0].lines, { yPercent: 105, duration: dur.medium, ease: ease.settle, stagger: dur.stagger }, 0.05);
+          tl.from(root.querySelectorAll("[data-cta]"), { y: 8, opacity: 0, duration: dur.short, ease: ease.settle, stagger: dur.stagger }, 0.45)
             .from(root.querySelector("[data-card]"), { y: 8, opacity: 0, duration: dur.short, ease: ease.settle }, 1.1)
             .from(root.querySelector("[data-wordmark]"), { yPercent: 30, duration: dur.long, ease: ease.settle }, 0.2);
         }, root);
@@ -101,10 +103,10 @@ export function Hero() {
 
       <div className="wrap grid items-center gap-8 pt-8 md:pt-20 lg:grid-cols-[1.1fr_1fr]">
         <div ref={copy}>
-          <h1 id="hero-title" className="display-xl max-w-[13ch] text-pretty" data-hero-hide>
+          <h1 id="hero-title" className="display-xl max-w-[13ch] text-pretty">
             {hero.headline.strong} <span className="block text-ink-500">{hero.headline.soft}</span>
           </h1>
-          <p data-lead data-hero-hide className="mt-5 max-w-[44ch] text-pretty text-lead text-ink-500">
+          <p data-lead data-hero-hide-md className="mt-5 max-w-[44ch] text-pretty text-lead text-ink-500">
             {hero.lead}
           </p>
           <div className="mt-8 flex flex-wrap gap-2.5">

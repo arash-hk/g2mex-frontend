@@ -243,6 +243,12 @@ html.js [data-hero-hide] {
   visibility: hidden;
   animation: g2-show 0s 1s forwards;
 }
+@media (min-width: 768px) {
+  html.js [data-hero-hide-md] {
+    visibility: hidden;
+    animation: g2-show 0s 1s forwards;
+  }
+}
 @keyframes rise {
   from {
     transform: translateY(105%);

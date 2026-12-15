@@ -328,7 +328,7 @@ Never linear, except the scrubbed fill of the thread, which follows the scroll 1
 No single animation longer than 1600ms (scroll-scrubbed motion excepted). The hero assembly on first load is at most 1800ms in total, then the page is fully usable.
 
 ### Patterns
-- **Text entrance:** each line rises from behind a mask (translateY 105% → 0), 600ms Settle, 60ms between lines. No fade, no blur, no letter-by-letter.
+- **Text entrance:** each line rises from behind a mask (translateY 105% → 0), 600ms Settle, 60ms between lines. No fade, no blur, no letter-by-letter. **Exception (15 Dec 2026, phase 8):** the hero headline is on screen from the first paint (it is the page's largest content, so it sets LCP); from 768 the hero lead keeps its line entrance (below 768 the lead is the largest block, so it is shown at once too); the buttons, stage card and wordmark keep their entrance.
 - **Fill:** dotted outline → solid (dash gap closes), 600ms Settle; colour changes with it (ink → blue).
 - **Draw:** paths and charts draw along their length, 1200ms Glide.
 - **Dot field:** dots within 130px of the pointer move away by up to 12px and come back on leave. Hero and night panels only.
