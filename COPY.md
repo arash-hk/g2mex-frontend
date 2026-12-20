@@ -273,6 +273,91 @@ _Step 5.8, 15 Dec 2026: option A. Eyebrow "Start" removed (Impeccable craft floo
 - Legal: Privacy · Terms (`TODO: pages`)
 - © 2026 G2MEX
 
+## Agents as a Service (step 5.19, 20 Dec 2026) · APPROVED 20 Dec 2026
+Research and the agent list: `design/references-agents.md`. Position on the page: decided at the design step. Every agent and claim below is `TODO: confirm` until the team says we deliver it. The handoff to a person is the thread of the section.
+
+**Headline:** Agents that know when to hand over.
+_Not chosen: "Agents do the legwork. Your team closes." · "Agents as a service, built for your business."_
+
+**Lead:** Agents as a service: we build AI agents around how your business works, connect them to the tools you use and keep them running. They take the repetitive work and bring in your team the moment a person should decide.
+
+**How we deliver (three short lines):** Built for your process · Connected to your tools · Run and improved by us
+_`TODO: confirm` who owns the agent when we run it (the site promises "You own what we build")._
+
+**Agents** (name · one line · three steps · where a person takes over · sample result)
+
+| Agent | One line | Steps | Your team takes over | Sample result |
+|---|---|---|---|---|
+| **Lead finder** (featured) | Finds the right people and starts the conversation. | Find people who fit · Research each one · Send the first message | When a lead replies with interest, your rep gets the thread and a short brief. | 40 interested replies a month · `Sample` |
+| Inbound responder | Answers every new lead in minutes, day or night. | Reply within minutes · Ask the qualifying questions · Book the meeting | Your rep walks into the meeting with the answers already in the CRM. | First reply in under 2 minutes · `Sample` |
+| Support agent | Answers your customers and solves the routine cases. | Understand the question · Look up the order · Answer or fix it | Upset customers and out-of-policy cases go to a person, with a summary. | 6 in 10 questions answered without waiting · `Sample` |
+| Invoice processor | Reads invoices and enters them for you. | Read the invoice · Match it to the order · Enter it in your books | Anything that doesn't match waits for one approval. | 20 hours of data entry saved a week · `Sample` |
+| Weekly report | Tells you every Monday what changed and why. | Pull the numbers · Find what changed · Post the summary to Slack | Your team reads it and decides what to do. | Every Monday at 9:00 · `Sample` |
+
+All results: `Sample` on the page · `TODO: real data`.
+
+**Featured example: the lead finder's handoff** (a short sample thread; names and company are made up and labelled `Sample`)
+1. Agent → Sara (Northwind): "Hi Sara, saw Northwind just opened in Berlin. Teams growing that fast usually hit [problem] first. Worth a 15-minute call?"
+2. Sara: "Timing is good, actually. Can we talk next week?"
+3. Status: Interest found · Handed to Alex, your rep
+4. Alex: "Hi Sara, Alex here. Does Tuesday at 10:00 work?"
+_`[problem]` is written once we know the team's real target market._
+
+**You stay in control** (four items): Approve anything before it goes out · Set the limits: amounts, tone, channels · See every step it took · Pause it any time
+_`TODO: confirm` we build these controls into every agent._
+
+**CTA:** **Plan your first agent** → #contact
+_Not chosen: "Talk to us about an agent"._
+
+## Agents · marketing leads (step 5.19b, 20 Dec 2026) · DRAFT, awaiting approval
+Replaces the section above (the owner's focus moved to marketing leads; brief in `design/agents-research.md`, plan in `design/agents-plan.md`). Every agent, source and tool is `TODO: confirm` until the team says we deliver it. Figures are `Sample`. Each agent's run in the console (steps, outputs, log lines, sample people and numbers) lives in `src/content/agent-runs.ts` and is approved there; the agent list and page copy live in `src/content/agents.ts`.
+
+### Landing section (white, after Services)
+- **Headline:** Agents that find your next customers.
+- **Lead:** Pick an agent to watch it work, from the first search to the warm lead your team picks up.
+- **Agent picker:** one row of all ten agents (scrolls sideways, arrows from 768); the console plays the picked agent's run, and its top bar links **See how it works** → that agent's page
+- **Console:** the flagship run (market analysis → prospects → score → business review → re-check → you approve → send → handoff to Alex)
+- **Stages row:** the five stages, each listing its agents (links to their pages)
+- **Buttons:** **See all agents** → /agents · **Plan your first agent** → #contact
+
+### /agents
+- **Title (tab):** Marketing agents · G2MEX
+- **H1:** Marketing agents, built and run for you.
+- **Lead:** Agents for the parts of marketing that bring leads: knowing your market, finding likely customers, starting the conversation, getting found and bringing people back. Each one shows its work, step by step.
+- **Hero:** the dot-market demo: button **Run the prospect finder** · while running: "Scanning 1,240 companies" → "214 match your profile" → "38 above the line" → "Handed to your rep" · tag `Sample`
+- **Catalog · H2:** Our agents. · Lead: Ten agents for the parts of marketing that bring leads. Open one to see its workflow, step by step, with a sample run. · Cards grouped by stage: name, line, what it brings (`Sample`), **See how it works**
+- **Watch · H2:** Watch one run. · Lead: The prospect finder and the business review agent, working together from a market question to a warm reply. · the flagship run in the console
+- **Stages** (the stage names and lines below head the catalog rows; the funnel section is gone): Five jobs on the way to a lead.
+  1. **Know the market:** Who to sell to, and how big the chance is.
+  2. **Find likely customers:** The companies most likely to buy, with a reason to talk.
+  3. **Start the conversation:** A first message worth answering, and a fast reply to every inbound lead.
+  4. **Get found:** Content and search presence that bring buyers to you.
+  5. **Bring them back:** A timely nudge for people who went quiet.
+- **Sources and tools · H2:** What comes from where.
+  - Lead: Every agent reads from sources you can name and writes into the tools you already use.
+  - Sources: Google Maps · LinkedIn · Company websites · Reviews · Job posts · Your CRM
+  - Your tools: CRM · Google Sheets · Notion · Slack · Telegram · Email
+- **Flagship · H2:** From a list of names to a reason to talk.
+  - Body: The prospect finder picks the companies that fit. The business review agent studies each one and writes a one-page review of their business: what works, what's missing, and one idea. It re-checks every point on their live site, then waits for your approval before anything is sent.
+  - PDF preview: "Business review · Clinic A · Mitte (Sample)" · What works · What's missing · One idea
+  - Sample names are made up ("Clinic A · Mitte" … "Clinic E · Neukölln"): no name a real business could carry (review 20 Dec).
+- **Control · H2:** You stay in control.
+  - Approve every batch before it's sent · Every claim re-checked on the live site · Set the limits: who, how many, which channels · See every step it took · Pause it any time
+- **Setup · H2:** How we set it up.
+  1. **Map:** We map your market, your offer and where your leads come from.
+  2. **Build:** We build the agent on your sources and tools, with your approvals in place.
+  3. **Run:** It starts with a small batch, and you check every output.
+  4. **Improve:** We tune it from the replies and results, and keep it running.
+  - No durations until the team confirms them.
+- **Hero button:** **Plan your first agent** → #contact (the page closes with the contact form; review 20 Dec: no second closing CTA)
+
+### /agents/[slug] (one page per agent)
+- Breadcrumb: All agents / {stage} / {name} (no label above the H1) · H1 {name} · one line · "A person steps in" line
+- **Workflow · H2:** How it works · the agent's own run in the console
+- **Tools · H2:** What it reads and where it writes
+- **Related · H2:** Works well with
+- CTA as on /agents
+
 ## 404 (15 Dec 2026) · APPROVED 15 Dec 2026
 - Headline: "This page isn't here."
 - Line: "The link may be old, or the page has moved. Everything we've built is a click away."

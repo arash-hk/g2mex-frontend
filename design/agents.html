@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX agents (step 5.19)</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Step 5.19 sketch: Agents as a Service, direction B (five lanes, every line ends at a person). Colour, type and motion from DESIGN.md. */
+@font-face{font-family:'Mona Sans';src:url('../brand/fonts/MonaSans[wdth,wght].ttf') format('truetype');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--white:#FFFFFF;--mist:#F4F5F7;--night:#0A0B0D;--night-2:#15161A;--ink-900:#0A0B0D;--ink-700:#2A2D33;--ink-500:#5B5F6A;--ink-400:#8A8F99;--ink-300:#B9BDC5;--ink-200:#E3E5EA;--ink-100:#EEF0F3;
+  --bone:#F2F3F5;--night-dim:#9A9EA8;--night-line:#24262C;--blue-50:#EEF1FF;--blue-300:#8E9CFF;--blue-400:#5A6EFF;--blue-500:#0022FF;--blue-600:#0019C2;--blue-700:#00128F;
+  --sans:'Mona Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --settle:cubic-bezier(.22,1,.36,1);--glide:cubic-bezier(.65,0,.35,1);--exit:cubic-bezier(.55,0,1,.45);
+  --micro:160ms;--short:320ms;--medium:600ms;--long:1200ms;
+  --gutter:clamp(16px,3vw,32px);--section-y:96px;--container:1200px}
+@media (max-width:767px){:root{--section-y:64px}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink-900);font:400 16px/1.6 var(--sans);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px}
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.display-l{font-size:clamp(32px,4vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:600;font-stretch:112%}
+.title{font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
+.small{font-size:14px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- sheet chrome (not part of the section) ---------- */
+.sheet{background:var(--mist);border-bottom:1px solid var(--ink-200)}
+.sheet .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sheet h1{margin:0;font-size:15px;font-weight:600}
+.sheet p{margin:2px 0 0;color:var(--ink-500);font-size:14px}
+.sheet a{color:var(--blue-500)}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--white);border:1px solid var(--ink-200);border-radius:999px;padding:0 16px;font-size:14px;cursor:pointer}
+.toggle input{accent-color:var(--blue-500);width:16px;height:16px;margin:0}
+.stub{margin:12px;border-radius:0 0 32px 32px;background:var(--night);color:var(--night-dim);padding:40px 0 32px}
+.stub.next{background:none;color:var(--ink-400);border-radius:0;padding:24px 0 56px;margin:0}
+@media (max-width:767px){.stub{margin:8px;border-radius:0 0 24px 24px}}
+
+/* ---------- section ---------- */
+.agents{padding-block:var(--section-y)}
+.head{display:grid;gap:20px 64px;align-items:end}
+@media (min-width:1024px){.head{grid-template-columns:6fr 5fr}}
+.head h2{margin:0}
+.mask{display:block;overflow:hidden;padding-bottom:.06em}
+.mask>span{display:block}
+.pre .mask>span{transform:translateY(105%)}
+.lead{margin:0;color:var(--ink-500);max-width:52ch;text-wrap:pretty}
+.deliver{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;color:var(--ink-500)}
+.deliver li{display:flex;align-items:center;gap:8px}
+.deliver li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-500)}
+
+/* board: a night card holding the five lanes */
+.board{margin-top:48px;background:var(--night);color:var(--bone);border-radius:24px;padding:12px 32px 16px}
+@media (max-width:767px){.board{border-radius:20px;padding:8px 20px 12px;margin-top:32px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:16px 0;color:var(--night-dim);border-bottom:1px solid var(--night-line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.legend i{display:inline-block;width:24px;height:2px}
+.legend .ag{background:radial-gradient(circle,var(--ink-500) 1.2px,transparent 1.5px) 0 50%/8px 4px repeat-x;height:4px}
+.legend .pp{background:var(--blue-400);border-radius:2px}
+.tag{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:8px;padding:3px 8px;background:var(--night-line);color:var(--night-dim)}
+.cols{display:none}
+@media (min-width:768px){
+  .cols{display:grid;grid-template-columns:var(--lane-cols);gap:24px;padding:14px 0 0;color:var(--night-dim)}
+}
+:root{--lane-cols:220px minmax(0,1fr) 148px}
+@media (min-width:1024px){:root{--lane-cols:260px minmax(0,1fr) 160px}}
+
+.lanes{list-style:none;margin:0;padding:0}
+.lane{border-bottom:1px solid var(--night-line)}
+.lane:last-child{border-bottom:0}
+.row{all:unset;box-sizing:border-box;display:grid;gap:16px 24px;width:100%;padding:24px 12px;margin-inline:-12px;width:calc(100% + 24px);border-radius:16px;cursor:pointer;transition:background-color var(--micro) var(--settle)}
+.row:hover{background:var(--night-2)}
+.row:focus-visible{outline:2px solid var(--blue-400);outline-offset:-2px}
+@media (min-width:768px){.row{grid-template-columns:var(--lane-cols);align-items:start}}
+.who{display:grid;gap:4px}
+.who b{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.who b .chev{width:14px;height:14px;flex:none;color:var(--night-dim);transition:transform var(--short) var(--settle)}
+.lane.open .chev{transform:rotate(180deg)}
+.who em{font-style:normal;color:var(--night-dim)}
+.feat{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-300);background:color-mix(in srgb,var(--blue-500) 18%,transparent);border-radius:6px;padding:2px 6px}
+
+/* the line: dotted track, solid fill driven by --p (0..1) */
+.track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding-top:2px}
+.track .line{position:absolute;left:6px;right:-24px;top:8px;height:2px}
+.track .line .dots{position:absolute;inset:-1px 0;background:radial-gradient(circle,var(--ink-500) 1.2px,transparent 1.5px) 0 50%/8px 4px repeat-x}
+.track .line .fill{position:absolute;inset:0;background:var(--blue-400);border-radius:2px;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.step{position:relative;display:grid;gap:10px;padding-right:12px}
+.node{width:14px;height:14px;border-radius:50%;background:var(--night);border:1.5px dotted var(--ink-500);position:relative;z-index:1;transition:border-color var(--short) var(--settle),background-color var(--short) var(--settle)}
+.step span{color:var(--night-dim);transition:color var(--short) var(--settle)}
+.step.on .node{border:1.5px solid var(--blue-400);background:var(--blue-400)}
+.step.on span{color:var(--bone)}
+
+.person{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 4px;border-radius:999px;border:1.5px dotted var(--ink-500);color:var(--night-dim);font-size:14px;font-weight:500;white-space:nowrap;position:relative;transition:border-color var(--short) var(--settle),color var(--short) var(--settle),background-color var(--short) var(--settle)}
+@media (min-width:768px){.person{margin-top:-10px}}
+.person .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--night-line);color:var(--night-dim);transition:background-color var(--short) var(--settle),color var(--short) var(--settle)}
+.person .av svg{width:16px;height:16px}
+.person::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--blue-400);opacity:0;pointer-events:none}
+.lane.done .person{border:1.5px solid var(--blue-400);color:var(--bone);background:color-mix(in srgb,var(--blue-400) 12%,transparent)}
+.lane.done .person .av{background:var(--blue-400);color:var(--white)}
+.lane.pulse .person::after{animation:pulse 900ms var(--settle)}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.5)}}
+
+/* phones: the line runs down, steps beside it */
+@media (max-width:767px){
+  .track{grid-template-columns:1fr;gap:14px;padding:4px 0 0 0}
+  .track .line{left:6px;right:auto;top:10px;bottom:-34px;width:2px;height:auto}
+  .track .line .dots{inset:0 -1px;background:radial-gradient(circle,var(--ink-500) 1.2px,transparent 1.5px) 50% 0/4px 8px repeat-y}
+  .track .line .fill{transform-origin:50% 0;transform:scaleY(var(--p,0))}
+  .step{grid-template-columns:14px 1fr;align-items:center;gap:14px}
+  .person{margin-left:-12px}
+}
+
+/* details: what happens at the handoff */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--short) var(--settle)}
+.lane.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.inner{display:grid;gap:24px;padding:0 0 28px;opacity:0;transform:translateY(8px);transition:opacity var(--short) var(--settle),transform var(--short) var(--settle)}
+.lane.open .inner{opacity:1;transform:none}
+@media (min-width:768px){.inner{padding-left:calc(var(--lane-col1,220px) + 24px)}}
+@media (min-width:1024px){.inner{--lane-col1:260px}}
+.inner.has-chat{grid-template-columns:1fr}
+@media (min-width:1024px){.inner.has-chat{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}}
+.facts{display:grid;gap:20px;align-content:start}
+.facts .label{color:var(--night-dim);display:flex;gap:8px;align-items:center}
+.facts p{margin:6px 0 0}
+.facts .res{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.015em;font-stretch:108%}
+
+/* the sample thread: dotted while the agent writes, solid from the handoff */
+.chat{position:relative;padding-left:28px}
+.thread{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.chat .rail{position:absolute;left:6px;top:14px;bottom:18px;width:2px}
+.chat .rail .dots{position:absolute;inset:0 -1px;background:radial-gradient(circle,var(--ink-500) 1.2px,transparent 1.5px) 50% 0/4px 8px repeat-y}
+.chat .rail .fill{position:absolute;left:0;right:0;bottom:0;background:var(--blue-400);border-radius:2px;height:var(--hand,0px);transform-origin:50% 0;transform:scaleY(0);transition:transform var(--medium) var(--glide)}
+.chat.handed .rail .fill{transform:scaleY(1)}
+.msg{max-width:46ch;opacity:0;transform:translateY(10px);transition:opacity var(--medium) var(--settle),transform var(--medium) var(--settle)}
+.msg.in{opacity:1;transform:none}
+.msg .from{color:var(--night-dim);margin-bottom:4px}
+.msg p{margin:0;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5}
+.msg.agent p{border:1.5px dotted var(--ink-500);color:var(--bone)}
+.msg.them{justify-self:end;text-align:right}
+.msg.them p{background:var(--night-2);text-align:left}
+.msg.rep p{background:var(--blue-400);color:var(--white)}
+.msg .ph{color:var(--night-dim);border-bottom:1px dashed var(--night-dim)}
+.status{display:inline-flex;align-items:center;gap:8px;justify-self:start;color:var(--blue-300);opacity:0;transition:opacity var(--short) var(--settle)}
+.status.in{opacity:1}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue-400)}
+
+/* control row and CTA, on white */
+.control{display:grid;gap:24px;margin-top:56px;align-items:start}
+@media (min-width:1024px){.control{grid-template-columns:3fr 9fr;gap:32px}}
+.control h3{margin:0}
+.ctl{display:grid;gap:24px 32px;grid-template-columns:repeat(2,1fr);list-style:none;margin:0;padding:0}
+@media (min-width:768px){.ctl{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:420px){.ctl{grid-template-columns:1fr}}
+.ctl li{display:grid;gap:12px;color:var(--ink-700)}
+.ico{width:28px;height:28px;color:var(--blue-500)}
+.ico *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.5 3.5;transition:stroke-dasharray var(--medium) var(--settle)}
+.drawn .ico *{stroke-dasharray:60 0}
+.cta{margin-top:48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:var(--blue-500);color:var(--white);font-size:15px;font-weight:500;text-decoration:none;transition:background-color var(--micro) var(--settle)}
+.btn:hover{background:var(--blue-600)}
+.btn:active{background:var(--blue-700)}
+.btn svg{transition:transform var(--short) var(--settle)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* notes for the meeting */
+.notes{background:var(--mist);padding:48px 0 64px}
+.notes h2{margin:0 0 12px;font-size:22px}
+.notes ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink-700);max-width:80ch}
+
+/* reduced motion: everything in its final state */
+.rm .track .line .fill{transform:scaleX(1)}
+@media (max-width:767px){.rm .track .line .fill{transform:scaleY(1)}}
+.rm *,.rm *::after{transition:none!important;animation:none!important}
+.rm .msg,.rm .status{opacity:1;transform:none}
+.rm .chat .rail .fill{transform:scaleY(1)}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="wrap">
+    <div>
+      <h1>Agents as a Service · design sheet (step 5.19, direction B)</h1>
+      <p>Final colours, type and motion from DESIGN.md. Scroll to fill the lanes; click a lane to open it. All figures and names are samples. Compare: <a href="agents-a.html">direction A</a>.</p>
+    </div>
+    <label class="toggle"><input type="checkbox" id="rm"> Reduced motion</label>
+  </div>
+</div>
+
+<div class="stub" aria-hidden="true"><div class="wrap label">04 · Services (night panel, above)</div></div>
+
+<!-- ======================= the section ======================= -->
+<section class="agents" id="agents" aria-labelledby="agents-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="agents-title" class="display-l"><span class="mask"><span>Agents that know</span></span><span class="mask"><span>when to hand over.</span></span></h2>
+      <div>
+        <p class="lead">Agents as a service: we build AI agents around how your business works, connect them to the tools you use and keep them running. They take the repetitive work and bring in your team the moment a person should decide.</p>
+        <ul class="deliver small" role="list">
+          <li>Built for your process</li>
+          <li>Connected to your tools</li>
+          <li>Run and improved by us</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="bar">
+        <div class="legend label" aria-hidden="true"><span><i class="ag"></i>Agent works</span><span><i class="pp"></i>A person takes over</span></div>
+        <span class="tag">Sample</span>
+      </div>
+      <div class="cols label" aria-hidden="true"><span>Agent</span><span>What it does</span><span>Takes over</span></div>
+      <ul class="lanes" id="lanes" role="list"></ul>
+    </div>
+
+    <div class="control" id="control">
+      <h3 class="title">You stay in control</h3>
+      <ul class="ctl small" role="list">
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="18" rx="4"/><path d="M9.5 14.5l3 3 6-6.5"/></svg>Approve anything before it goes out</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18M5 19h18"/><circle cx="10" cy="9" r="2.6"/><circle cx="18" cy="19" r="2.6"/></svg>Set the limits: amounts, tone, channels</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 8h13M10 14h13M10 20h13"/><circle cx="5.5" cy="8" r="1"/><circle cx="5.5" cy="14" r="1"/><circle cx="5.5" cy="20" r="1"/></svg>See every step it took</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M11.5 10v8M16.5 10v8"/></svg>Pause it any time</li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="#contact">Plan your first agent <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+<!-- ======================= end of the section ======================= -->
+
+<div class="stub next" aria-hidden="true"><div class="wrap label">Next section below</div></div>
+
+<div class="notes">
+  <div class="wrap">
+    <h2>How it moves</h2>
+    <ul>
+      <li><b>The idea:</b> each agent is a line. The agent's work is dotted; the line turns solid blue as it runs, and ends at the person who takes over. Every lane ends at a person: that is the promise of the section.</li>
+      <li><b>Scroll:</b> each lane fills from dotted to solid as it passes the reading line (from 85% to 50% of the screen), so lanes fill one after another. Steps light as the fill reaches them. Scrolling back empties them. No autoplay, so nothing to pause.</li>
+      <li><b>The handoff:</b> when a lane's fill reaches the person, the chip turns solid and pulses once (a blue-400 ring, 900ms Settle), the same pulse as the Send button in Contact.</li>
+      <li><b>Featured lane:</b> Lead finder starts open. When its lane is filled, the sample thread plays once: the agent's message (dotted), Sara's reply, "Interest found", the rail turns solid, Alex replies (solid blue). About 3 seconds, once.</li>
+      <li><b>Click or tap a lane</b> to open or close it: who takes over, and a sample result. Keyboard: each lane is a button (Enter or Space).</li>
+      <li><b>Phones:</b> the line runs down instead of across, with the steps beside it.</li>
+      <li><b>Reduced motion:</b> everything is drawn in its final state: lanes solid, people lit, the thread shown in full.</li>
+      <li><b>Still to confirm with the team:</b> every agent, the four controls, who owns an agent we run, and the <span style="border-bottom:1px dashed">[problem]</span> in Sara's message.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const AGENTS = [
+  { name: "Lead finder", line: "Finds the right people and starts the conversation.", featured: true,
+    steps: ["Find people who fit", "Research each one", "Send the first message"], person: "Your rep",
+    takeover: "When a lead replies with interest, your rep gets the thread and a short brief.",
+    result: "40 interested replies a month", chat: true },
+  { name: "Inbound responder", line: "Answers every new lead in minutes, day or night.",
+    steps: ["Reply within minutes", "Ask the qualifying questions", "Book the meeting"], person: "Your rep",
+    takeover: "Your rep walks into the meeting with the answers already in the CRM.",
+    result: "First reply in under 2 minutes" },
+  { name: "Support agent", line: "Answers your customers and solves the routine cases.",
+    steps: ["Understand the question", "Look up the order", "Answer or fix it"], person: "Support team",
+    takeover: "Upset customers and out-of-policy cases go to a person, with a summary.",
+    result: "6 in 10 questions answered without waiting" },
+  { name: "Invoice processor", line: "Reads invoices and enters them for you.",
+    steps: ["Read the invoice", "Match it to the order", "Enter it in your books"], person: "Finance",
+    takeover: "Anything that doesn't match waits for one approval.",
+    result: "20 hours of data entry saved a week" },
+  { name: "Weekly report", line: "Tells you every Monday what changed and why.",
+    steps: ["Pull the numbers", "Find what changed", "Post the summary to Slack"], person: "Your team",
+    takeover: "Your team reads it and decides what to do.",
+    result: "Every Monday at 9:00" },
+];
+
+const personIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.7-2.8 2.8-4.2 5.2-4.2s4.5 1.4 5.2 4.2"/></svg>';
+const chev = '<svg class="chev" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l4 4 4-4"/></svg>';
+
+const chatHtml = `
+  <div class="chat">
+    <span class="rail" aria-hidden="true"><span class="dots"></span><span class="fill"></span></span>
+    <ol class="thread" aria-label="Sample conversation">
+    <li class="msg agent"><div class="from label">Agent · to Sara, Northwind</div><p>Hi Sara, saw Northwind just opened in Berlin. Teams growing that fast usually hit <span class="ph">[problem]</span> first. Worth a 15-minute call?</p></li>
+    <li class="msg them"><div class="from label">Sara</div><p>Timing is good, actually. Can we talk next week?</p></li>
+    <li class="status label">Interest found · Handed to Alex, your rep</li>
+    <li class="msg rep"><div class="from label">Alex · your rep</div><p>Hi Sara, Alex here. Does Tuesday at 10:00 work?</p></li>
+    </ol>
+  </div>`;
+
+const list = document.getElementById("lanes");
+list.innerHTML = AGENTS.map((a, i) => `
+  <li class="lane${a.featured ? " open" : ""}" data-i="${i}">
+    <button class="row" type="button" aria-expanded="${a.featured ? "true" : "false"}" aria-controls="lane-more-${i}">
+      <span class="who">
+        <b>${a.name}${a.featured ? ' <span class="feat">Featured</span>' : ""}${chev}</b>
+        <em class="small">${a.line}</em>
+      </span>
+      <span class="track">
+        <span class="line" aria-hidden="true"><span class="dots"></span><span class="fill"></span></span>
+        ${a.steps.map((s) => `<span class="step"><span class="node" aria-hidden="true"></span><span class="small">${s}</span></span>`).join("")}
+      </span>
+      <span class="person"><span class="av">${personIcon}</span>${a.person}<span class="sr"> takes over</span></span>
+    </button>
+    <div class="more" id="lane-more-${i}"><div>
+      <div class="inner${a.chat ? " has-chat" : ""}">
+        <div class="facts">
+          <div><div class="label">Your team takes over</div><p>${a.takeover}</p></div>
+          <div><div class="label">Result <span class="tag">Sample</span></div><p class="res">${a.result}</p></div>
+        </div>
+        ${a.chat ? chatHtml : ""}
+      </div>
+    </div></div>
+  </li>`).join("");
+
+/* ---------- reduced motion ---------- */
+const rmBox = document.getElementById("rm");
+const mq = matchMedia("(prefers-reduced-motion: reduce)");
+rmBox.checked = mq.matches || new URLSearchParams(location.search).has("reduced-motion");
+const reduced = () => rmBox.checked;
+let headPlayed = false;
+function applyRm() {
+  document.documentElement.classList.toggle("rm", reduced());
+  document.documentElement.classList.toggle("pre", !reduced() && !headPlayed);
+  update();
+}
+rmBox.addEventListener("change", applyRm);
+
+/* ---------- open / close ---------- */
+list.addEventListener("click", (e) => {
+  const btn = e.target.closest(".row"); if (!btn) return;
+  const lane = btn.parentElement, open = !lane.classList.contains("open");
+  lane.classList.toggle("open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  requestAnimationFrame(update);
+});
+
+/* ---------- scroll: each lane fills as it passes the reading line ---------- */
+const lanes = [...list.children];
+const START = 0.85, END = 0.5; // share of the viewport height
+const state = lanes.map(() => ({ done: false }));
+let chatPlayed = false;
+
+function update() {
+  const vh = innerHeight;
+  lanes.forEach((lane, i) => {
+    const r = lane.querySelector(".row").getBoundingClientRect();
+    const mid = r.top + r.height / 2;
+    const p = reduced() ? 1 : Math.min(1, Math.max(0, (START * vh - mid) / ((START - END) * vh)));
+    lane.style.setProperty("--p", p.toFixed(4));
+    lane.querySelectorAll(".step").forEach((s, k) => s.classList.toggle("on", p >= k / 3 + 0.001 || p === 1));
+    const done = p >= 0.999;
+    lane.classList.toggle("done", done);
+    if (done && !state[i].done && !reduced()) {
+      lane.classList.remove("pulse"); void lane.offsetWidth; lane.classList.add("pulse");
+    }
+    state[i].done = done;
+    if (i === 0 && done) playChat(lane);
+  });
+}
+
+function playChat(lane) {
+  const chat = lane.querySelector(".chat"); if (!chat) return;
+  const items = [...chat.querySelectorAll(".msg, .status")];
+  const status = chat.querySelector(".status"), rail = chat.querySelector(".rail");
+  // the solid part of the rail runs from the status line down to Alex's message
+  const hand = rail.getBoundingClientRect().bottom - status.getBoundingClientRect().top;
+  rail.querySelector(".fill").style.setProperty("--hand", Math.max(0, hand) + "px");
+  if (reduced()) { items.forEach((m) => m.classList.add("in")); chat.classList.add("handed"); return; }
+  if (chatPlayed || !lane.classList.contains("open")) return;
+  chatPlayed = true;
+  const at = [0, 700, 1400, 2100];
+  items.forEach((m, k) => setTimeout(() => m.classList.add("in"), at[k]));
+  setTimeout(() => chat.classList.add("handed"), 1500);
+}
+
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); } }, { passive: true });
+addEventListener("resize", update);
+
+/* ---------- entrances: heading lines rise from a mask, control icons draw ---------- */
+const lines = document.querySelectorAll(".mask>span");
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  if (e.target.id === "agents-title") {
+    headPlayed = true;
+    lines.forEach((l, k) => l.animate([{ transform: "translateY(105%)" }, { transform: "none" }], { duration: reduced() ? 0 : 600, delay: k * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" }));
+  } else e.target.classList.add("drawn");
+  io.unobserve(e.target);
+}), { rootMargin: "0px 0px -15% 0px" });
+io.observe(document.getElementById("agents-title"));
+io.observe(document.getElementById("control"));
+
+applyRm();
+</script>
+</body>
+</html>

@@ -21,9 +21,9 @@ export function Nav() {
   const [hidden, setHidden] = useState(false);
   const [seen, setSeen] = useState<string | null>(null);
   const pathname = usePathname();
-  const onWork = pathname.startsWith("/work");
-  // on the Work pages the Work link is the current page; on the home page, the section in view
-  const active = onWork ? "work" : seen;
+  // on the Work and Agents pages their link is the current page; on the home page, the section in view
+  const onPage = pathname.startsWith("/work") ? "work" : pathname.startsWith("/agents") ? "agents" : null;
+  const active = onPage ?? seen;
   const [open, setOpen] = useState(false);
   // While the hero's primary button is on screen, ours steps back (one blue action per view; hidden on mobile).
   const [heroCta, setHeroCta] = useState(true);
@@ -192,7 +192,7 @@ export function Nav() {
                   <li key={l.id}>
                     <a
                       href={l.href}
-                      aria-current={on ? (onWork ? "page" : "location") : undefined}
+                      aria-current={on ? (onPage ? "page" : "location") : undefined}
                       className={`flex items-center gap-2 text-button transition-colors duration-micro ease-settle ${
                         dark
                           ? `hover:text-bone focus-visible:outline-blue-400 ${on ? "text-bone" : "text-night-dim"}`
@@ -285,7 +285,7 @@ export function Nav() {
                         }
                         close();
                       }}
-                      aria-current={on ? (onWork ? "page" : "location") : undefined}
+                      aria-current={on ? (onPage ? "page" : "location") : undefined}
                       className="display-l flex min-h-12 items-center gap-3 text-bone focus-visible:outline-blue-400"
                     >
                       <span aria-hidden="true" className={`size-2 shrink-0 rounded-full bg-blue-400 ${on ? "" : "invisible"}`} />

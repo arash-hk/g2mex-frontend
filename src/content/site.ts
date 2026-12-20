@@ -8,6 +8,8 @@ export const nav = {
   links: [
     { label: "Process", href: "/#process", id: "process", soon: false },
     { label: "Services", href: "/#services", id: "services", soon: false },
+    // a page of its own; on the home page its dot lights over the Agents section
+    { label: "Agents", href: "/agents", id: "agents", soon: false },
     // a page of its own; on the home page its dot still lights over the Selected work section
     { label: "Work", href: "/work", id: "work", soon: false },
     { label: "FAQ", href: "/#faq", id: "faq", soon: false },
@@ -198,6 +200,7 @@ export const footer = {
   links: [
     { label: "Process", href: "/#process" },
     { label: "Services", href: "/#services" },
+    { label: "Agents", href: "/agents" },
     { label: "Work", href: "/work" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "#contact" },

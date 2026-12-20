@@ -4,6 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import { Process } from "@/components/sections/Process";
 import { Fde } from "@/components/sections/Fde";
 import { Services } from "@/components/sections/Services";
+import { Agents } from "@/components/sections/Agents";
 import { Automate } from "@/components/sections/Automate";
 import { Results } from "@/components/sections/Results";
 import { Work } from "@/components/sections/Work";
@@ -22,6 +23,7 @@ export default function Home() {
       <Process />
       <Fde />
       <Services />
+      <Agents />
       <Automate />
       <Results />
       <Work />

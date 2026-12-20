@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2MEX agents A (step 5.19)</title>
+<link rel="icon" href="../brand/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Step 5.19 sketch: Agents as a Service, direction A (one agent at a time: list + a stage that plays its run). Colour, type and motion from DESIGN.md. */
+@font-face{font-family:'Mona Sans';src:url('../brand/fonts/MonaSans[wdth,wght].ttf') format('truetype');font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+:root{--white:#FFFFFF;--mist:#F4F5F7;--night:#0A0B0D;--night-2:#15161A;--ink-900:#0A0B0D;--ink-700:#2A2D33;--ink-500:#5B5F6A;--ink-400:#8A8F99;--ink-300:#B9BDC5;--ink-200:#E3E5EA;--ink-100:#EEF0F3;
+  --bone:#F2F3F5;--night-dim:#9A9EA8;--night-line:#24262C;--blue-50:#EEF1FF;--blue-300:#8E9CFF;--blue-400:#5A6EFF;--blue-500:#0022FF;--blue-600:#0019C2;--blue-700:#00128F;--success-night:#3DD68C;
+  --sans:'Mona Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --settle:cubic-bezier(.22,1,.36,1);--glide:cubic-bezier(.65,0,.35,1);--exit:cubic-bezier(.55,0,1,.45);
+  --micro:160ms;--short:320ms;--medium:600ms;--long:1200ms;
+  --gutter:clamp(16px,3vw,32px);--section-y:96px;--container:1200px}
+@media (max-width:767px){:root{--section-y:64px}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink-900);font:400 16px/1.6 var(--sans);overflow-x:clip}
+:focus-visible{outline:2px solid var(--blue-500);outline-offset:3px}
+.wrap{max-width:var(--container);margin:0 auto;padding-inline:var(--gutter)}
+.label{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.display-l{font-size:clamp(32px,4vw,56px);line-height:1.02;letter-spacing:-.03em;font-weight:600;font-stretch:112%}
+.title{font-size:22px;line-height:1.2;letter-spacing:-.015em;font-weight:600}
+.small{font-size:14px;line-height:1.5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- sheet chrome (not part of the section) ---------- */
+.sheet{background:var(--mist);border-bottom:1px solid var(--ink-200)}
+.sheet .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.sheet h1{margin:0;font-size:15px;font-weight:600}
+.sheet p{margin:2px 0 0;color:var(--ink-500);font-size:14px}
+.sheet a{color:var(--blue-500)}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:var(--white);border:1px solid var(--ink-200);border-radius:999px;padding:0 16px;font-size:14px;cursor:pointer}
+.toggle input{accent-color:var(--blue-500);width:16px;height:16px;margin:0}
+.stub{margin:12px;border-radius:0 0 32px 32px;background:var(--night);color:var(--night-dim);padding:40px 0 32px}
+.stub.next{background:none;color:var(--ink-400);border-radius:0;padding:24px 0 56px;margin:0}
+@media (max-width:767px){.stub{margin:8px;border-radius:0 0 24px 24px}}
+
+/* ---------- section ---------- */
+.agents{padding-block:var(--section-y)}
+.head{display:grid;gap:20px 64px;align-items:end}
+@media (min-width:1024px){.head{grid-template-columns:6fr 5fr}}
+.head h2{margin:0}
+.mask{display:block;overflow:hidden;padding-bottom:.06em}
+.mask>span{display:block}
+.pre .mask>span{transform:translateY(105%)}
+.lead{margin:0;color:var(--ink-500);max-width:52ch;text-wrap:pretty}
+.deliver{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;color:var(--ink-500)}
+.deliver li{display:flex;align-items:center;gap:8px}
+.deliver li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue-500)}
+
+/* list of agents (left) + the stage (right) */
+.duo{display:grid;gap:24px;margin-top:48px;align-items:start}
+@media (min-width:768px){.duo{grid-template-columns:260px minmax(0,1fr);gap:32px}}
+@media (min-width:1024px){.duo{grid-template-columns:4fr 8fr;gap:40px}}
+@media (max-width:767px){.duo{margin-top:32px}}
+
+.pick{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink-200)}
+.pick li{border-bottom:1px solid var(--ink-200)}
+.pick button{all:unset;box-sizing:border-box;display:grid;gap:4px;width:100%;min-height:44px;padding:18px 0 18px 22px;position:relative;cursor:pointer}
+.pick button::before{content:"";position:absolute;left:0;top:27px;width:8px;height:8px;border-radius:50%;border:1.5px dotted var(--ink-400);transition:background-color var(--short) var(--settle),border-color var(--short) var(--settle)}
+.pick b{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink-500);transition:color var(--micro) var(--settle)}
+.pick em{font-style:normal;color:var(--ink-500)}
+.pick button:hover b{color:var(--ink-900)}
+.pick button:focus-visible{outline:2px solid var(--blue-500);outline-offset:2px;border-radius:8px}
+.pick [aria-current="true"] b{color:var(--ink-900)}
+.pick [aria-current="true"]::before{background:var(--blue-500);border:1.5px solid var(--blue-500)}
+.pick .bar{position:absolute;left:22px;right:0;bottom:-1px;height:2px;background:var(--blue-500);transform-origin:0 50%;transform:scaleX(0)}
+@media (max-width:767px){
+  .pick{display:flex;flex-wrap:wrap;gap:8px;border:0}
+  .pick li{border:0}
+  .pick button{width:auto;min-height:44px;padding:0 16px 0 30px;display:flex;align-items:center;border:1px solid var(--ink-200);border-radius:999px;overflow:hidden}
+  .pick button::before{left:14px;top:50%;margin-top:-4px}
+  .pick b{font-size:15px;font-weight:500}
+  .pick em{display:none}
+  .pick .bar{left:0;bottom:0}
+  .pick [aria-current="true"]{border-color:var(--blue-500)}
+}
+
+/* the stage: a night card that plays one agent's run */
+.stage{background:var(--night);color:var(--bone);border-radius:24px;padding:20px 32px 28px;display:flex;flex-direction:column}
+@media (max-width:767px){.stage{border-radius:20px;padding:16px 20px 24px}}
+.top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--night-line);color:var(--night-dim)}
+.top .name{flex:1}
+.tag{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:8px;padding:3px 8px;background:var(--night-line);color:var(--night-dim)}
+.pause{all:unset;box-sizing:border-box;width:44px;height:44px;margin:-6px -8px -6px 0;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.pause span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--night-line);color:var(--bone);transition:border-color var(--micro) var(--settle)}
+.pause:hover span{border-color:var(--night-dim)}
+.pause:focus-visible span{outline:2px solid var(--blue-400);outline-offset:2px}
+.pause svg{width:12px;height:12px}
+.pause .play{display:none}
+.pause[aria-pressed="true"] .play{display:block}
+.pause[aria-pressed="true"] .stop{display:none}
+
+.run{position:relative;margin:24px 0 0}
+.rows{margin:0;padding:0;list-style:none;display:grid;gap:22px}
+.rail{position:absolute;left:13px;width:2px;top:0;height:0}
+.rail .dots{position:absolute;inset:0 -1px;background:radial-gradient(circle,var(--ink-500) 1.2px,transparent 1.5px) 50% 0/4px 8px repeat-y}
+.rail .fill{position:absolute;inset:0;background:var(--blue-400);border-radius:2px;transform-origin:50% 0;transform:scaleY(0);transition:transform var(--medium) var(--glide)}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;position:relative}
+.node{width:14px;height:14px;margin:5px 0 0 7px;border-radius:50%;background:var(--night);border:1.5px dotted var(--ink-500);position:relative;z-index:1;display:grid;place-items:center;transition:border-color var(--short) var(--settle),background-color var(--short) var(--settle)}
+.node svg{width:8px;height:8px;opacity:0;transition:opacity var(--short) var(--settle)}
+.row .what{color:var(--night-dim);font-weight:500;transition:color var(--short) var(--settle)}
+.row.on .node{border:1.5px solid var(--blue-400);background:var(--blue-400)}
+.row.on .node svg{opacity:1}
+.row.on .what{color:var(--bone)}
+.detail{margin-top:6px;display:grid;gap:8px}
+.chip,.msg,.hand-line{opacity:0;transform:translateY(8px);transition:opacity var(--medium) var(--settle),transform var(--medium) var(--settle)}
+.in{opacity:1!important;transform:none!important}
+.chip{justify-self:start;font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--night-dim);background:var(--night-2);border-radius:8px;padding:5px 10px}
+.msg{max-width:44ch}
+.msg .from{color:var(--night-dim);margin-bottom:4px}
+.msg p{margin:0;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.5}
+.msg.agent p{border:1.5px dotted var(--ink-500)}
+.msg.them{justify-self:end;text-align:right}
+.msg.them p{background:var(--night-2);text-align:left}
+.msg.rep p{background:var(--blue-400);color:var(--white)}
+.ph{color:var(--night-dim);border-bottom:1px dashed var(--night-dim)}
+
+/* the handoff row: the person is the last node on the rail */
+.row.hand .node{display:none}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:1.5px dotted var(--ink-500);color:var(--night-dim);position:relative;z-index:1;transition:background-color var(--short) var(--settle),border-color var(--short) var(--settle),color var(--short) var(--settle)}
+.av svg{width:15px;height:15px}
+.av::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--blue-400);opacity:0;pointer-events:none}
+.row.hand.on .av{background:var(--blue-400);border:1.5px solid var(--blue-400);color:var(--white)}
+.row.hand.pulse .av::after{animation:pulse 900ms var(--settle)}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+.row.hand .what{font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin-top:-1px}
+.row.hand.on .what{color:var(--bone)}
+.hand-line{margin:6px 0 0;color:var(--night-dim)}
+
+.result{padding-top:28px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;border-top:1px solid var(--night-line);opacity:0;transition:opacity var(--medium) var(--settle)}
+.stage-body{display:flex;flex-direction:column;flex:1}
+.stage-body .spacer{flex:1;min-height:28px}
+.result .label{color:var(--night-dim);display:flex;gap:8px;align-items:center}
+.result b{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.015em;font-stretch:108%}
+
+/* control row and CTA, on white */
+.control{display:grid;gap:24px;margin-top:56px;align-items:start}
+@media (min-width:1024px){.control{grid-template-columns:3fr 9fr;gap:32px}}
+.control h3{margin:0}
+.ctl{display:grid;gap:24px 32px;grid-template-columns:repeat(2,1fr);list-style:none;margin:0;padding:0}
+@media (min-width:768px){.ctl{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:420px){.ctl{grid-template-columns:1fr}}
+.ctl li{display:grid;gap:12px;color:var(--ink-700)}
+.ico{width:28px;height:28px;color:var(--blue-500)}
+.ico *{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1.5 3.5;transition:stroke-dasharray var(--medium) var(--settle)}
+.drawn .ico *{stroke-dasharray:60 0}
+.cta{margin-top:48px;display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:var(--blue-500);color:var(--white);font-size:15px;font-weight:500;text-decoration:none;transition:background-color var(--micro) var(--settle)}
+.btn:hover{background:var(--blue-600)}
+.btn:active{background:var(--blue-700)}
+.btn svg{transition:transform var(--short) var(--settle)}
+.btn:hover svg{transform:translateX(4px)}
+
+/* notes for the meeting */
+.notes{background:var(--mist);padding:48px 0 64px}
+.notes h2{margin:0 0 12px;font-size:22px}
+.notes ul{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--ink-700);max-width:80ch}
+
+/* reduced motion: everything in its final state */
+.rm *,.rm *::after{transition:none!important;animation:none!important}
+.rm .pause{display:none}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="wrap">
+    <div>
+      <h1>Agents as a Service · design sheet (step 5.19, direction A)</h1>
+      <p>One agent at a time. Click an agent to play it; Pause holds the stage. All figures and names are samples. Compare: <a href="agents.html">direction B</a>.</p>
+    </div>
+    <label class="toggle"><input type="checkbox" id="rm"> Reduced motion</label>
+  </div>
+</div>
+
+<div class="stub" aria-hidden="true"><div class="wrap label">04 · Services (night panel, above)</div></div>
+
+<!-- ======================= the section ======================= -->
+<section class="agents" id="agents" aria-labelledby="agents-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="agents-title" class="display-l"><span class="mask"><span>Agents that know</span></span><span class="mask"><span>when to hand over.</span></span></h2>
+      <div>
+        <p class="lead">Agents as a service: we build AI agents around how your business works, connect them to the tools you use and keep them running. They take the repetitive work and bring in your team the moment a person should decide.</p>
+        <ul class="deliver small" role="list">
+          <li>Built for your process</li>
+          <li>Connected to your tools</li>
+          <li>Run and improved by us</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="duo" id="duo">
+      <ul class="pick" id="pick" role="list" aria-label="Agents"></ul>
+      <div class="stage" id="stage">
+        <div class="top">
+          <span class="name label" id="stage-name">Agent</span>
+          <span class="tag">Sample</span>
+          <button class="pause" id="pause" type="button" aria-pressed="false" aria-label="Pause the agents"><span>
+            <svg class="stop" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx="1"/><rect x="7.4" y="1.5" width="2.6" height="9" rx="1"/></svg>
+            <svg class="play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4c0 .5.5.8.9.5l6.4-4.2c.4-.3.4-.8 0-1L3.9 1.3c-.4-.3-.9 0-.9.5z"/></svg>
+          </span></button>
+        </div>
+        <div class="stage-body" id="stage-body"></div>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" id="announce"></p>
+
+    <div class="control" id="control">
+      <h3 class="title">You stay in control</h3>
+      <ul class="ctl small" role="list">
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="5" width="20" height="18" rx="4"/><path d="M9.5 14.5l3 3 6-6.5"/></svg>Approve anything before it goes out</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 9h18M5 19h18"/><circle cx="10" cy="9" r="2.6"/><circle cx="18" cy="19" r="2.6"/></svg>Set the limits: amounts, tone, channels</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><path d="M10 8h13M10 14h13M10 20h13"/><circle cx="5.5" cy="8" r="1"/><circle cx="5.5" cy="14" r="1"/><circle cx="5.5" cy="20" r="1"/></svg>See every step it took</li>
+        <li><svg class="ico" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="10"/><path d="M11.5 10v8M16.5 10v8"/></svg>Pause it any time</li>
+      </ul>
+    </div>
+
+    <div class="cta">
+      <a class="btn" href="#contact">Plan your first agent <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+<!-- ======================= end of the section ======================= -->
+
+<div class="stub next" aria-hidden="true"><div class="wrap label">Next section below</div></div>
+
+<div class="notes">
+  <div class="wrap">
+    <h2>How it moves</h2>
+    <ul>
+      <li><b>The idea:</b> the stage plays one agent's job from start to finish. Each step lights on a dotted rail; the rail turns solid as the work moves, and its last node is the person who takes over.</li>
+      <li><b>One run:</b> the three steps light 900ms apart, each with a short live detail (what the agent found or did). Then the rail runs into the person, who turns solid and pulses once (the Send button's pulse), the handoff line appears, then the sample result. It holds about 4.5s so it can be read, then the next agent plays. About 9s per agent (the lead finder about 12s, with its thread).</li>
+      <li><b>Lead finder:</b> its third step shows the first message and Sara's reply; at the handoff, Alex replies in solid blue.</li>
+      <li><b>Control:</b> clicking an agent plays it now. Pause (44px target, "Pause the agents") finishes the current run and holds it; Play moves on. The loop also waits while the pointer or keyboard focus is on the list or the stage, and while less than half of the section is on screen. The list item playing has <code>aria-current</code> and a thin progress bar. Runs the visitor starts are announced politely; autoplay is not.</li>
+      <li><b>Phones:</b> the agents become pills above the stage (they wrap, no sideways scroll); the stage is the same.</li>
+      <li><b>Reduced motion:</b> no autoplay and no Pause button: the chosen agent is shown complete; clicking another shows it complete at once.</li>
+      <li><b>New text in this sheet:</b> the live details under each step (for example "Found 38 companies that match") are new sample copy, not yet in COPY.md. They need approval if A is chosen.</li>
+      <li><b>A vs B:</b> A shows more of each agent working, but one at a time and on a timer. B shows all five at once and moves only with the scroll, so there is nothing to pause.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const ICON_PERSON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.7-2.8 2.8-4.2 5.2-4.2s4.5 1.4 5.2 4.2"/></svg>';
+const ICON_TICK = '<svg viewBox="0 0 8 8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 4.2l1.7 1.7L6.5 2.4"/></svg>';
+const chip = (t) => `<span class="chip">${t}</span>`;
+
+const AGENTS = [
+  { name: "Lead finder", line: "Finds the right people and starts the conversation.",
+    steps: [
+      ["Find people who fit", chip("Found 38 companies that match")],
+      ["Research each one", chip("Northwind · opened in Berlin last week")],
+      ["Send the first message",
+        `<div class="msg agent"><div class="from label">Agent · to Sara, Northwind</div><p>Hi Sara, saw Northwind just opened in Berlin. Teams growing that fast usually hit <span class="ph">[problem]</span> first. Worth a 15-minute call?</p></div>
+         <div class="msg them"><div class="from label">Sara</div><p>Timing is good, actually. Can we talk next week?</p></div>`],
+    ],
+    person: "Your rep takes over",
+    takeover: "When a lead replies with interest, your rep gets the thread and a short brief.",
+    handExtra: `<div class="msg rep"><div class="from label">Alex · your rep</div><p>Hi Sara, Alex here. Does Tuesday at 10:00 work?</p></div>`,
+    result: "40 interested replies a month" },
+  { name: "Inbound responder", line: "Answers every new lead in minutes, day or night.",
+    steps: [
+      ["Reply within minutes", chip("Replied to Dan in 1 min 40 s")],
+      ["Ask the qualifying questions", chip("Team of 40 · budget set · this quarter")],
+      ["Book the meeting", chip("Thursday 14:00 booked")],
+    ],
+    person: "Your rep takes over",
+    takeover: "Your rep walks into the meeting with the answers already in the CRM.",
+    result: "First reply in under 2 minutes" },
+  { name: "Support agent", line: "Answers your customers and solves the routine cases.",
+    steps: [
+      ["Understand the question", chip("“Where is my order #4821?”")],
+      ["Look up the order", chip("#4821 · held at customs")],
+      ["Answer or fix it", chip("Sent tracking and the new date")],
+    ],
+    person: "Support team takes over",
+    takeover: "Upset customers and out-of-policy cases go to a person, with a summary.",
+    result: "6 in 10 questions answered without waiting" },
+  { name: "Invoice processor", line: "Reads invoices and enters them for you.",
+    steps: [
+      ["Read the invoice", chip("INV-2207 · €4,180")],
+      ["Match it to the order", chip("PO-118 · €4,000 · €180 apart")],
+      ["Enter it in your books", chip("Held for one approval")],
+    ],
+    person: "Finance takes over",
+    takeover: "Anything that doesn't match waits for one approval.",
+    result: "20 hours of data entry saved a week" },
+  { name: "Weekly report", line: "Tells you every Monday what changed and why.",
+    steps: [
+      ["Pull the numbers", chip("Analytics · Stripe · help desk")],
+      ["Find what changed", chip("Sign-ups +12% · refunds up")],
+      ["Post the summary to Slack", chip("Posted in #weekly, Monday 9:00")],
+    ],
+    person: "Your team takes over",
+    takeover: "Your team reads it and decides what to do.",
+    result: "Every Monday at 9:00" },
+];
+
+const pick = document.getElementById("pick");
+pick.innerHTML = AGENTS.map((a, i) => `
+  <li><button type="button" data-i="${i}" aria-controls="stage" aria-current="false">
+    <b>${a.name}</b><em class="small">${a.line}</em><span class="bar" aria-hidden="true"></span>
+  </button></li>`).join("");
+const buttons = [...pick.querySelectorAll("button")];
+const body = document.getElementById("stage-body");
+const stageName = document.getElementById("stage-name");
+const pauseBtn = document.getElementById("pause");
+const announce = document.getElementById("announce");
+
+/* ---------- reduced motion ---------- */
+const rmBox = document.getElementById("rm");
+rmBox.checked = matchMedia("(prefers-reduced-motion: reduce)").matches || new URLSearchParams(location.search).has("reduced-motion");
+const reduced = () => rmBox.checked;
+
+/* ---------- render one agent (everything waiting) ---------- */
+function render(i) {
+  const a = AGENTS[i];
+  stageName.textContent = "Agent · " + a.name;
+  buttons.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+  body.innerHTML = `
+    <div class="run" id="run">
+      <span class="rail" aria-hidden="true"><span class="dots"></span><span class="fill"></span></span>
+      <ol class="rows">
+      ${a.steps.map(([s, d]) => `<li class="row step"><span class="node">${ICON_TICK}</span><div><div class="what">${s}</div><div class="detail">${d}</div></div></li>`).join("")}
+      <li class="row hand"><span class="av">${ICON_PERSON}</span><div><div class="what">${a.person}</div><p class="hand-line small">${a.takeover}</p>${a.handExtra ? `<div class="detail">${a.handExtra}</div>` : ""}</div></li>
+      </ol>
+    </div>
+    <div class="spacer"></div>
+    <div class="result" id="result"><span class="label">Result <span class="tag">Sample</span></span><b>${a.result}</b></div>`;
+  layoutRail();
+}
+
+/* the rail runs from the first node to the person; its fill is scaled to the row reached */
+function layoutRail() {
+  const run = document.getElementById("run"); if (!run) return;
+  const rows = [...run.querySelectorAll(".row")], rail = run.querySelector(".rail");
+  const top = run.getBoundingClientRect().top;
+  const start = rows[0].querySelector(".node").getBoundingClientRect().top + 7 - top;
+  const end = rows[rows.length - 1].querySelector(".av").getBoundingClientRect().top + 14 - top;
+  rail.style.top = start + "px"; rail.style.height = Math.max(0, end - start) + "px";
+  rail.dataset.stops = JSON.stringify(rows.map((r, k) => k === rows.length - 1 ? 1 : Math.max(0, (r.querySelector(".node").getBoundingClientRect().top + 7 - top - start) / (end - start))));
+}
+function railTo(k) {
+  const rail = document.querySelector("#run .rail"); if (!rail) return;
+  const stops = JSON.parse(rail.dataset.stops || "[]");
+  rail.querySelector(".fill").style.transform = `scaleY(${stops[k] ?? 0})`;
+}
+
+/* ---------- play one run ---------- */
+let current = 0, timers = [], paused = false, visible = false, hold = false, finished = false, started = false;
+const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+function clear() { timers.forEach(clearTimeout); timers = []; }
+
+function complete() {
+  // final state of the current agent, no motion
+  clear();
+  const run = document.getElementById("run"); if (!run) return;
+  run.querySelectorAll(".row").forEach((r) => r.classList.add("on"));
+  run.querySelectorAll(".chip,.msg,.hand-line").forEach((e) => e.classList.add("in"));
+  document.getElementById("result").style.opacity = 1;
+  layoutRail(); railTo(run.querySelectorAll(".row").length - 1);
+  buttons[current].querySelector(".bar").style.cssText = "transform:scaleX(1);transition:none";
+  finished = true;
+}
+
+function play(i, byUser) {
+  clear(); finished = false; current = i;
+  buttons.forEach((b) => (b.querySelector(".bar").style.cssText = "transform:scaleX(0);transition:none"));
+  render(i);
+  if (byUser) announce.textContent = AGENTS[i].name + ": " + AGENTS[i].takeover;
+  if (reduced()) { complete(); return; }
+
+  const run = document.getElementById("run");
+  const rows = [...run.querySelectorAll(".row")];
+  const extra = AGENTS[i].handExtra ? 1400 : 0;     // the lead finder's thread needs longer
+  const handAt = 400 + 3 * 900 + extra;
+  const total = handAt + 1400 + 4500;               // run + hold so it can be read
+  const bar = buttons[i].querySelector(".bar");
+  requestAnimationFrame(() => (bar.style.cssText = `transform:scaleX(1);transition:transform ${total}ms linear`));
+
+  rows.slice(0, 3).forEach((r, k) => {
+    later(400 + k * 900, () => {
+      railTo(k); r.classList.add("on");
+      const parts = r.querySelectorAll(".chip,.msg");
+      parts.forEach((p, n) => later(n * 700, () => p.classList.add("in")));
+    });
+  });
+  later(handAt, () => {
+    const hand = rows[3]; layoutRail(); railTo(3);
+    later(500, () => { hand.classList.add("on", "pulse"); hand.querySelector(".hand-line").classList.add("in"); });
+    later(1100, () => hand.querySelectorAll(".msg").forEach((m) => m.classList.add("in")));
+    later(1400, () => (document.getElementById("result").style.opacity = 1));
+  });
+  later(handAt + 1400, () => (finished = true));
+  later(total, advance);
+}
+
+function advance() {
+  if (paused || reduced()) return;
+  if (hold || !visible) { later(500, advance); return; }
+  play((current + 1) % AGENTS.length, false);
+}
+
+/* ---------- controls ---------- */
+pick.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  play(+b.dataset.i, true); // a paused stage still plays the agent the visitor chose, then holds
+});
+pauseBtn.addEventListener("click", () => {
+  paused = !paused;
+  pauseBtn.setAttribute("aria-pressed", String(paused));
+  pauseBtn.setAttribute("aria-label", paused ? "Play the agents" : "Pause the agents");
+  if (paused) complete(); else advance();
+});
+const duo = document.getElementById("duo");
+duo.addEventListener("pointerenter", () => (hold = true));
+duo.addEventListener("pointerleave", () => (hold = false));
+duo.addEventListener("focusin", (e) => (hold = e.target.matches(":focus-visible")));
+duo.addEventListener("focusout", () => (hold = false));
+new IntersectionObserver(([e]) => {
+  visible = e.intersectionRatio >= 0.5 || e.intersectionRect.height >= innerHeight * 0.5;
+  if (visible && !started && !reduced()) { started = true; play(0, false); }
+}, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(duo);
+
+rmBox.addEventListener("change", () => {
+  document.documentElement.classList.toggle("rm", reduced());
+  document.documentElement.classList.toggle("pre", !reduced() && !headPlayed);
+  if (reduced()) complete(); else { started = true; play(current, false); }
+});
+/* the stage keeps the height of its tallest agent, so switching agents never moves the page */
+const stage = document.getElementById("stage");
+function fitStage() {
+  stage.style.minHeight = "";
+  let max = 0;
+  AGENTS.forEach((_, i) => { render(i); max = Math.max(max, stage.getBoundingClientRect().height); });
+  stage.style.minHeight = Math.ceil(max) + "px";
+}
+let lastW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === lastW) return; lastW = innerWidth;
+  const keep = current; fitStage(); render(keep); if (finished || reduced()) complete(); else play(keep, false);
+});
+
+/* ---------- entrances: heading lines rise from a mask, control icons draw ---------- */
+let headPlayed = false;
+const lines = document.querySelectorAll(".mask>span");
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  if (e.target.id === "agents-title") {
+    headPlayed = true;
+    lines.forEach((l, k) => l.animate([{ transform: "translateY(105%)" }, { transform: "none" }], { duration: reduced() ? 0 : 600, delay: k * 60, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" }));
+  } else e.target.classList.add("drawn");
+  io.unobserve(e.target);
+}), { rootMargin: "0px 0px -15% 0px" });
+io.observe(document.getElementById("agents-title"));
+io.observe(document.getElementById("control"));
+
+document.documentElement.classList.toggle("rm", reduced());
+document.documentElement.classList.toggle("pre", !reduced());
+document.fonts.ready.then(() => { fitStage(); if (started && !reduced()) play(current, false); else { render(current); if (reduced()) complete(); } });
+fitStage(); render(0);
+if (reduced()) complete();
+</script>
+</body>
+</html>
