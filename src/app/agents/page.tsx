@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Nav } from "@/components/site/Nav";
 import { share } from "@/components/agents/share";
 import { Footer } from "@/components/site/Footer";
@@ -8,9 +7,9 @@ import { AgentConsole } from "@/components/agents/AgentConsole";
 import { ProspectDemo } from "@/components/agents/ProspectDemo";
 import { SourcesHub } from "@/components/agents/SourcesHub";
 import { AgentIcon } from "@/components/agents/AgentIcon";
-import { MiniRun } from "@/components/agents/MiniRun";
-import { Arrow, PrimaryLink, SecondaryLink } from "@/components/agents/parts";
-import { agentBySlug, agentsInStage, agentsPage as copy, stages } from "@/content/agents";
+import { AgentCatalog } from "@/components/agents/AgentCatalog";
+import { PrimaryLink, SecondaryLink } from "@/components/agents/parts";
+import { agentBySlug, agentsPage as copy } from "@/content/agents";
 import { flagshipRun } from "@/content/agent-runs";
 
 export const metadata: Metadata = {
@@ -45,40 +44,13 @@ export default function AgentsPage() {
           </div>
         </section>
 
-        {/* the catalog: every agent as a card, grouped by the job it does on the way to a lead */}
+        {/* the catalog: three areas (Marketing first, the focus), each with its segments and their agents */}
         <section aria-labelledby="catalog-title" className="py-[var(--section-y)]">
           <div className="wrap">
             <h2 id="catalog-title" className="display-l">{copy.catalog.title}</h2>
             <p className="mt-4 max-w-[56ch] text-lead text-ink-500 text-pretty">{copy.catalog.lead}</p>
-            <div className="mt-12 grid gap-12 lg:gap-14">
-              {stages.map((s) => (
-                <div key={s.id} className="grid gap-5 border-t border-ink-200 pt-6 lg:grid-cols-12 lg:gap-8">
-                  <div className="lg:col-span-4">
-                    <h3 className="text-title">{s.name}</h3>
-                    <p className="mt-2 max-w-[34ch] text-small text-ink-500 text-pretty">{s.line}</p>
-                  </div>
-                  <ul role="list" className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
-                    {agentsInStage(s.id).map((a) => (
-                      <li key={a.slug}>
-                        <Link href={`/agents/${a.slug}`} className="group flex h-full flex-col rounded-card bg-mist p-[var(--card-pad)] transition-colors duration-short ease-settle hover:bg-ink-100">
-                          <span className="flex items-center justify-between gap-3">
-                            <span className="grid size-11 place-items-center rounded-[12px] bg-white text-blue-500"><AgentIcon name={a.icon} className="size-5" /></span>
-                            <MiniRun icons={[a.steps[0].icon, a.steps[1].icon]} />
-                          </span>
-                          <span className="mt-5 text-title">{a.name}</span>
-                          <span className="mt-2 text-small text-ink-500 text-pretty">{a.line}</span>
-                          <span className="mt-5 flex items-center gap-2 border-t border-ink-200 pt-4">
-                            <span className="label text-ink-500">{copy.detail.resultLabel}</span>
-                            <span className="label rounded-tag bg-white px-1.5 py-[2px] text-ink-500">{copy.sample}</span>
-                          </span>
-                          <span className="mt-1.5 text-small font-medium text-ink-900">{a.result}</span>
-                          <span className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-medium text-blue-500">{copy.detail.open}<Arrow /></span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+            <div className="mt-10">
+              <AgentCatalog />
             </div>
           </div>
         </section>

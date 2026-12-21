@@ -22,8 +22,8 @@ export default function Home() {
 
       <Process />
       <Fde />
-      <Services />
       <Agents />
+      <Services />
       <Automate />
       <Results />
       <Work />

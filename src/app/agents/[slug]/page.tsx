@@ -9,8 +9,8 @@ import { AgentConsole } from "@/components/agents/AgentConsole";
 import { AgentIcon } from "@/components/agents/AgentIcon";
 import { MiniRun } from "@/components/agents/MiniRun";
 import { Arrow, PrimaryLink } from "@/components/agents/parts";
-import { agentBySlug, agents, agentsInStage, agentsPage, stageById } from "@/content/agents";
-import { runs } from "@/content/agent-runs";
+import { agentBySlug, agents, agentsInSegment, agentsPage, areaById, segmentById } from "@/content/agents";
+import { runFor } from "@/content/agent-runs";
 
 const copy = agentsPage.detail;
 
@@ -31,8 +31,9 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
   const { slug } = await params;
   const a = agentBySlug(slug);
   if (!a) notFound();
-  const stage = stageById(a.stage);
-  const related = agentsInStage(a.stage).filter((x) => x.slug !== a.slug);
+  const segment = segmentById(a.segment);
+  const area = areaById(segment.area);
+  const related = agentsInSegment(a.segment).filter((x) => x.slug !== a.slug);
   const more = related.length ? related : agents.filter((x) => x.slug !== a.slug).slice(0, 2);
 
   return (
@@ -45,7 +46,9 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
               <ol role="list" className="flex flex-wrap items-center gap-2 text-small text-ink-500">
                 <li><Link href="/agents" className="transition-colors duration-micro hover:text-ink-900">{copy.back}</Link></li>
                 <li aria-hidden="true">/</li>
-                <li>{stage.name}</li>
+                <li><Link href={`/agents#${area.id}`} className="transition-colors duration-micro hover:text-ink-900">{area.name}</Link></li>
+                <li aria-hidden="true">/</li>
+                <li>{segment.name}</li>
                 <li aria-hidden="true">/</li>
                 <li aria-current="page" className="text-ink-900">{a.name}</li>
               </ol>
@@ -72,7 +75,7 @@ export default async function AgentPage({ params }: PageProps<"/agents/[slug]">)
           <div className="wrap">
             <h2 id="how-title" className="display-l">{copy.how}</h2>
             <div className="mt-10">
-              <AgentConsole run={runs[a.slug]} />
+              <AgentConsole run={runFor(a)} />
             </div>
           </div>
         </section>

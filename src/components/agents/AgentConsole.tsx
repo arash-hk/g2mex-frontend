@@ -100,6 +100,20 @@ function Output({ pane }: { pane: Pane }) {
           <p className="ac-cap" data-sent>{pane.sent}</p>
         </>
       );
+    case "note":
+      return (
+        <>
+          <p className="ac-note" data-note-big>{pane.big}</p>
+          <p className="ac-cap" data-note-cap>{pane.cap}</p>
+          {pane.tools && (
+            <div className="ac-chk" data-note-tools>
+              {pane.tools.map((t) => (
+                <div key={t} className="is-ok"><Mark kind="ok" /><span>{t}</span><span className="ac-v">read</span></div>
+              ))}
+            </div>
+          )}
+        </>
+      );
     case "reply":
       return (
         <>
@@ -297,6 +311,11 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
               .to(at("[data-sent]"), { opacity: 1, duration: 0.4 }, t + dur + 0.5);
             return t + dur + 0.7;
           }
+          case "note":
+            tl.fromTo(at("[data-note-big]"), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t)
+              .fromTo(at("[data-note-cap]"), { opacity: 0 }, { opacity: 1, duration: 0.5 }, t + 0.3)
+              .fromTo(at("[data-note-tools] > div"), { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.45, stagger: 0.25, ease: "expo.out" }, t + 0.6);
+            return t + 1.9;
           case "reply":
             tl.to(at("[data-reply]"), { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, t)
               .to(at("[data-hand]"), { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, t + (p.from ? 1.2 : 0.3));

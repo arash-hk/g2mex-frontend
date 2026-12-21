@@ -3,8 +3,8 @@ import { AgentShowcase } from "@/components/agents/AgentShowcase";
 import { SecondaryLink } from "@/components/agents/parts";
 
 /**
- * 04b · Agents (DESIGN.md › Agents › Home section; COPY.md › Agents · marketing leads). White section after
- * Services. The header follows Selected work (heading and lead on the left, "See all" on the right, at the
+ * 03b · Agents (DESIGN.md › Agents › Home section; COPY.md › Agents · marketing leads). White section after
+ * the FDE bento (third on the page; Process and FDE stay first because the thread runs through them). The header follows Selected work (heading and lead on the left, "See all" on the right, at the
  * bottom on phones); then a row of every agent above the console, which plays the picked agent's run.
  */
 export function Agents() {

@@ -312,10 +312,11 @@ _Not chosen: "Talk to us about an agent"._
 ## Agents · marketing leads (step 5.19b, 20 Dec 2026) · DRAFT, awaiting approval
 Replaces the section above (the owner's focus moved to marketing leads; brief in `design/agents-research.md`, plan in `design/agents-plan.md`). Every agent, source and tool is `TODO: confirm` until the team says we deliver it. Figures are `Sample`. Each agent's run in the console (steps, outputs, log lines, sample people and numbers) lives in `src/content/agent-runs.ts` and is approved there; the agent list and page copy live in `src/content/agents.ts`.
 
-### Landing section (white, after Services)
+### Landing section (white, after the FDE bento)
 - **Headline:** Agents that find your next customers.
-- **Lead:** Pick an agent to watch it work, from the first search to the warm lead your team picks up.
-- **Agent picker:** one row of all ten agents (scrolls sideways, arrows from 768); the console plays the picked agent's run, and its top bar links **See how it works** → that agent's page
+- **Lead:** Marketing agents for every step to a lead. Pick one to watch it work, from the first search to the warm reply your team picks up.
+- **Showcase:** the six marketing segments, then that segment's agents; the console plays the picked agent's run, and its top bar links **See how it works** → that agent's page
+- **Under the console:** Agents for strategy and development too. **See them** → /agents#strategy
 - **Console:** the flagship run (market analysis → prospects → score → business review → re-check → you approve → send → handoff to Alex)
 - **Stages row:** the five stages, each listing its agents (links to their pages)
 - **Buttons:** **See all agents** → /agents · **Plan your first agent** → #contact
@@ -325,7 +326,7 @@ Replaces the section above (the owner's focus moved to marketing leads; brief in
 - **H1:** Marketing agents, built and run for you.
 - **Lead:** Agents for the parts of marketing that bring leads: knowing your market, finding likely customers, starting the conversation, getting found and bringing people back. Each one shows its work, step by step.
 - **Hero:** the dot-market demo: button **Run the prospect finder** · while running: "Scanning 1,240 companies" → "214 match your profile" → "38 above the line" → "Handed to your rep" · tag `Sample`
-- **Catalog · H2:** Our agents. · Lead: Ten agents for the parts of marketing that bring leads. Open one to see its workflow, step by step, with a sample run. · Cards grouped by stage: name, line, what it brings (`Sample`), **See how it works**
+- **Catalog · H2:** Our agents. · Lead: Agents for marketing, strategy and development, grouped by the job they do. Marketing comes first: it's where the leads come from. Open any agent to see its workflow with a sample run. · Area tabs: Marketing (Focus) · Strategy · Development; each segment's agents as cards: name, line, what it brings (`Sample`), **See how it works**. Areas, segments and agents: `design/agents-taxonomy.md`, `src/content/agents.ts`, `src/content/agents-catalog.ts`
 - **Watch · H2:** Watch one run. · Lead: The prospect finder and the business review agent, working together from a market question to a warm reply. · the flagship run in the console
 - **Stages** (the stage names and lines below head the catalog rows; the funnel section is gone): Five jobs on the way to a lead.
   1. **Know the market:** Who to sell to, and how big the chance is.
@@ -352,7 +353,7 @@ Replaces the section above (the owner's focus moved to marketing leads; brief in
 - **Hero button:** **Plan your first agent** → #contact (the page closes with the contact form; review 20 Dec: no second closing CTA)
 
 ### /agents/[slug] (one page per agent)
-- Breadcrumb: All agents / {stage} / {name} (no label above the H1) · H1 {name} · one line · "A person steps in" line
+- Breadcrumb: All agents / {area} / {segment} / {name} (no label above the H1) · H1 {name} · one line · "A person steps in" line
 - **Workflow · H2:** How it works · the agent's own run in the console
 - **Tools · H2:** What it reads and where it writes
 - **Related · H2:** Works well with

@@ -654,6 +654,7 @@ html.js [data-hero-hide] {
 .ac-pane { position: absolute; inset: 16px; display: none; flex-direction: column; gap: 12px; }
 .ac-pane.is-on { display: flex; }
 .ac-pane p { margin: 0; }
+.ac-note { font-size: 30px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-stretch: 110%; }
 .ac-cap { font-size: 13.5px; line-height: 1.5; color: var(--color-night-dim); }
 .ac-big { font-size: 30px; line-height: 1; font-weight: 600; letter-spacing: -0.02em; font-stretch: 110%; font-variant-numeric: tabular-nums; }
 .ac-big small { margin-left: 6px; font-size: 13px; font-weight: 500; letter-spacing: 0; font-stretch: 100%; color: var(--color-night-dim); }

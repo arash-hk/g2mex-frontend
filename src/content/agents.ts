@@ -3,9 +3,15 @@
  * DRAFT, awaiting approval (20 Dec 2026). Every agent, source and tool: TODO: confirm with the team.
  * Every `out` value and `result` is a sample shown with the "Sample" tag. TODO: real data.
  * Edit the workflows here; COPY.md holds the page copy around them.
+ * 21 Dec 2026: grouped into areas and segments (design/agents-taxonomy.md); 38 more agents in agents-catalog.ts.
  */
+import { catalog } from "./agents-catalog";
 
-export type StageId = "market" | "find" | "talk" | "found" | "back";
+export type AreaId = "marketing" | "strategy" | "development";
+export type SegmentId =
+  | "analysis" | "competitors" | "discovery" | "leadgen" | "capture" | "content"
+  | "gtm" | "research" | "reporting"
+  | "testing" | "delivery" | "monitor";
 export type Icon =
   | "question" | "globe" | "grid" | "compare" | "rank" | "doc" | "person" | "clock" | "eye" | "filter" | "target"
   | "search" | "user" | "layers" | "list" | "scan" | "pen" | "check" | "mail" | "chat" | "db" | "bell" | "calendar" | "link" | "spark";
@@ -15,7 +21,7 @@ export type Step = { kind: StepKind; icon: Icon; name: string; does: string; fro
 export type Agent = {
   slug: string;
   name: string;
-  stage: StageId;
+  segment: SegmentId;
   /** the agent's own mark in lists and cards */
   icon: Icon;
   line: string;
@@ -26,20 +32,34 @@ export type Agent = {
   steps: readonly Step[];
 };
 
-export const stages: readonly { id: StageId; name: string; line: string }[] = [
-  { id: "market", name: "Know the market", line: "Who to sell to, and how big the chance is." },
-  { id: "find", name: "Find likely customers", line: "The companies most likely to buy, with a reason to talk." },
-  { id: "talk", name: "Start the conversation", line: "A first message worth answering, and a fast reply to every inbound lead." },
-  { id: "found", name: "Get found", line: "Content and search presence that bring buyers to you." },
-  { id: "back", name: "Bring them back", line: "A timely nudge for people who went quiet." },
+/** Areas and their segments (design/agents-taxonomy.md; team meeting 21 Dec 2026). Marketing is the focus. */
+export const areas: readonly { id: AreaId; name: string; line: string; focus?: boolean }[] = [
+  { id: "marketing", name: "Marketing", line: "Agents that bring you leads: from knowing the market to the warm reply your team picks up.", focus: true },
+  { id: "strategy", name: "Strategy", line: "Agents that plan your go-to-market and learn from your customers." },
+  { id: "development", name: "Development", line: "Agents that test, ship and watch your product." },
 ];
 
-export const agents: readonly Agent[] = [
+export const segments: readonly { id: SegmentId; area: AreaId; name: string; line: string }[] = [
+  { id: "analysis", area: "marketing", name: "Market analysis", line: "Know who to sell to, and how big the chance is." },
+  { id: "competitors", area: "marketing", name: "Competitor intelligence", line: "Know what your competitors are doing, and where you can win." },
+  { id: "discovery", area: "marketing", name: "Discovery", line: "Find the companies most likely to buy, and the person to talk to." },
+  { id: "leadgen", area: "marketing", name: "Lead generation", line: "Start the conversation with a reason to talk." },
+  { id: "capture", area: "marketing", name: "Lead capture and nurture", line: "Answer every lead fast, and never let one go cold." },
+  { id: "content", area: "marketing", name: "Content and visibility", line: "Get found where your buyers look: feeds, search and AI answers." },
+  { id: "gtm", area: "strategy", name: "Go-to-market", line: "Turn what you know into a plan, a message and a launch." },
+  { id: "research", area: "strategy", name: "Customer research", line: "Hear what your customers say, at scale." },
+  { id: "reporting", area: "strategy", name: "Reporting", line: "Know what's working, and what's slipping, early." },
+  { id: "testing", area: "development", name: "Testing (QA)", line: "Catch what's broken before your users do." },
+  { id: "delivery", area: "development", name: "Code and delivery", line: "Review, document and ship changes faster." },
+  { id: "monitor", area: "development", name: "Run and monitor", line: "Know the moment something breaks, slows or costs too much." },
+];
+
+const core: readonly Agent[] = [
   {
     slug: "market-analysis",
     icon: "rank",
     name: "Market analysis",
-    stage: "market",
+    segment: "analysis",
     line: "Tells you who to sell to, and how big the chance is.",
     person: "Your team picks the segment to go after.",
     result: "3 segments ranked from 1,240 companies",
@@ -59,7 +79,7 @@ export const agents: readonly Agent[] = [
     slug: "competitor-monitor",
     icon: "eye",
     name: "Competitor monitor",
-    stage: "market",
+    segment: "competitors",
     line: "Tells you every week what your competitors changed.",
     person: "Your team decides what to do about it.",
     result: "4 changes that matter, every Monday",
@@ -77,7 +97,7 @@ export const agents: readonly Agent[] = [
     slug: "prospect-finder",
     icon: "search",
     name: "Prospect finder",
-    stage: "find",
+    segment: "discovery",
     line: "Finds the companies most likely to buy, and the person to talk to.",
     person: "You approve the list and the score line.",
     result: "38 strong leads from 214 matches",
@@ -97,7 +117,7 @@ export const agents: readonly Agent[] = [
     slug: "business-review",
     icon: "scan",
     name: "Business review outreach",
-    stage: "find",
+    segment: "leadgen",
     line: "Studies each prospect's business and sends a one-page review worth reading.",
     person: "You approve every batch; a reply with interest goes to your rep.",
     result: "12 replies from 100 reviews sent",
@@ -118,7 +138,7 @@ export const agents: readonly Agent[] = [
     slug: "cold-email",
     icon: "mail",
     name: "Personal cold email",
-    stage: "talk",
+    segment: "leadgen",
     line: "Writes a first line for each lead that shows you did your homework.",
     person: "Your rep takes over when someone replies.",
     result: "A different first line for every lead",
@@ -136,7 +156,7 @@ export const agents: readonly Agent[] = [
     slug: "lead-capture",
     icon: "chat",
     name: "Lead capture and qualification",
-    stage: "talk",
+    segment: "capture",
     line: "Answers every visitor in minutes, asks the right questions and alerts sales.",
     person: "Sales takes over with the answers in hand.",
     result: "Every inbound lead answered in minutes",
@@ -154,7 +174,7 @@ export const agents: readonly Agent[] = [
     slug: "content-repurposing",
     icon: "spark",
     name: "Content repurposing",
-    stage: "found",
+    segment: "content",
     line: "Turns one long piece into a week of posts for every channel.",
     person: "Nothing is posted until you approve it.",
     result: "12 posts from one article",
@@ -172,7 +192,7 @@ export const agents: readonly Agent[] = [
     slug: "seo-content",
     icon: "pen",
     name: "SEO content",
-    stage: "found",
+    segment: "content",
     line: "Finds what your buyers search for and drafts the articles that answer it.",
     person: "An editor approves before anything is published.",
     result: "4 articles a month, approved by your editor",
@@ -191,7 +211,7 @@ export const agents: readonly Agent[] = [
     slug: "ai-search-visibility",
     icon: "question",
     name: "AI search visibility",
-    stage: "found",
+    segment: "content",
     line: "Checks whether ChatGPT and other AI answers mention you, and how to change that.",
     person: "Your team picks which fixes to make.",
     result: "Mentioned in 3 of 20 answers, tracked weekly",
@@ -209,7 +229,7 @@ export const agents: readonly Agent[] = [
     slug: "re-engagement",
     icon: "bell",
     name: "Re-engagement",
-    stage: "back",
+    segment: "capture",
     line: "Spots people going quiet and sends them a reason to come back.",
     person: "A reply goes straight to a person.",
     result: "A personal nudge for everyone who went quiet",
@@ -224,14 +244,19 @@ export const agents: readonly Agent[] = [
   },
 ];
 
+/** The ten core agents (with detailed runs) and the rest of the catalog (agents-catalog.ts). */
+export const agents: readonly Agent[] = [...core, ...catalog];
+
 export const agentBySlug = (slug: string) => agents.find((a) => a.slug === slug);
-export const agentsInStage = (id: StageId) => agents.filter((a) => a.stage === id);
-export const stageById = (id: StageId) => stages.find((s) => s.id === id)!;
+export const agentsInSegment = (id: SegmentId) => agents.filter((a) => a.segment === id);
+export const segmentById = (id: SegmentId) => segments.find((s) => s.id === id)!;
+export const segmentsInArea = (id: AreaId) => segments.filter((s) => s.area === id);
+export const areaById = (id: AreaId) => areas.find((a) => a.id === id)!;
 
 /** Page copy (COPY.md › Agents · marketing leads). DRAFT. */
 export const agentsSection = {
   headline: "Agents that find your next customers.",
-  lead: "Pick an agent to watch it work, from the first search to the warm lead your team picks up.",
+  lead: "Marketing agents for every step to a lead. Pick one to watch it work, from the first search to the warm reply your team picks up.",
   all: { label: "See all agents", href: "/agents" },
   cta: { label: "Plan your first agent", href: "#contact" },
 } as const;
@@ -248,7 +273,8 @@ export const agentsPage = {
     leads: ["Clinic A · Mitte", "Clinic B · Kreuzberg", "Clinic C · Prenzlauer Berg", "Clinic D · Charlottenburg", "Clinic E · Neukölln"],
     rep: "Your rep",
   },
-  catalog: { title: "Our agents.", lead: "Ten agents for the parts of marketing that bring leads. Open one to see its workflow, step by step, with a sample run." },
+  catalog: { title: "Our agents.", lead: "Agents for marketing, strategy and development, grouped by the job they do. Marketing comes first: it's where the leads come from. Open any agent to see its workflow with a sample run.", focus: "Focus" },
+  showcase: { more: "Agents for strategy and development too.", moreLink: "See them" },
   watch: { title: "Watch one run.", lead: "The prospect finder and the business review agent, working together from a market question to a warm reply." },
   stagesTitle: "Five jobs on the way to a lead.",
   hub: {

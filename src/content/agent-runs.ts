@@ -4,7 +4,7 @@
  * DRAFT, awaiting approval (20 Dec 2026). Every name, number and log line is a sample ("Sample" tag on screen).
  * People and businesses are made up. TODO: confirm each agent with the team; TODO: real data.
  */
-import type { Icon } from "./agents";
+import type { Agent, Icon } from "./agents";
 
 export type Pane =
   | { type: "stat"; n: number; from?: number; label: string; cap?: string; bars?: readonly (readonly [string, number, number])[]; note?: string }
@@ -13,7 +13,8 @@ export type Pane =
       doc?: { kicker: string; title: string; lines: readonly (readonly [string, string])[] } }
   | { type: "approve"; title: string; sub: string; yes: string; no: string; done: string }
   | { type: "email"; to: string; subject: string; body: readonly (string | { hl: string })[]; attach?: string; sent: string }
-  | { type: "reply"; from?: { initials: string; name: string; meta: string; msg: string }; hand: { initials: string; who: string; items: readonly string[] } };
+  | { type: "reply"; from?: { initials: string; name: string; meta: string; msg: string }; hand: { initials: string; who: string; items: readonly string[] } }
+  | { type: "note"; big: string; cap: string; tools?: readonly string[] };
 
 export type RunStep = {
   chapter: string; // short name for the chapter bar
@@ -303,4 +304,44 @@ export const runs: Record<string, Run> = {
     handoff: person("Your rep", "Takes each reply", { initials: "AL", who: "Replies go to Alex", items: ["The reason they went quiet", "What the nudge offered", "Their account at a glance"] },
       ["Wed 11:05  reply from Clinic J  ·  “yes please”", "Wed 11:05  handoff → Alex"], { initials: "DK", name: "Dr. Kaya", meta: "Clinic J · Wed", msg: "Yes please, same times as our opening hours." }),
   },
+};
+
+/** A fitting icon for a tool or source by its name. */
+const toolIcon = (t: string): Icon =>
+  /linkedin|github|pull/i.test(t) ? "link" : /maps/i.test(t) ? "target" : /crm|data|logs|billing|usage|ads account|registry|analytics/i.test(t) ? "db"
+  : /slack|chat|telegram|call/i.test(t) ? "chat" : /ad/i.test(t) ? "eye" : /review/i.test(t) ? "spark" : /email|mail/i.test(t) ? "mail" : /figma|spec|docs?$/i.test(t) ? "doc" : "globe";
+
+const initials = (name: string) => name.replace(/[^A-Za-z ]/g, "").split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "YT";
+
+/**
+ * The run for any agent: its own detailed run when it has one, otherwise one built from its steps (each step's
+ * output in large type with what it did, the tools it used; the person step shows the handoff).
+ */
+export const runFor = (agent: Agent): Run => {
+  if (runs[agent.slug]) return runs[agent.slug];
+  let clock = 9 * 3600; // 09:00:00, a few seconds per step
+  const at = () => {
+    clock += 7 + (clock % 5);
+    const h = Math.floor(clock / 3600), m = Math.floor((clock % 3600) / 60), sec = clock % 60;
+    return [h, m, sec].map((n) => String(n).padStart(2, "0")).join(":");
+  };
+  const steps: RunStep[] = agent.steps.map((st, i) => {
+    const isLastPerson = st.kind === "person" && i === agent.steps.length - 1;
+    const pane: Pane = isLastPerson
+      ? { type: "reply", hand: { initials: initials(st.name), who: `${st.name}: ${st.does.replace(/\.$/, "")}`, items: [agent.person, "Every step it took, in the log", `Sample result: ${agent.result}`] } }
+      : { type: "note", big: st.out ?? st.name, cap: st.does, tools: st.from };
+    const verb = st.name.toLowerCase().replace(/[^a-z0-9]+/g, ".").replace(/^\.|\.$/g, "");
+    return {
+      chapter: st.name,
+      name: st.name,
+      sub: st.does.length > 30 ? `${st.does.slice(0, 28).trimEnd()}…` : st.does,
+      icon: st.icon,
+      kind: st.kind === "trigger" ? "trigger" : st.kind === "person" ? "person" : undefined,
+      tools: st.from?.slice(0, 2).map((t) => [t, toolIcon(t)] as const),
+      count: st.out,
+      pane,
+      log: [`${at()}  ${verb}${st.out ? `  ·  ${st.out}` : ""}`, `${at()}  ${st.does.toLowerCase().replace(/\.$/, "")}`],
+    };
+  });
+  return { id: agent.slug, summary: `A sample run of ${agent.name}: ${agent.steps.map((x) => x.name.toLowerCase()).join(", then ")}. ${agent.person}`, steps };
 };
