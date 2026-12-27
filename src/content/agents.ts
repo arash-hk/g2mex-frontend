@@ -14,7 +14,10 @@ export type SegmentId =
   | "testing" | "delivery" | "monitor";
 export type Icon =
   | "question" | "globe" | "grid" | "compare" | "rank" | "doc" | "person" | "clock" | "eye" | "filter" | "target"
-  | "search" | "user" | "layers" | "list" | "scan" | "pen" | "check" | "mail" | "chat" | "db" | "bell" | "calendar" | "link" | "spark";
+  | "search" | "user" | "layers" | "list" | "scan" | "pen" | "check" | "mail" | "chat" | "db" | "bell" | "calendar" | "link" | "spark"
+  | "trend" | "tag" | "megaphone" | "star" | "trophy" | "signal" | "browser" | "idcard" | "puzzle" | "gauge" | "refresh" | "split"
+  | "hash" | "pie" | "flag" | "compass" | "send" | "magnet" | "play" | "map" | "quote" | "rocket" | "mic" | "inbox"
+  | "coin" | "clipboard" | "image" | "bug" | "code" | "book" | "box" | "alert" | "pulse" | "route" | "branch" | "screen";
 /** trigger starts the run · agent does the work · check verifies · output is what it makes · person is where your team steps in */
 export type StepKind = "trigger" | "agent" | "check" | "output" | "person";
 export type Step = { kind: StepKind; icon: Icon; name: string; does: string; from?: readonly string[]; out?: string };
@@ -33,25 +36,25 @@ export type Agent = {
 };
 
 /** Areas and their segments (design/agents-taxonomy.md; team meeting 21 Dec 2026). Marketing is the focus. */
-export const areas: readonly { id: AreaId; name: string; line: string; focus?: boolean }[] = [
-  { id: "marketing", name: "Marketing", line: "Agents that bring you leads: from knowing the market to the warm reply your team picks up.", focus: true },
-  { id: "strategy", name: "Strategy", line: "Agents that plan your go-to-market and learn from your customers." },
-  { id: "development", name: "Development", line: "Agents that test, ship and watch your product." },
+export const areas: readonly { id: AreaId; icon: Icon; name: string; line: string; focus?: boolean }[] = [
+  { id: "marketing", icon: "target", name: "Marketing", line: "Agents that bring you leads: from knowing the market to the warm reply your team picks up.", focus: true },
+  { id: "strategy", icon: "list", name: "Strategy", line: "Agents that plan your go-to-market and learn from your customers." },
+  { id: "development", icon: "layers", name: "Development", line: "Agents that test, ship and watch your product." },
 ];
 
-export const segments: readonly { id: SegmentId; area: AreaId; name: string; line: string }[] = [
-  { id: "analysis", area: "marketing", name: "Market analysis", line: "Know who to sell to, and how big the chance is." },
-  { id: "competitors", area: "marketing", name: "Competitor intelligence", line: "Know what your competitors are doing, and where you can win." },
-  { id: "discovery", area: "marketing", name: "Discovery", line: "Find the companies most likely to buy, and the person to talk to." },
-  { id: "leadgen", area: "marketing", name: "Lead generation", line: "Start the conversation with a reason to talk." },
-  { id: "capture", area: "marketing", name: "Lead capture and nurture", line: "Answer every lead fast, and never let one go cold." },
-  { id: "content", area: "marketing", name: "Content and visibility", line: "Get found where your buyers look: feeds, search and AI answers." },
-  { id: "gtm", area: "strategy", name: "Go-to-market", line: "Turn what you know into a plan, a message and a launch." },
-  { id: "research", area: "strategy", name: "Customer research", line: "Hear what your customers say, at scale." },
-  { id: "reporting", area: "strategy", name: "Reporting", line: "Know what's working, and what's slipping, early." },
-  { id: "testing", area: "development", name: "Testing (QA)", line: "Catch what's broken before your users do." },
-  { id: "delivery", area: "development", name: "Code and delivery", line: "Review, document and ship changes faster." },
-  { id: "monitor", area: "development", name: "Run and monitor", line: "Know the moment something breaks, slows or costs too much." },
+export const segments: readonly { id: SegmentId; area: AreaId; icon: Icon; name: string; line: string }[] = [
+  { id: "analysis", area: "marketing", icon: "pie", name: "Market analysis", line: "Know who to sell to, and how big the chance is." },
+  { id: "competitors", area: "marketing", icon: "flag", name: "Competitor intelligence", line: "Know what your competitors are doing, and where you can win." },
+  { id: "discovery", area: "marketing", icon: "compass", name: "Discovery", line: "Find the companies most likely to buy, and the person to talk to." },
+  { id: "leadgen", area: "marketing", icon: "send", name: "Lead generation", line: "Start the conversation with a reason to talk." },
+  { id: "capture", area: "marketing", icon: "magnet", name: "Lead capture and nurture", line: "Answer every lead fast, and never let one go cold." },
+  { id: "content", area: "marketing", icon: "play", name: "Content and visibility", line: "Get found where your buyers look: feeds, search and AI answers." },
+  { id: "gtm", area: "strategy", icon: "route", name: "Go-to-market", line: "Turn what you know into a plan, a message and a launch." },
+  { id: "research", area: "strategy", icon: "chat", name: "Customer research", line: "Hear what your customers say, at scale." },
+  { id: "reporting", area: "strategy", icon: "rank", name: "Reporting", line: "Know what's working, and what's slipping, early." },
+  { id: "testing", area: "development", icon: "check", name: "Testing (QA)", line: "Catch what's broken before your users do." },
+  { id: "delivery", area: "development", icon: "branch", name: "Code and delivery", line: "Review, document and ship changes faster." },
+  { id: "monitor", area: "development", icon: "screen", name: "Run and monitor", line: "Know the moment something breaks, slows or costs too much." },
 ];
 
 const core: readonly Agent[] = [
@@ -172,7 +175,7 @@ const core: readonly Agent[] = [
   },
   {
     slug: "content-repurposing",
-    icon: "spark",
+    icon: "split",
     name: "Content repurposing",
     segment: "content",
     line: "Turns one long piece into a week of posts for every channel.",
@@ -209,7 +212,7 @@ const core: readonly Agent[] = [
   },
   {
     slug: "ai-search-visibility",
-    icon: "question",
+    icon: "spark",
     name: "AI search visibility",
     segment: "content",
     line: "Checks whether ChatGPT and other AI answers mention you, and how to change that.",
@@ -227,7 +230,7 @@ const core: readonly Agent[] = [
   },
   {
     slug: "re-engagement",
-    icon: "bell",
+    icon: "refresh",
     name: "Re-engagement",
     segment: "capture",
     line: "Spots people going quiet and sends them a reason to come back.",
@@ -256,7 +259,7 @@ export const areaById = (id: AreaId) => areas.find((a) => a.id === id)!;
 /** Page copy (COPY.md › Agents · marketing leads). DRAFT. */
 export const agentsSection = {
   headline: "Agents that find your next customers.",
-  lead: "Marketing agents for every step to a lead. Pick one to watch it work, from the first search to the warm reply your team picks up.",
+  lead: "Pick a job and watch an agent do it, from the first search to the warm reply your team picks up.",
   all: { label: "See all agents", href: "/agents" },
   cta: { label: "Plan your first agent", href: "#contact" },
 } as const;
@@ -274,7 +277,6 @@ export const agentsPage = {
     rep: "Your rep",
   },
   catalog: { title: "Our agents.", lead: "Agents for marketing, strategy and development, grouped by the job they do. Marketing comes first: it's where the leads come from. Open any agent to see its workflow with a sample run.", focus: "Focus" },
-  showcase: { more: "Agents for strategy and development too.", moreLink: "See them" },
   watch: { title: "Watch one run.", lead: "The prospect finder and the business review agent, working together from a market question to a warm reply." },
   stagesTitle: "Five jobs on the way to a lead.",
   hub: {

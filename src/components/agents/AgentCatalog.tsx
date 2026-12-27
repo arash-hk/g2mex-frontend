@@ -4,13 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { agentsInSegment, agentsPage as copy, areas, segmentsInArea, type AreaId } from "@/content/agents";
 import { AgentIcon } from "./AgentIcon";
-import { MiniRun } from "./MiniRun";
-import { Arrow } from "./parts";
 
 /**
  * /agents catalog (DESIGN.md › Agents › Catalog; design/agents-taxonomy.md). Three area tabs, Marketing first and
- * marked "Focus"; under each, one row per segment with its agents as cards. Every panel is in the page (inactive
- * ones hidden), so all agents are readable without JS; #marketing, #strategy and #development open a tab.
+ * marked "Focus"; under each, one card per category, three across, with its four agents as rows. The rows line up
+ * across the cards (subgrid), and every agent has its own icon. What each agent does step by step is on its page.
+ * Every panel is in the page (inactive ones hidden), so all agents are readable without JS; #marketing, #strategy
+ * and #development open a tab.
  */
 export function AgentCatalog() {
   const [area, setArea] = useState<AreaId>("marketing");
@@ -49,7 +49,7 @@ export function AgentCatalog() {
 
   return (
     <div ref={root}>
-      <div role="tablist" aria-label="Agent areas" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Agent areas" className="grid grid-cols-3 gap-1 rounded-card bg-mist p-1.5 lg:inline-flex">
         {areas.map((a, i) => {
           const on = a.id === area;
           const count = segmentsInArea(a.id).reduce((n, s) => n + agentsInSegment(s.id).length, 0);
@@ -65,51 +65,51 @@ export function AgentCatalog() {
               tabIndex={on ? 0 : -1}
               onClick={() => pick(a.id)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`inline-flex h-12 items-center gap-2.5 rounded-pill border px-5 text-button transition-colors duration-micro ease-settle ${
-                on ? "border-blue-500 bg-blue-500 text-white" : "border-ink-200 text-ink-700 hover:border-ink-900 hover:text-ink-900"
+              className={`flex flex-col items-center justify-center gap-2 rounded-[18px] px-2 py-3 text-button transition-colors duration-micro ease-settle sm:h-14 sm:flex-row sm:gap-2.5 sm:px-6 sm:py-0 ${
+                on ? "bg-blue-500 text-white" : "text-ink-700 hover:bg-white hover:text-ink-900"
               }`}
             >
-              {a.name}
-              <span className={`label rounded-tag px-1.5 py-[2px] ${on ? "bg-white/15 text-white" : "bg-mist text-ink-500"}`}>{count}</span>
-              {a.focus && <span className={`label ${on ? "text-white/80" : "text-blue-500"}`}>{copy.catalog.focus}</span>}
+              <AgentIcon name={a.icon} className="size-5 shrink-0" />
+              <span className="max-sm:text-[13px]">{a.name}</span>
+              <span className={`text-small max-sm:hidden ${on ? "text-white/80" : "text-ink-500"}`}>{count}</span>
+              {a.focus && <span className={`text-small max-lg:hidden ${on ? "text-white/80" : "text-blue-500"}`}>· {copy.catalog.focus}</span>}
             </button>
           );
         })}
       </div>
 
       {areas.map((a) => (
-        <div key={a.id} id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} hidden={a.id !== area} tabIndex={0} className="mt-8 focus-visible:outline-offset-8">
+        <div key={a.id} id={`panel-${a.id}`} role="tabpanel" aria-labelledby={`tab-${a.id}`} hidden={a.id !== area} tabIndex={0} className="mt-6 focus-visible:outline-offset-8">
           <p className="max-w-[60ch] text-body text-ink-500 text-pretty">{a.line}</p>
-          <div className="mt-10 grid gap-12 lg:gap-14">
+          <ul role="list" className="mt-8 grid gap-x-4 md:grid-cols-2 lg:grid-cols-3">
             {segmentsInArea(a.id).map((s) => (
-              <div key={s.id} className="grid gap-5 border-t border-ink-200 pt-6 lg:grid-cols-12 lg:gap-8">
-                <div className="lg:col-span-4">
-                  <h3 className="text-title">{s.name}</h3>
-                  <p className="mt-2 max-w-[34ch] text-small text-ink-500 text-pretty">{s.line}</p>
+              <li key={s.id} className="row-span-5 mb-4 grid grid-rows-subgrid gap-y-0 rounded-[28px] bg-mist p-2">
+                <div className="px-4 pt-4 pb-6">
+                  <AgentIcon name={s.icon} className="-ml-2 size-20 text-blue-500 [stroke-width:1]" />
+                  <h3 className="mt-5 text-title">{s.name}</h3>
+                  <p className="mt-1.5 max-w-[34ch] text-small text-ink-500 text-pretty">{s.line}</p>
                 </div>
-                <ul role="list" className="grid gap-3 sm:grid-cols-2 lg:col-span-8">
+                <ul role="list" className="row-span-4 grid grid-rows-subgrid gap-y-0 overflow-hidden rounded-[20px] bg-white">
                   {agentsInSegment(s.id).map((ag) => (
-                    <li key={ag.slug}>
-                      <Link href={`/agents/${ag.slug}`} className="group flex h-full flex-col rounded-card bg-mist p-[var(--card-pad)] transition-colors duration-short ease-settle hover:bg-ink-100">
-                        <span className="flex items-center justify-between gap-3">
-                          <span className="grid size-11 place-items-center rounded-[12px] bg-white text-blue-500"><AgentIcon name={ag.icon} className="size-5" /></span>
-                          <MiniRun icons={[ag.steps[0].icon, ag.steps[1].icon]} />
+                    <li key={ag.slug} className="border-ink-200 not-first:border-t">
+                      <Link
+                        href={`/agents/${ag.slug}`}
+                        className="group flex h-full items-start gap-4 p-4 transition-colors duration-short ease-settle hover:bg-blue-50 focus-visible:-outline-offset-2"
+                      >
+                        <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-blue-50 text-blue-500 transition-colors duration-short ease-settle group-hover:bg-blue-500 group-hover:text-white">
+                          <AgentIcon name={ag.icon} className="size-[22px]" />
                         </span>
-                        <span className="mt-5 text-title">{ag.name}</span>
-                        <span className="mt-2 text-small text-ink-500 text-pretty">{ag.line}</span>
-                        <span className="mt-5 flex items-center gap-2 border-t border-ink-200 pt-4">
-                          <span className="label text-ink-500">{copy.detail.resultLabel}</span>
-                          <span className="label rounded-tag bg-white px-1.5 py-[2px] text-ink-500">{copy.sample}</span>
+                        <span className="min-w-0">
+                          <span className="block text-body leading-[1.35] font-semibold text-ink-900 text-balance">{ag.name}</span>
+                          <span className="mt-1 block text-small text-ink-500 text-pretty">{ag.line}</span>
                         </span>
-                        <span className="mt-1.5 text-small font-medium text-ink-900">{ag.result}</span>
-                        <span className="mt-auto inline-flex items-center gap-2 pt-5 text-small font-medium text-blue-500">{copy.detail.open}<Arrow /></span>
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ))}
     </div>

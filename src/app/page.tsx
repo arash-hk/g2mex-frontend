@@ -3,6 +3,8 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { Process } from "@/components/sections/Process";
 import { Fde } from "@/components/sections/Fde";
+import { Offer } from "@/components/sections/Offer";
+import { Team } from "@/components/sections/Team";
 import { Services } from "@/components/sections/Services";
 import { Agents } from "@/components/sections/Agents";
 import { Automate } from "@/components/sections/Automate";
@@ -22,13 +24,15 @@ export default function Home() {
 
       <Process />
       <Fde />
+      <Offer />
       <Agents />
+      <Work />
       <Services />
       <Automate />
       <Results />
-      <Work />
       <FitCheck />
       <Engage />
+      <Team />
       <Faq />
       <Contact />
       </main>

@@ -81,6 +81,61 @@ export const fde = {
   ],
 } as const;
 
+/**
+ * 03a · Offer: the four things we sell (COPY.md › 03a; pillars from the owner, 25 Dec 2026). DRAFT copy, awaiting approval.
+ * `name` rides along to the contact form. TODO: confirm what the content team covers (scripts, filming, editing, publishing).
+ */
+export const offer = {
+  headline: "Four ways to work with us.",
+  lead: "Pick the one you need today. The same team stays with you when you need the next.",
+  start: "Start with this",
+  tour: { pause: "Pause the tour", play: "Play the tour" },
+  items: [
+    {
+      name: "Forward deployed engineer",
+      line: "One engineer joins you, learns your business and ships a first working version with AI tools.",
+      who: "Best when you have an idea or a problem, and nobody technical to own it.",
+    },
+    {
+      name: "Build and automate",
+      line: "We build the full product, then hand the repetitive work around it to workflows and AI agents.",
+      who: "Best when you know what to build, or your team repeats the same work every week.",
+      proof: { label: "See the agents", href: "/agents" },
+    },
+    {
+      name: "Vertical AI software",
+      line: "Software built around how one industry works: its documents, its rules and its daily jobs.",
+      who: "Best when you know a market inside out and general tools don't fit it.",
+      proof: { label: "See one for legal teams", href: "/work/collaborative-legal-workspace" },
+    },
+    {
+      name: "Content with a ready team",
+      line: "A content team that's already set up plans, makes and publishes your content, so you don't have to hire one.",
+      who: "Best when you need to be seen every week and have no one to make it happen.",
+    },
+  ],
+} as const;
+
+export type Member = { name: string; role: string; linkedin: string; photo?: string };
+/**
+ * 06d · Team (COPY.md › 06d). Links from the LinkedIn tracker, 26 Dec 2026. The section stays off the live
+ * site until every member has a role; development shows it with a note. Add only people who agreed to be listed:
+ *   { name: "Full name", role: "What they do", linkedin: "https://www.linkedin.com/in/…", photo: "/team/name.jpg" }
+ * Photos: square, at least 800px wide, in public/team. Without one, the badge shows the person's initials.
+ */
+export const team: { headline: string; lead: string; swing: string; members: readonly Member[] } = {
+  headline: "The people you'll work with.",
+  lead: "No account managers in between. You talk to the people who do the work.",
+  swing: "Go on, give one a swing.",
+  // Roles from Omid, 26 Dec 2026. Photos sent by Omid (LinkedIn, 400px). TODO: larger originals
+  members: [
+    { name: "Arash Hajikhani", role: "Founder and CEO", linkedin: "https://www.linkedin.com/in/arash-hajikhani-3b0737434/", photo: "/team/arash-hajikhani.jpg" },
+    { name: "Omid Jafari", role: "Product builder", linkedin: "https://www.linkedin.com/in/omid-jafari-dev/", photo: "/team/omid-jafari.jpg" },
+    { name: "Madi Moen", role: "Forward deployed engineer", linkedin: "https://www.linkedin.com/in/moein98", photo: "/team/madi-moen.jpg" },
+    { name: "Mohadese Moradi", role: "Product designer", linkedin: "https://www.linkedin.com/in/mohadese-moradi-405118b8", photo: "/team/mohadese-moradi.jpg" },
+  ],
+};
+
 /** 04 · Services (COPY.md › 04; copy, service list and checklists approved 14 Dec 2026). */
 export const services = {
   headline: "Hire us for one step, or all six.",
@@ -180,6 +235,7 @@ export const faq = {
 export const contact = {
   headline: "Tell us what you want to build.",
   body: "We work with founders wherever they are. Send a few lines and we'll get back to you.",
+  turn: "Go on, turn it.",
   fields: {
     name: { label: "Name", placeholder: "Your name", error: "Please enter your name." },
     email: { label: "Email", placeholder: "you@company.com", error: "Please enter a valid email address." },

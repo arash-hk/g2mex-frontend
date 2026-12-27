@@ -733,3 +733,30 @@ html.js [data-hero-hide] {
 }
 @media (max-width: 699px) { .ac-stage { height: 300px; } .ac-live { display: none; } .ac-bar:has(.ac-link) .ac-title { display: none; } }
 @media (prefers-reduced-motion: reduce) { .ac *, .ac *::after { transition: none !important; animation: none !important; } }
+
+/* Agent showcase on the home page (DESIGN.md › Agents › Showcase): picker, story and run in one night panel. */
+.acs { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--color-night); color: var(--color-bone); border: 1px solid var(--color-night-line); }
+.acs button:focus-visible, .acs a:focus-visible { outline-color: var(--color-blue-400); outline-offset: -2px; }
+.ac.is-bare { border: 0; border-radius: 0; background: none; }
+.acs-bar { display: flex; align-items: center; gap: 16px; padding-right: 18px; border-bottom: 1px solid var(--color-night-line); }
+.acs-tabs { flex: 1; min-width: 0; display: flex; gap: 4px; margin: 0; padding: 0 10px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.acs-tabs button { position: relative; height: 56px; padding: 0 12px; font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--color-night-dim); transition: color var(--duration-micro) var(--ease-settle); }
+.acs-tabs button::after { content: ""; position: absolute; inset: auto 12px 0; height: 2px; border-radius: 2px; background: var(--color-blue-400); transform: scaleX(0); transition: transform var(--duration-short) var(--ease-settle); }
+.acs-tabs button:hover, .acs-tabs button[aria-pressed="true"] { color: var(--color-bone); }
+.acs-tabs button[aria-pressed="true"]::after { transform: none; }
+.acs-story { display: grid; justify-items: start; gap: 14px; padding: 18px; }
+.acs-agents { display: flex; gap: 8px; width: calc(100% + 36px); margin: 0 -18px; padding: 0 18px; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.acs-agents button { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid #2c2f36; background: var(--color-night-2); font-size: 13.5px; font-weight: 500; white-space: nowrap; color: var(--color-night-dim); transition: color var(--duration-micro), background-color var(--duration-micro), border-color var(--duration-micro); }
+.acs-agents button:hover { color: var(--color-bone); border-color: var(--color-night-dim); }
+.acs-agents button[aria-pressed="true"] { color: #fff; background: var(--color-blue-500); border-color: var(--color-blue-500); }
+.acs-line { max-width: 34ch; font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance; }
+.acs-result { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--color-bone); }
+.acs-result span { color: var(--color-night-dim); }
+.acs-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -10px 0; font-size: 14px; font-weight: 500; color: var(--color-blue-300); transition: color var(--duration-micro); }
+.acs-link:hover { color: var(--color-bone); }
+@media (min-width: 1024px) {
+  /* over the canvas, left of the inspector; the run's nodes sit below it */
+  .acs-story { position: absolute; z-index: 2; top: 57px; left: 0; right: 398px; padding: 18px 18px 28px; background: linear-gradient(to bottom, var(--color-night) 78%, transparent); }
+  .acs-agents { width: 100%; margin: 0; padding: 0; }
+  .acs-agents button { height: 38px; padding: 0 12px 0 10px; font-size: 13px; }
+}

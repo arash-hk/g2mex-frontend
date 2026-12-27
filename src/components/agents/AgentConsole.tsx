@@ -136,9 +136,10 @@ function Output({ pane }: { pane: Pane }) {
  * The agent console (DESIGN.md › Agents › Console): one run of an agent, filmed like a product demo. An
  * n8n-style canvas whose camera follows the work, data travelling along each wire, and an inspector with
  * the real output of each step plus the run log. Plays on its own while on screen (Pause; chapters jump
- * to a step). Reduced motion: the finished run, chapters switch without motion.
+ * to a step). Each run opens on the whole workflow, then the camera moves in. `bare`: no top bar or frame, and
+ * the nodes sit lower, for the home showcase, which puts its own picker and story there. Reduced motion: the finished run, chapters switch without motion.
  */
-export function AgentConsole({ run, link, className = "" }: { run: Run; link?: { href: string; label: string }; className?: string }) {
+export function AgentConsole({ run, link, bare = false, className = "" }: { run: Run; link?: { href: string; label: string }; bare?: boolean; className?: string }) {
   const root = useRef<HTMLElement>(null);
   const steps: readonly RunStep[] = run.handoff ? [...run.steps, run.handoff] : run.steps;
   const main = run.steps; // nodes along the row
@@ -175,11 +176,11 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
       // camera
       const cam = { x: xOf(0), y: GY, s: 1 };
       const base = () => (stage.clientWidth < 700 ? 0.62 : stage.clientWidth < 1000 ? 0.8 : 1.04);
-      const wide = () => vp.clientWidth >= 1024;
+      const wide = () => getComputedStyle(insp).position === "absolute"; // the inspector lies over the canvas
+      const free = () => stage.clientWidth - (wide() ? insp.offsetWidth + 20 : 0); // canvas width clear of the inspector
       const apply = () => {
-        const W = stage.clientWidth, H = stage.clientHeight;
-        const fx = wide() ? (W - insp.offsetWidth - 20) * 0.5 : W * 0.5; // keep the active node clear of the inspector
-        world.style.transform = `translate(${fx - cam.x * cam.s}px, ${H * 0.5 - cam.y * cam.s}px) scale(${cam.s})`;
+        const fy = stage.clientHeight * (bare && wide() ? 0.6 : 0.5);
+        world.style.transform = `translate(${free() * 0.5 - cam.x * cam.s}px, ${fy - cam.y * cam.s}px) scale(${cam.s})`;
       };
       const camTo = (x: number, y = GY, k = 1) => gsap.to(cam, { x, y, s: base() * k, duration: 1.3, ease: "power3.inOut", onUpdate: apply });
 
@@ -240,7 +241,9 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
         gsap.set(q("[data-reply], [data-hand]"), { opacity: 0, y: 12 });
         q<HTMLElement>("[data-n]").forEach((s) => { s.textContent = Number(s.dataset.from).toLocaleString("en"); });
         logEl.innerHTML = "";
-        cam.x = xOf(0); cam.y = GY; cam.s = base(); apply();
+        // open on the whole workflow
+        const x0 = xOf(0) - 160, x1 = xOf(last) + 130;
+        cam.x = (x0 + x1) / 2; cam.y = GY; cam.s = Math.min(base(), free() / (x1 - x0)); apply();
       };
 
       // animations per output type; t = when the output starts; returns when the step is done
@@ -332,8 +335,9 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
         starts[i] = at;
         const isHand = run.handoff && i === steps.length - 1;
         tl.call(() => showPane(i), undefined, at).call(logStep(i), undefined, at + 0.2);
+        if (i === 0) tl.add(camTo(xOf(0)), at + 0.8); // the whole workflow first, then move in
         if (i > 0) {
-          tl.add(isHand ? camTo(xOf(last), Y + 140, 0.92) : camTo(xOf(i)), at).add(travel(wires[i - 1]), at + 0.2);
+          tl.add(isHand ? camTo(xOf(last), bare && wide() ? Y + 73 : Y + 140, 0.92) : camTo(xOf(i)), at).add(travel(wires[i - 1]), at + 0.2);
           if (isHand) tl.to(nodes[i], { opacity: 1, duration: 0.4 }, at);
         }
         tl.call(nodeState(i, "run"), undefined, at + (i > 0 ? 1.1 : 0.3)).call(toolsOn(i, true), undefined, at + (i > 0 ? 1.1 : 0.4));
@@ -361,7 +365,7 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
       if (reduced) { tl.seek(tl.duration() - 0.05, false); tl.pause(); }
       const io = new IntersectionObserver(([e]) => { visible = e.intersectionRatio >= 0.35; sync(); }, { threshold: [0, 0.35, 0.7] });
       io.observe(el);
-      const onResize = () => { cam.s = base(); apply(); };
+      const onResize = () => { if (tl.time() > 2.5) cam.s = base(); apply(); };
       window.addEventListener("resize", onResize);
       return () => { io.disconnect(); window.removeEventListener("resize", onResize); tl.kill(); };
     },
@@ -369,9 +373,9 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
   );
 
   return (
-    <figure ref={root} className={`ac ${className}`}>
+    <figure ref={root} className={`ac ${bare ? "is-bare" : ""} ${className}`}>
       <figcaption className="sr-only">{run.summary}</figcaption>
-      <div className="ac-bar">
+      {!bare && <div className="ac-bar">
         <span className="ac-dots" aria-hidden="true"><i /><i /><i /></span>
         <span className="ac-title" aria-hidden="true">g2mex / agents / <b>{run.id}</b> · run #0142</span>
         {link && (
@@ -382,7 +386,7 @@ export function AgentConsole({ run, link, className = "" }: { run: Run; link?: {
         )}
         <span className="ac-live" aria-hidden="true"><i />Running</span>
         <span className="ac-tag" aria-hidden="true">{agentsPage.sample}</span>
-      </div>
+      </div>}
 
       <div className="ac-vp">
         <div className="ac-stage" aria-hidden="true">

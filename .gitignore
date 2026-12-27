@@ -44,3 +44,6 @@ next-env.d.ts
 .DS_Store
 .claude/settings.local.json
 !.env.example
+
+# lead lists hold business contact data: never commit them
+/tools/leads/out/

@@ -27,7 +27,7 @@ export const catalog: readonly Agent[] = [
       ["output", "doc", "Ideal customer profile", "Writes the profile the other agents use.", "1 profile"],
       ["person", "person", "You approve", "You approve the profile before it's used."],
     ]),
-  agent("demand-tracker", "Demand tracker", "spark", "analysis",
+  agent("demand-tracker", "Demand tracker", "trend", "analysis",
     "Watches search trends, news and rule changes in your market, and flags when demand moves.",
     "Your team decides whether to act.", "2 shifts flagged this month",
     ["Google Trends", "News", "Regulators' sites"], ["Slack", "Email"], [
@@ -37,7 +37,7 @@ export const catalog: readonly Agent[] = [
       ["output", "bell", "Alert", "Sends a short note on what changed and why it matters.", "1 alert"],
       ["person", "person", "Your team", "Decides whether to act."],
     ]),
-  agent("pricing-benchmark", "Pricing benchmark", "compare", "analysis",
+  agent("pricing-benchmark", "Pricing benchmark", "tag", "analysis",
     "Maps what competitors charge, plan by plan and feature by feature, and where you sit.",
     "Your team sets the price.", "41 plans from 14 competitors compared",
     ["Pricing pages", "Reviews", "Sales calls"], ["Google Sheets", "Notion"], [
@@ -49,7 +49,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Marketing · Competitor intelligence
-  agent("ads-watcher", "Ads watcher", "eye", "competitors",
+  agent("ads-watcher", "Ads watcher", "megaphone", "competitors",
     "Collects competitors' new ads and offers from the ads libraries, and what they're pushing.",
     "Marketing picks what to answer.", "23 new ads, 3 worth answering",
     ["Meta Ad Library", "Google Ads Transparency", "LinkedIn ads"], ["Slack", "Notion"], [
@@ -59,7 +59,7 @@ export const catalog: readonly Agent[] = [
       ["output", "doc", "Ads digest", "A short digest of the ads worth answering.", "3 to answer"],
       ["person", "person", "Marketing", "Picks what to answer."],
     ]),
-  agent("review-miner", "Review miner", "scan", "competitors",
+  agent("review-miner", "Review miner", "star", "competitors",
     "Reads competitors' reviews for the complaints you can win on, and turns them into angles.",
     "Marketing approves the angles.", "6 angles from 1,900 reviews",
     ["Google reviews", "G2", "App stores"], ["Notion", "Slack"], [
@@ -69,7 +69,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Write angles", "Turns the complaints you solve into message angles.", "6 angles"],
       ["person", "person", "Marketing", "Approves the angles."],
     ]),
-  agent("win-loss", "Win/loss analyst", "rank", "competitors",
+  agent("win-loss", "Win/loss analyst", "trophy", "competitors",
     "Reads your CRM notes and call summaries to find why deals are won or lost.",
     "Your sales lead reviews the findings.", "Top reason lost: setup time",
     ["Your CRM", "Call notes"], ["Notion", "Slack"], [
@@ -81,7 +81,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Marketing · Discovery
-  agent("intent-signals", "Intent signals", "bell", "discovery",
+  agent("intent-signals", "Intent signals", "signal", "discovery",
     "Watches for funding, hiring, new locations and site visits, and starts outreach at the right moment.",
     "You set which signals count.", "9 accounts showed buying signals",
     ["Funding news", "Job posts", "Your website"], ["Your CRM", "Slack"], [
@@ -91,7 +91,7 @@ export const catalog: readonly Agent[] = [
       ["output", "bell", "Trigger", "Starts the right outreach, or alerts sales.", "9 alerts"],
       ["person", "person", "You", "Set which signals count."],
     ]),
-  agent("website-visitor-id", "Website visitor ID", "user", "discovery",
+  agent("website-visitor-id", "Website visitor ID", "browser", "discovery",
     "Shows which companies visited your site and what they read (business visits only).",
     "Sales picks who to contact.", "17 companies read your pricing this week",
     ["Your website", "Company data"], ["Your CRM", "Slack"], [
@@ -101,7 +101,7 @@ export const catalog: readonly Agent[] = [
       ["output", "db", "Into your CRM", "Adds them with the pages they read.", "17 accounts"],
       ["person", "person", "Sales", "Picks who to contact."],
     ]),
-  agent("contact-enrichment", "Contact enrichment", "layers", "discovery",
+  agent("contact-enrichment", "Contact enrichment", "idcard", "discovery",
     "Finds the decision maker, verifies the email, and adds company size and tools.",
     "Runs on its own; you see every result.", "198 of 214 contacts verified",
     ["Company websites", "LinkedIn", "Email verifier"], ["Your CRM"], [
@@ -124,7 +124,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "link", "Send, within limits", "Sends a few a day, as LinkedIn allows.", "14 accepted"],
       ["person", "person", "Your rep", "Takes the replies."],
     ]),
-  agent("partner-finder", "Partner finder", "spark", "leadgen",
+  agent("partner-finder", "Partner finder", "puzzle", "leadgen",
     "Finds businesses that already serve your customers and drafts partnership intros.",
     "You approve each intro.", "12 possible partners, 3 intros sent",
     ["Google Maps", "LinkedIn", "Company websites"], ["Email", "Your CRM"], [
@@ -136,7 +136,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Marketing · Lead capture and nurture
-  agent("lead-scoring", "Lead scoring and routing", "rank", "capture",
+  agent("lead-scoring", "Lead scoring and routing", "gauge", "capture",
     "Scores every new lead and sends it to the right rep.",
     "Your rep gets it with the reasons.", "Every lead routed in under a minute",
     ["Forms", "Your CRM", "Website activity"], ["Your CRM", "Slack"], [
@@ -158,7 +158,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Marketing · Content and visibility
-  agent("social-listening", "Social listening", "chat", "content",
+  agent("social-listening", "Social listening", "hash", "content",
     "Finds people asking for what you sell and drafts a helpful reply.",
     "You approve each reply.", "8 conversations worth joining this week",
     ["LinkedIn", "Reddit", "X", "Telegram groups"], ["Slack"], [
@@ -170,7 +170,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Strategy · Go-to-market
-  agent("gtm-plan", "GTM plan drafter", "calendar", "gtm",
+  agent("gtm-plan", "GTM plan drafter", "map", "gtm",
     "Turns the market analysis into a week-by-week plan: channels, budget and messages.",
     "Your team edits and approves.", "A 12-week plan in one afternoon",
     ["Market report", "Your CRM", "Budget"], ["Notion"], [
@@ -180,7 +180,7 @@ export const catalog: readonly Agent[] = [
       ["output", "doc", "GTM plan", "A plan your team can edit in Notion.", "1 plan"],
       ["person", "person", "Your team", "Edits and approves."],
     ]),
-  agent("messaging-tester", "Messaging tester", "pen", "gtm",
+  agent("messaging-tester", "Messaging tester", "quote", "gtm",
     "Writes message variants and tests them on small ad or email samples.",
     "Your team picks the winner.", "Winning message: 38% more replies",
     ["Positioning notes", "Ads", "Email"], ["Notion", "Slack"], [
@@ -190,7 +190,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "rank", "Compare", "Compares replies and clicks.", "1 winner"],
       ["person", "person", "Your team", "Picks the winner."],
     ]),
-  agent("launch-planner", "Launch planner", "check", "gtm",
+  agent("launch-planner", "Launch planner", "rocket", "gtm",
     "Builds the launch checklist and timeline, and chases what's late.",
     "A person owns the launch.", "46 tasks, none missed",
     ["Project tool", "Calendar"], ["Slack", "Project tool"], [
@@ -200,7 +200,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "bell", "Chase", "Reminds owners before a task is late.", "6 reminders"],
       ["person", "person", "Launch owner", "Owns the launch."],
     ]),
-  agent("channel-mix", "Channel mix planner", "grid", "gtm",
+  agent("channel-mix", "Channel mix planner", "compare", "gtm",
     "Compares channels by cost per lead and suggests where to spend.",
     "Your team sets the budget.", "Cost per lead: LinkedIn €42, SEO €11",
     ["Ads accounts", "Analytics", "Your CRM"], ["Google Sheets", "Slack"], [
@@ -212,7 +212,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Strategy · Customer research
-  agent("interview-synthesizer", "Interview synthesizer", "chat", "research",
+  agent("interview-synthesizer", "Interview synthesizer", "mic", "research",
     "Turns customer interviews into themes, quotes and jobs to be done.",
     "Your team reads and decides.", "7 themes from 12 interviews",
     ["Call recordings", "Transcripts"], ["Notion"], [
@@ -241,7 +241,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Write personas", "Writes each one: goals, worries, the words they use.", "3 personas"],
       ["person", "person", "Your team", "Approves."],
     ]),
-  agent("feedback-sorter", "Feedback sorter", "filter", "research",
+  agent("feedback-sorter", "Feedback sorter", "inbox", "research",
     "Sorts support tickets, reviews and chats into themes every week.",
     "Your product lead decides what to fix.", "Top theme this week: reminders",
     ["Help desk", "Reviews", "Chats"], ["Slack", "Notion"], [
@@ -253,7 +253,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Strategy · Reporting
-  agent("weekly-lead-report", "Weekly lead report", "rank", "reporting",
+  agent("weekly-lead-report", "Weekly lead report", "doc", "reporting",
     "Every Monday: which channel brought which leads, and what changed.",
     "Your team decides.", "94 leads, LinkedIn up 31%",
     ["Analytics", "Your CRM", "Ads accounts"], ["Slack"], [
@@ -273,7 +273,7 @@ export const catalog: readonly Agent[] = [
       ["output", "doc", "Test ideas", "Suggests what to test first.", "3 ideas"],
       ["person", "person", "Your team", "Picks what to test."],
     ]),
-  agent("ads-budget-pacer", "Ads budget pacer", "clock", "reporting",
+  agent("ads-budget-pacer", "Ads budget pacer", "coin", "reporting",
     "Watches ad spend against results and flags waste before the month ends.",
     "You approve budget moves.", "€1,400 of waste caught",
     ["Google Ads", "Meta Ads", "LinkedIn Ads"], ["Slack"], [
@@ -295,7 +295,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Development · Testing (QA)
-  agent("test-case-writer", "Test case writer", "pen", "testing",
+  agent("test-case-writer", "Test case writer", "clipboard", "testing",
     "Reads the spec or the change and writes the test cases.",
     "An engineer reviews them.", "48 test cases from one spec",
     ["Specs", "Pull requests"], ["Test suite", "GitHub"], [
@@ -304,7 +304,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Write tests", "Writes test cases for each, edge cases included.", "48 tests"],
       ["person", "person", "Engineer", "Reviews them."],
     ]),
-  agent("regression-runner", "Regression runner", "check", "testing",
+  agent("regression-runner", "Regression runner", "refresh", "testing",
     "Runs the main user journeys end to end on every release.",
     "An engineer fixes what fails.", "32 journeys, 1 broken before release",
     ["Staging site", "Test suite"], ["GitHub", "Slack"], [
@@ -314,7 +314,7 @@ export const catalog: readonly Agent[] = [
       ["output", "bell", "Report", "Posts the results to the team.", "1 issue"],
       ["person", "person", "Engineer", "Fixes what fails."],
     ]),
-  agent("visual-check", "Visual check", "eye", "testing",
+  agent("visual-check", "Visual check", "image", "testing",
     "Compares the built screens with the design and flags the differences.",
     "The designer decides.", "6 differences on 40 screens",
     ["Figma", "Staging site"], ["GitHub", "Slack"], [
@@ -323,7 +323,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "compare", "Compare", "Compares them with the design.", "6 differences", ["Figma"]],
       ["person", "person", "Designer", "Decides which to fix."],
     ]),
-  agent("bug-triage", "Bug triage", "filter", "testing",
+  agent("bug-triage", "Bug triage", "bug", "testing",
     "Reproduces new bug reports, adds steps and logs, and sets priority.",
     "An engineer takes the bug.", "12 reports, 9 reproduced",
     ["Help desk", "Error logs"], ["GitHub", "Jira"], [
@@ -335,7 +335,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Development · Code and delivery
-  agent("code-review", "Code review assistant", "scan", "delivery",
+  agent("code-review", "Code review assistant", "code", "delivery",
     "Reviews each pull request for bugs and style, and explains its comments.",
     "An engineer approves the merge.", "3 bugs caught before merge",
     ["GitHub"], ["GitHub"], [
@@ -353,7 +353,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Write notes", "Writes one version for users and one for the team.", "2 versions"],
       ["person", "person", "You approve", "You approve before publishing."],
     ]),
-  agent("docs-writer", "Docs writer", "pen", "delivery",
+  agent("docs-writer", "Docs writer", "book", "delivery",
     "Keeps the docs in step with the code.",
     "An engineer reviews.", "8 pages updated this week",
     ["GitHub", "Docs"], ["Docs"], [
@@ -362,7 +362,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Update", "Drafts the updates.", "8 drafts"],
       ["person", "person", "Engineer", "Reviews."],
     ]),
-  agent("dependency-updater", "Dependency updater", "layers", "delivery",
+  agent("dependency-updater", "Dependency updater", "box", "delivery",
     "Updates libraries, runs the tests, and opens a pull request.",
     "An engineer merges.", "11 updates, all tests green",
     ["Package registry", "GitHub"], ["GitHub"], [
@@ -374,7 +374,7 @@ export const catalog: readonly Agent[] = [
     ]),
 
   // ── Development · Run and monitor
-  agent("error-watcher", "Error watcher", "bell", "monitor",
+  agent("error-watcher", "Error watcher", "alert", "monitor",
     "Groups new errors, finds the change that caused them, and alerts the right person.",
     "The engineer on call fixes it.", "1 new error traced to its change",
     ["Error logs", "GitHub"], ["Slack", "GitHub"], [
@@ -384,7 +384,7 @@ export const catalog: readonly Agent[] = [
       ["output", "bell", "Alert", "Alerts the right engineer with the details.", "1 alert"],
       ["person", "person", "On call", "Fixes it."],
     ]),
-  agent("uptime-speed", "Uptime and speed", "clock", "monitor",
+  agent("uptime-speed", "Uptime and speed", "pulse", "monitor",
     "Checks your key pages and APIs every few minutes and reports slowdowns.",
     "The engineer on call looks into it.", "99.98% up, 1 slowdown caught",
     ["Your site", "Your APIs"], ["Slack", "Status page"], [
@@ -393,7 +393,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "filter", "Spot slowdowns", "Flags anything slower than usual.", "1 slowdown"],
       ["person", "person", "On call", "Looks into it."],
     ]),
-  agent("incident-summarizer", "Incident summarizer", "doc", "monitor",
+  agent("incident-summarizer", "Incident summarizer", "clock", "monitor",
     "Writes the incident timeline and summary from the logs and the team's chat.",
     "The team reviews it.", "Summary ready 10 minutes after the fix",
     ["Error logs", "Slack"], ["Notion"], [
@@ -402,7 +402,7 @@ export const catalog: readonly Agent[] = [
       ["agent", "pen", "Write", "Writes the timeline, the cause and the follow-ups.", "1 summary"],
       ["person", "person", "Team", "Reviews it."],
     ]),
-  agent("cost-watcher", "Cost watcher", "rank", "monitor",
+  agent("cost-watcher", "Cost watcher", "coin", "monitor",
     "Watches cloud and AI costs and flags spikes.",
     "You decide what to cut.", "A €320 spike caught on day 2",
     ["Cloud billing", "AI usage"], ["Slack"], [

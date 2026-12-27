@@ -105,6 +105,25 @@ _Previous small cards (approved 13 Dec, replaced because they repeated Process):
 
 ---
 
+## 03a · Offer (Mist, four rows; 25 Dec 2026) · DRAFT, awaiting approval
+The owner's four pillars. The names are his; the lines are proposed.
+**Headline:** Four ways to work with us.
+**Lead:** Pick the one you need today. The same team stays with you when you need the next.
+**Per row:** Start with this → (Contact, carries the offer's name)
+**Stage button (screen readers):** Pause the tour · Play the tour
+**Sample labels in the scenes:** Your engineer · You · Book a slot / New order · Check stock · Send invoice · Update CRM · Report / Parties · Renewal date · Risk to check / Mon to Fri
+
+| Offer | Line | Best when | Proof link |
+|---|---|---|---|
+| Forward deployed engineer | One engineer joins you, learns your business and ships a first working version with AI tools. | you have an idea or a problem, and nobody technical to own it. | |
+| Build and automate | We build the full product, then hand the repetitive work around it to workflows and AI agents. | you know what to build, or your team repeats the same work every week. | See the agents → /agents |
+| Vertical AI software | Software built around how one industry works: its documents, its rules and its daily jobs. | you know a market inside out and general tools don't fit it. | See one for legal teams → /work/collaborative-legal-workspace |
+| Content with a ready team | A content team that's already set up plans, makes and publishes your content, so you don't have to hire one. | you need to be seen every week and have no one to make it happen. | |
+
+`TODO: confirm` what the content team covers (scripts, filming, editing, publishing).
+
+---
+
 ## 04 · Services (Night, list + sticky card; step 5.4, 14 Dec 2026: option B)
 **Headline (approved 14 Dec 2026):** Hire us for one step, or all six.
 **Support line (approved 14 Dec 2026):** Every stage is also a service on its own. Start with one and add the next when you are ready.
@@ -206,6 +225,11 @@ Footnote on the section: "Sample figures for illustration. Real results vary by 
 - 04 Support · **Smaller monthly fee** · "Fixes, updates, help reading your analytics, and automation once the business runs." · You get: "A team that stays after launch."
 - No prices and no durations until confirmed.
 
+## 06d · Team (Mist panel, after How we work together; 25 Dec 2026) · DRAFT, awaiting approval
+**Headline:** The people you'll work with.
+**Lead:** No account managers in between. You talk to the people who do the work. Go on, give one a swing. (last sentence hidden with reduced motion; proposed 27 Dec 2026)
+**Badge:** photo (or initials) · name · role · LinkedIn. Arash Hajikhani, Founder and CEO · Omid Jafari, Product builder · Madi Moen, Forward deployed engineer · Mohadese Moradi, Product designer. Links from the LinkedIn tracker, roles from Omid (26 Dec 2026). Photos: `public/team`, the LinkedIn ones (400px; Mohadese's is a logo). `TODO: larger originals`. A member without a role keeps the whole section off the live site.
+
 ## 07 · FAQ (Mist)
 _Eyebrow "FAQ" removed (Impeccable craft floor). Step 5.7, 15 Dec 2026: option B. Only questions with a confirmed answer are shown; 1, 2 and 5 wait for the client (`TODO: confirm`)._
 **Beside the questions (proposed, awaiting approval):** Still have a question? · Ask us on a free 30-min call. · button **Talk to us** (→ Contact)
@@ -239,7 +263,7 @@ _Eyebrow "FAQ" removed (Impeccable craft floor). Step 5.7, 15 Dec 2026: option B
 
 ---
 
-## 08 · Contact (Night, globe, end of the thread)
+## 08 · Contact (Night, 3D mark, end of the thread)
 _Step 5.8, 15 Dec 2026: option A. Eyebrow "Start" removed (Impeccable craft floor)._
 **Headline:** Tell us what you want to build.
 **Body:** We work with founders wherever they are. Send a few lines and we'll get back to you. _(The time is left out until confirmed: `TODO: confirm response time`.)_
@@ -259,7 +283,7 @@ _Step 5.8, 15 Dec 2026: option A. Eyebrow "Start" removed (Impeccable craft floo
 - Success: Thanks. We'll be in touch soon.
 - Errors: "Please enter your name." · "Please enter a valid email address." · "Tell us a little about your idea."
 
-**Globe:** dots and arcs only, no city names, until real locations are confirmed (`TODO: real data`).
+**3D mark (proposed 27 Dec 2026):** Go on, turn it.
 
 ---
 
@@ -314,9 +338,9 @@ Replaces the section above (the owner's focus moved to marketing leads; brief in
 
 ### Landing section (white, after the FDE bento)
 - **Headline:** Agents that find your next customers.
-- **Lead:** Marketing agents for every step to a lead. Pick one to watch it work, from the first search to the warm reply your team picks up.
+- **Lead (25 Dec 2026):** Pick a job and watch an agent do it, from the first search to the warm reply your team picks up.
 - **Showcase:** the six marketing segments, then that segment's agents; the console plays the picked agent's run, and its top bar links **See how it works** → that agent's page
-- **Under the console:** Agents for strategy and development too. **See them** → /agents#strategy
+- **In the panel, per agent (25 Dec 2026):** its line · "What it brings:" its result · **See how it works**
 - **Console:** the flagship run (market analysis → prospects → score → business review → re-check → you approve → send → handoff to Alex)
 - **Stages row:** the five stages, each listing its agents (links to their pages)
 - **Buttons:** **See all agents** → /agents · **Plan your first agent** → #contact

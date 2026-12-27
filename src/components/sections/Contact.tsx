@@ -2,92 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contact } from "@/content/site";
+import { LogoObject } from "@/components/logo3d/LogoObject";
 import { gsap, ScrollTrigger, useGSAP, registerGsap, prefersReducedMotion, THREAD_READING_LINE } from "@/lib/motion";
 
 type Field = "name" | "email" | "idea";
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-/* ---------- the dotted globe (no place names until real locations are confirmed) ---------- */
-function startGlobe(canvas: HTMLCanvasElement, still: boolean) {
-  const ctx = canvas.getContext("2d")!;
-  // fewer points on touch devices (the globe is smaller there and the phone has less to spare)
-  const N = matchMedia("(pointer: coarse)").matches ? 650 : 1100;
-  // Fibonacci sphere
-  const pts = Array.from({ length: N }, (_, i) => {
-    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = i * Math.PI * (3 - Math.sqrt(5));
-    return [Math.cos(t) * r, y, Math.sin(t) * r] as const;
-  });
-  // five arcs between fixed points (seeded, so they never "move country")
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const pick = () => pts[Math.floor(rnd() * N)];
-  const arcs = Array.from({ length: 5 }, (_, i) => ({ a: pick(), b: pick(), offset: i * 0.2 }));
-  let w = 0, h = 0, dpr = 1, raf = 0, running = false;
-  const t0 = performance.now();
-
-  const layout = () => {
-    const r = canvas.getBoundingClientRect();
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = r.width; h = r.height;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    draw(performance.now());
-  };
-  const rot = (p: readonly number[], ay: number, ax: number) => {
-    const [x, y, z] = p;
-    const x1 = x * Math.cos(ay) + z * Math.sin(ay), z1 = -x * Math.sin(ay) + z * Math.cos(ay);
-    const y2 = y * Math.cos(ax) - z1 * Math.sin(ax), z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
-    return [x1, y2, z2] as const;
-  };
-  const slerp = (a: readonly number[], b: readonly number[], t: number) => {
-    const dot = Math.min(1, Math.max(-1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]));
-    const om = Math.acos(dot) || 1e-6, s = Math.sin(om);
-    const k1 = Math.sin((1 - t) * om) / s, k2 = Math.sin(t * om) / s, lift = 1 + Math.sin(t * Math.PI) * 0.18;
-    return [(a[0] * k1 + b[0] * k2) * lift, (a[1] * k1 + b[1] * k2) * lift, (a[2] * k1 + b[2] * k2) * lift] as const;
-  };
-
-  function draw(now: number) {
-    const time = still ? 0 : (now - t0) / 1000;
-    const ay = time * 0.12, ax = -0.35;
-    const R = Math.min(w, h) * 0.42, cx = w / 2, cy = h / 2;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    // dots: back ones faint, front ones bright
-    for (const p of pts) {
-      const [x, y, z] = rot(p, ay, ax);
-      const a = z > 0 ? 0.25 + 0.6 * z : 0.08 + 0.1 * (1 + z);
-      ctx.fillStyle = z > 0 ? `rgba(242,243,245,${a})` : `rgba(154,158,168,${a})`;
-      ctx.fillRect(cx + x * R - 0.8, cy - y * R - 0.8, 1.6, 1.6);
-    }
-    // arcs: each draws out, holds, fades, on its own 5s loop
-    ctx.lineWidth = 1.5; ctx.lineCap = "round";
-    for (const arc of arcs) {
-      const u = still ? 0.6 : ((time / 5 + arc.offset) % 1);
-      const grow = Math.min(1, u / 0.45), fade = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3;
-      ctx.strokeStyle = `rgba(90,110,255,${0.9 * fade})`;
-      ctx.beginPath();
-      let pen = false;
-      for (let i = 0; i <= 40 * grow; i++) {
-        const [x, y, z] = rot(slerp(arc.a, arc.b, i / 40), ay, ax);
-        if (z < -0.05) { pen = false; continue; }
-        const X = cx + x * R, Y = cy - y * R;
-        if (pen) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); pen = true; }
-      }
-      ctx.stroke();
-    }
-    if (running) raf = requestAnimationFrame(draw);
-  }
-
-  const ro = new ResizeObserver(layout);
-  ro.observe(canvas);
-  const io = new IntersectionObserver(([e]) => {
-    running = e.isIntersecting && !still;
-    if (running && !raf) raf = requestAnimationFrame(draw);
-    if (!running) { cancelAnimationFrame(raf); raf = 0; }
-  });
-  io.observe(canvas);
-  layout();
-  return () => { running = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
-}
 
 function ErrorIcon() {
   return (
@@ -100,17 +19,14 @@ function ErrorIcon() {
 
 /**
  * 08 · Contact (DESIGN.md › Components › Contact).
- * A three-field form that really sends (through /api/contact to a webhook) beside a slowly turning dotted globe.
+ * A three-field form that really sends (through /api/contact to a webhook) beside the G2MEX mark as a 3D object you can turn.
  */
 export function Contact() {
-  const globe = useRef<HTMLCanvasElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const [values, setValues] = useState({ name: "", email: "", idea: "" });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [service, setService] = useState<string | null>(null);
-
-  useEffect(() => startGlobe(globe.current!, prefersReducedMotion()), []);
 
   // ---- the end of the thread: down the left margin, into Send (DESIGN.md › Central idea, 5) ----
   const root = useRef<HTMLElement>(null);
@@ -357,7 +273,7 @@ export function Contact() {
           </div>
 
           <div className="lg:col-span-6">
-            <canvas ref={globe} aria-hidden="true" className="mx-auto block aspect-square w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[540px]" />
+            <LogoObject hint={contact.turn} className="mx-auto w-full max-w-[320px] sm:max-w-[420px] lg:max-w-[540px]" />
           </div>
         </div>
       </div>

@@ -1,29 +1,25 @@
 import { agentsSection } from "@/content/agents";
 import { AgentShowcase } from "@/components/agents/AgentShowcase";
-import { SecondaryLink } from "@/components/agents/parts";
+import { PrimaryLink, SecondaryLink } from "@/components/agents/parts";
 
 /**
- * 03b · Agents (DESIGN.md › Agents › Home section; COPY.md › Agents · marketing leads). White section after
- * the FDE bento (third on the page; Process and FDE stay first because the thread runs through them). The header follows Selected work (heading and lead on the left, "See all" on the right, at the
- * bottom on phones); then a row of every agent above the console, which plays the picked agent's run.
+ * 03b · Agents (DESIGN.md › Agents › Home section; COPY.md › Agents · marketing leads). White section after the
+ * offer. The heading and lead share one row, so the console (picker, story and run in one panel) starts high on
+ * the screen; the two ways on (plan one, see them all) sit under it, once the visitor has seen an agent work.
  */
 export function Agents() {
   return (
     <section id="agents" aria-labelledby="agents-title" className="py-[var(--section-y)]">
       <div className="wrap">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 id="agents-title" className="display-l max-w-[18ch] text-balance">{agentsSection.headline}</h2>
-            <p className="mt-5 max-w-[48ch] text-body text-ink-500 text-pretty">{agentsSection.lead}</p>
-          </div>
-          <div className="hidden shrink-0 md:block">
-            <SecondaryLink href={agentsSection.all.href}>{agentsSection.all.label}</SecondaryLink>
-          </div>
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <h2 id="agents-title" className="display-l max-w-[18ch] text-balance lg:col-span-8">{agentsSection.headline}</h2>
+          <p className="max-w-[40ch] text-body text-ink-500 text-pretty lg:col-span-4">{agentsSection.lead}</p>
         </div>
-        <div className="mt-12">
+        <div className="mt-10">
           <AgentShowcase />
         </div>
-        <div className="mt-12 md:hidden">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <PrimaryLink href={agentsSection.cta.href}>{agentsSection.cta.label}</PrimaryLink>
           <SecondaryLink href={agentsSection.all.href}>{agentsSection.all.label}</SecondaryLink>
         </div>
       </div>

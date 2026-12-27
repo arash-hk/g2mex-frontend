@@ -1,16 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { Icon } from "@/content/agents";
 import { prefersReducedMotion } from "@/lib/motion";
 import { AgentIcon } from "./AgentIcon";
 
 /**
- * A three-node strip of an agent's run (start → work → a person), for the stage bands and related cards
+ * A strip of an agent's run (its steps' icons, then a person), for stage bands and related cards
  * (DESIGN.md › Agents › Mini run). Dotted until it's on screen, then the wires fill and the person lights,
  * 180ms apart. Decorative: the band's text carries the meaning. Reduced motion: lit from the start.
  */
-export function MiniRun({ icons, className = "" }: { icons: readonly [Icon, Icon]; className?: string }) {
+export function MiniRun({ icons, className = "" }: { icons: readonly Icon[]; className?: string }) {
   const root = useRef<HTMLSpanElement>(null);
   const [on, setOn] = useState(true); // lit for SSR and no JS
 
@@ -29,11 +29,13 @@ export function MiniRun({ icons, className = "" }: { icons: readonly [Icon, Icon
 
   return (
     <span ref={root} aria-hidden="true" className={`inline-flex items-center ${className}`}>
-      <span className={`${node} bg-white ${on ? "border-blue-500 text-blue-500" : "border-dotted border-ink-300 text-ink-400"}`}><AgentIcon name={icons[0]} className="size-4" /></span>
-      <span className={wire}><span className={fill} style={{ transform: `scaleX(${on ? 1 : 0})` }} /></span>
-      <span className={`${node} bg-white delay-150 ${on ? "border-blue-500 text-blue-500" : "border-dotted border-ink-300 text-ink-400"}`}><AgentIcon name={icons[1]} className="size-4" /></span>
-      <span className={wire}><span className={`${fill} delay-200`} style={{ transform: `scaleX(${on ? 1 : 0})` }} /></span>
-      <span className={`${node} rounded-full delay-300 ${on ? "border-blue-500 bg-blue-500 text-white" : "border-dotted border-ink-300 bg-white text-ink-400"}`}><AgentIcon name="person" className="size-4" /></span>
+      {icons.map((ic, i) => (
+        <Fragment key={i}>
+          <span style={{ transitionDelay: `${i * 90}ms` }} className={`${node} bg-white ${on ? "border-blue-500 text-blue-500" : "border-dotted border-ink-300 text-ink-400"}`}><AgentIcon name={ic} className="size-4" /></span>
+          <span className={wire}><span className={fill} style={{ transform: `scaleX(${on ? 1 : 0})`, transitionDelay: `${i * 90 + 60}ms` }} /></span>
+        </Fragment>
+      ))}
+      <span style={{ transitionDelay: `${icons.length * 90}ms` }} className={`${node} rounded-full ${on ? "border-blue-500 bg-blue-500 text-white" : "border-dotted border-ink-300 bg-white text-ink-400"}`}><AgentIcon name="person" className="size-4" /></span>
     </span>
   );
 }
