@@ -225,10 +225,10 @@ Footnote on the section: "Sample figures for illustration. Real results vary by 
 - 04 Support · **Smaller monthly fee** · "Fixes, updates, help reading your analytics, and automation once the business runs." · You get: "A team that stays after launch."
 - No prices and no durations until confirmed.
 
-## 06d · Team (Mist panel, after How we work together; 25 Dec 2026) · DRAFT, awaiting approval
+## 06d · Team (white, after How we work together; 28 Dec 2026: four portraits, picked by Omid) · DRAFT, awaiting approval
 **Headline:** The people you'll work with.
-**Lead:** No account managers in between. You talk to the people who do the work. Go on, give one a swing. (last sentence hidden with reduced motion; proposed 27 Dec 2026)
-**Badge:** photo (or initials) · name · role · LinkedIn. Arash Hajikhani, Founder and CEO · Omid Jafari, Product builder · Madi Moen, Forward deployed engineer · Mohadese Moradi, Product designer. Links from the LinkedIn tracker, roles from Omid (26 Dec 2026). Photos: `public/team`, the LinkedIn ones (400px; Mohadese's is a logo). `TODO: larger originals`. A member without a role keeps the whole section off the live site.
+**Lead:** No account managers in between. You talk to the people who do the work.
+**Each person:** photo (or initials) · name · role; the whole card links to LinkedIn. Arash Hajikhani, Founder and CEO · Omid Jafari, Product builder · Madi Moen, Forward deployed engineer · Mohadese Moradi, Product designer. Links from the LinkedIn tracker, roles from Omid (26 Dec 2026). Photos: `public/team`, the LinkedIn ones (400px; Mohadese's is a logo). `TODO: larger originals`. A member without a role keeps the whole section off the live site.
 
 ## 07 · FAQ (Mist)
 _Eyebrow "FAQ" removed (Impeccable craft floor). Step 5.7, 15 Dec 2026: option B. Only questions with a confirmed answer are shown; 1, 2 and 5 wait for the client (`TODO: confirm`)._

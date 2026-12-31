@@ -431,12 +431,12 @@ Pill radius, Mona Sans 500 15px (14 for small), padding 0 20 (0 14 small). Arrow
 - **Stage:** night, radius 24, min 540px. Four SVG scenes (`src/components/offer/scenes.tsx`), each going from dots to solid: an engineer builds a screen, a routine runs, a document is read, a week of posts goes out. Sample labels only, no client data.
 - **Tour:** a finished scene holds 2.2s, then the next service opens. Picking one stops the tour; the button in the stage pauses or restarts it. Runs only on screen. Reduced motion: no tour, finished scenes, solid rule.
 
-### Team (27 Dec 2026: T4 · badges on straps, picked by Omid from `design/sections`, then redesigned)
-- Mist panel (inset 12/8, radius 32/24, padding 72/48). Heading (Display L) and lead on one row from 1024, above the badges.
-- **Line:** a 4px dotted `ink-300` line across the whole panel. When the section appears it fills to solid `blue-500` in 1.3s and drops each badge as it passes. One line from 1024 (four badges); below that two lines with two badges each.
-- **Badge:** max 244px. Blue strap (26px, white G2MEX, two light edges; uneven lengths), a drawn crimp and hook ending in the card's slot, white card (radius 24/20) with a square photo, name (23/16px, 600), role (small, `ink-500`) and a full-width LinkedIn row (48px) under a dotted rule that turns solid blue on hover or focus.
-- **Photos:** greyscale on devices with a pointer, so four different photos read as one set; the person you point at or focus turns to colour. Colour on touch. Without a photo: the dot grid with initials.
-- **Motion:** strap pendulum, badge as a second one on the clip, strap gives when pulled, light moves over the sleeve as it turns. Leans away from the pointer, can be grabbed; vertical page scroll still works on touch. A move under 6px is a click, so the link works. Runs only on screen. Reduced motion: solid line, still badges.
+### Team (28 Dec 2026: four portraits, option 2 of `design/team`, picked by Omid)
+- Replaces the badges on straps (27 Dec), rejected as too much. Simple on purpose: no panel, no entrance, no photo effects.
+- White section, `section-y` above and below. Heading (Display L, max 14ch) and lead share one row from 1024 (7 / 5 columns), 48px above the photos.
+- **Portraits:** four columns with 24px gaps from 1024; below that two columns with 16px gaps and 40px between rows. Square photo, radius 24/20, **always full colour**. Name (18/16px, 600) 16px under it, role (small, `ink-500`).
+- **Link:** the whole card opens LinkedIn in a new tab. A 12px arrow follows the name from 768 and moves 2px on hover.
+- Without a photo: the dot grid with initials.
 - Not rendered in production until every member has a role; development shows the section with a note.
 
 ### Agents (step 5.19b, 20 Dec 2026: marketing leads; DRAFT until the owner approves)

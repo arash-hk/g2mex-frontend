@@ -121,12 +121,11 @@ export type Member = { name: string; role: string; linkedin: string; photo?: str
  * 06d · Team (COPY.md › 06d). Links from the LinkedIn tracker, 26 Dec 2026. The section stays off the live
  * site until every member has a role; development shows it with a note. Add only people who agreed to be listed:
  *   { name: "Full name", role: "What they do", linkedin: "https://www.linkedin.com/in/…", photo: "/team/name.jpg" }
- * Photos: square, at least 800px wide, in public/team. Without one, the badge shows the person's initials.
+ * Photos: square, at least 800px wide, in public/team. Without one, the card shows the person's initials.
  */
-export const team: { headline: string; lead: string; swing: string; members: readonly Member[] } = {
+export const team: { headline: string; lead: string; members: readonly Member[] } = {
   headline: "The people you'll work with.",
   lead: "No account managers in between. You talk to the people who do the work.",
-  swing: "Go on, give one a swing.",
   // Roles from Omid, 26 Dec 2026. Photos sent by Omid (LinkedIn, 400px). TODO: larger originals
   members: [
     { name: "Arash Hajikhani", role: "Founder and CEO", linkedin: "https://www.linkedin.com/in/arash-hajikhani-3b0737434/", photo: "/team/arash-hajikhani.jpg" },
